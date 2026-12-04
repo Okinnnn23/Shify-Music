@@ -1714,8 +1714,8 @@ fun FeedScreen(
                     Surface(
                         onClick = onOpenSearch,
                         modifier = Modifier
-                            .widthIn(min = 130.dp, max = 250.dp)
-                            .height(38.dp)
+                            .widthIn(min = 76.dp, max = 132.dp)
+                            .height(36.dp)
                             .padding(end = 6.dp),
                         shape = CircleShape,
                         color = MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -1724,7 +1724,7 @@ fun FeedScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(horizontal = 14.dp),
+                                .padding(horizontal = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
