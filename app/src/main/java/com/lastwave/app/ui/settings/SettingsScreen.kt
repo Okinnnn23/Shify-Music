@@ -742,6 +742,26 @@ fun SettingsScreen(
             ) {
                 when (tab) {
                     null, SettingsTab.ROOT -> {
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                SectionLabel("Collaboration & Social")
+                                SettingsGroup(rowCount = 1) { _, position ->
+                                    SettingsActionCard(
+                                        icon = Icons.Rounded.Group,
+                                        iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                        iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        title = stringResource(R.string.settings_jam_title),
+                                        subtitle = if (jamUiState.isConnected) {
+                                            "In Session: #${jamUiState.roomCode} \u2022 ${jamUiState.participants.size} listening together"
+                                        } else {
+                                            stringResource(R.string.settings_jam_sub)
+                                        },
+                                        onClick = onOpenJam,
+                                        position = position,
+                                    )
+                                }
+                            }
+                        }
 
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -818,7 +838,7 @@ fun SettingsScreen(
                                             onClick = { activeTab = SettingsTab.AUDIO },
                                             position = position,
                                         )
-                                        else -> SettingsActionCard(
+                                        SettingsActionCard(
                                             icon = Icons.Rounded.QueueMusic,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -838,9 +858,7 @@ fun SettingsScreen(
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 SectionLabel("System & About")
-                                SettingsGroup(rowCount = 2) { index, position ->
-                                    when (index) {
-                                        0 -> SettingsActionCard(
+                                SettingsGroup(rowCount = 1) { _, position -> SettingsActionCard(
                                             icon = Icons.Rounded.Backup,
                                             iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -849,7 +867,7 @@ fun SettingsScreen(
                                             onClick = { activeTab = SettingsTab.DATA_BACKUP },
                                             position = position,
                                         )
-                                        else -> SettingsActionCard(
+                                        SettingsActionCard(
                                             icon = Icons.Rounded.Info,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -1459,9 +1477,7 @@ fun SettingsScreen(
 
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SettingsGroup(rowCount = 2) { index, position ->
-                        when (index) {
-                            0 -> SettingsActionCard(
+                    SettingsGroup(rowCount = 1) { _, position -> SettingsActionCard(
                                 icon = Icons.Rounded.Lyrics,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -1470,7 +1486,7 @@ fun SettingsScreen(
                                 onClick = { activeTab = SettingsTab.LYRICS },
                                 position = position,
                             )
-                            else -> SettingsActionCard(
+                            SettingsActionCard(
                                 icon = Icons.Rounded.PlayCircle,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -1587,7 +1603,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_offset"),
                             )
-                            else -> SettingsActionCard(
+                            SettingsActionCard(
                                 icon = Icons.Rounded.Translate,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -2283,9 +2299,7 @@ fun SettingsScreen(
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 SectionLabel("Home & Organization")
-                                SettingsGroup(rowCount = 2) { index, position ->
-                                    when (index) {
-                                        0 -> SettingsActionCard(
+                                SettingsGroup(rowCount = 1) { _, position -> SettingsActionCard(
                                             icon = Icons.Rounded.Dashboard,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -2300,7 +2314,7 @@ fun SettingsScreen(
                                             position = position,
                                             isHighlighted = (highlightedSettingId == "library.home_sections"),
                                         )
-                                        else -> SettingsActionCard(
+                                        SettingsActionCard(
                                             icon = Icons.Rounded.Block,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -2363,7 +2377,7 @@ fun SettingsScreen(
                                             position = position,
                                             isHighlighted = (highlightedSettingId == "library.import_external"),
                                         )
-                                        else -> SettingsActionCard(
+                                        SettingsActionCard(
                                             icon = Icons.Rounded.FileDownload,
                                             iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -2408,9 +2422,7 @@ fun SettingsScreen(
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(stringResource(R.string.settings_section_backup))
-                    SettingsGroup(rowCount = 2) { index, position ->
-                        when (index) {
-                            0 -> SettingsActionCard(
+                    SettingsGroup(rowCount = 1) { _, position -> SettingsActionCard(
                                 icon = Icons.Rounded.Backup,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -2485,18 +2497,62 @@ fun SettingsScreen(
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(stringResource(R.string.settings_section_about))
-                    SettingsGroup(rowCount = 1) { _, position ->
-                        SettingsActionCard(
-                            icon = Icons.Rounded.Code,
-                            iconContainer = MaterialTheme.colorScheme.secondaryContainer,
-                            iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                            title = stringResource(R.string.settings_export_diagnostics),
-                            subtitle = stringResource(R.string.settings_export_diagnostics_sub),
-                            onClick = { viewModel.exportDiagnostics() },
-                            position = position,
-                            isHighlighted = (highlightedSettingId == "about.diagnostics"),
-                        )
-                    }
+                    SettingsGroup(rowCount = 4) { index, position ->
+                        when (index) {
+                            0 -> SettingsActionCard(
+                                icon = Icons.AutoMirrored.Rounded.Send,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = stringResource(R.string.settings_updates_support),
+                                subtitle = stringResource(R.string.set_tg_sub),
+                                onClick = {
+                                    if (!openTelegramChannel(context, "clashprojects")) {
+                                        viewModel.showToast(context.getString(R.string.toast_no_browser_tg))
+                                    }
+                                },
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "about.telegram_support"),
+                            )
+                            1 -> SettingsActionCard(
+                                icon = Icons.Rounded.Group,
+                                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                title = stringResource(R.string.set_discord_support),
+                                subtitle = stringResource(R.string.set_discord_support_sub),
+                                onClick = {
+                                    val discordIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://discord.gg/TMCEPSUNk2"))
+                                    if (!startActivitySafely(context, discordIntent)) {
+                                        viewModel.showToast(context.getString(R.string.toast_no_browser))
+                                    }
+                                },
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "about.discord_support"),
+                            )
+                            2 -> SettingsActionCard(
+                                icon = Icons.Rounded.AutoAwesome,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = stringResource(R.string.settings_more_from_us),
+                                subtitle = stringResource(R.string.set_more_apps_sub),
+                                onClick = {
+                                    if (!openTelegramChannel(context, "MaterialYouApp")) {
+                                        viewModel.showToast(context.getString(R.string.toast_no_browser_tg))
+                                    }
+                                },
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "about.more_apps"),
+                            )
+                            3 -> SettingsActionCard(
+                                icon = Icons.Rounded.Code,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = stringResource(R.string.settings_diagnostics),
+                                subtitle = stringResource(R.string.settings_diagnostics_sub),
+                                onClick = { viewModel.exportDiagnostics() },
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "about.diagnostics"),
+                            )
+                        }
                     }
                     Spacer(Modifier.height(4.dp))
 
@@ -2568,35 +2624,55 @@ fun SettingsScreen(
 
                     Spacer(Modifier.height(10.dp))
 
-                    SettingsGroup(rowCount = 3) { index, position ->
-                        when (index) {
-                            0 -> SettingsActionCard(
+                    SettingsGroup(rowCount = 1) { _, position ->
+                        SettingsActionCard(
                                 icon = Icons.Rounded.CloudDownload,
                                 iconContainer = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSecondaryContainer,
-                    SettingsGroup(rowCount = 1) { _, position ->
-                        SettingsActionCard(
-                            icon = Icons.Rounded.CloudDownload,
-                            iconContainer = MaterialTheme.colorScheme.primaryContainer,
-                            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            title = stringResource(R.string.settings_check_updates),
-                            subtitle = if (hasUpdate) {
-                                stringResource(R.string.settings_update_available_sub, updateInfo!!.latestVersion)
-                            } else {
-                                stringResource(R.string.settings_current_version, BuildConfig.VERSION_NAME)
-                            },
-                            onClick = {
-                                if (hasUpdate) {
-                                    viewModel.openUpdate(context)
-                                } else {
-                                    viewModel.checkForUpdates()
-                                }
-                            },
-                            position = position,
-                            isHighlighted = (highlightedSettingId == "about.check_updates"),
-                        )
+                                title = if (updateInfo.isUpdateAvailable) "Update Ready (${updateInfo.latestVersion})" else "Check for Updates",
+                                subtitle = when {
+                                    updateInfo.isChecking -> "Checking GitHub releases..."
+                                    updateInfo.isUpdateAvailable -> {
+                                        val fileName = updateInfo.downloadFileName
+                                        if (!fileName.isNullOrBlank()) "Tap to download $fileName" else "Tap to download new version"
+                                    }
+                                    !updateInfo.message.isNullOrBlank() -> updateInfo.message.orEmpty()
+                                    else -> "Current version: ${appVersionName(context)}"
+                                },
+                                onClick = {
+                                    if (updateInfo.isUpdateAvailable) {
+                                        viewModel.openUpdate(context)
+                                    } else {
+                                        viewModel.checkForUpdates()
+                                    }
+                                },
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "about.check_updates"),
+                            )
                     }
-
+                                },
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "about.source_code"),
+                            )
+                            SettingsActionCard(
+                                icon = Icons.Rounded.Download,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = stringResource(R.string.settings_desktop_app),
+                                subtitle = "github.com/Clash-Projects/Shify-Desktop",
+                                onClick = {
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/Shify-Desktop"))
+                                    if (!startActivitySafely(context, intent)) {
+                                        viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
+                                    }
+                                },
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "about.desktop_app"),
+                            )
+                        }
+                    }
+                        }
+                    )
                 }
             }
                     }
