@@ -498,10 +498,10 @@ object SettingsSearchIndex {
             add(
                 SettingsEntry(
                     id = "appearance.lastwave_theme",
-                    title = "Shify Signature Theme",
+                    title = "LastWave Signature Theme",
                     subtitle = "Bespoke logo palette with Electric Lime and Obsidian Teal",
                     keywords = listOf(
-                        "Shify theme", "brand theme", "special theme", "logo theme", "lime",
+                        "lastwave theme", "brand theme", "special theme", "logo theme", "lime",
                         "teal", "obsidian", "electric lime", "iconic theme", "brand colors"
                     ),
                     icon = Icons.Rounded.AutoAwesome,
