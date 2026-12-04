@@ -117,7 +117,11 @@ fun SharePreviewScreen(
         isCoverSelected,
         boldFont,
     ) {
-        val derived = ColorContrastHelper.deriveTextColors(selectedSwatchColor, isCoverScrim = isCoverSelected)
+        val customCoverBgState = remember(isCoverSelected) { mutableStateOf(isCoverSelected) }
+    val customBoldFontState = remember(boldFont) { mutableStateOf(boldFont) }
+    var customCoverBg by customCoverBgState
+    var customBoldFont by customBoldFontState
+    val derived = ColorContrastHelper.deriveTextColors(selectedSwatchColor, isCoverScrim = isCoverSelected)
         val hasRtl = selectedLines.any { it.isRtl }
         ShareCardSpec(
             mode = selectedMode,
@@ -162,8 +166,6 @@ fun SharePreviewScreen(
 
     // Export states
     var isExporting by remember { mutableStateOf(false) }
-    var customCoverBg by remember(isCoverSelected) { mutableStateOf(isCoverSelected) }
-    var customBoldFont by remember(boldFont) { mutableStateOf(boldFont) }
 
     val savedToGalleryMsg = stringResource(R.string.lyshare_saved_to_gallery)
     val saveFailedMsg = stringResource(R.string.lyshare_save_failed)
