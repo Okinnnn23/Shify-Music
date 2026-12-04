@@ -98,7 +98,7 @@ private fun formatMs(ms: Long): String {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LastWaveJamSheet(
+fun ShifyJamSheet(
     viewModel: LastWaveJamViewModel = androidx.hilt.navigation.compose.hiltViewModel(),
     onDismiss: () -> Unit,
 ) {
@@ -178,7 +178,7 @@ fun LastWaveJamSheet(
                     Column {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
-                                text = "LastWave Jam",
+                                text = "Shify Jam",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )

@@ -441,7 +441,7 @@ fun SettingsScreen(
     onOpenSpotifyTokenImport: () -> Unit = {},
     onOpenJam: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
-    jamViewModel: LastWaveJamViewModel = hiltViewModel(),
+    jamViewModel: ShifyJamViewModel = hiltViewModel(),
 ) {
     val session by viewModel.session.collectAsStateWithLifecycle()
     val jamUiState by jamViewModel.uiState.collectAsStateWithLifecycle()
@@ -1344,7 +1344,7 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_lastwave_theme),
                                 subtitle = stringResource(R.string.settings_lastwave_theme_sub),
-                                checked = theme?.isLastWaveTheme ?: false,
+                                checked = theme?.isShifyTheme ?: false,
                                 onCheckedChange = viewModel::setLastWaveTheme,
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.lastwave_theme"),
@@ -1367,7 +1367,7 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_dynamic_color),
                                 subtitle = stringResource(R.string.settings_dynamic_color_sub),
-                                checked = theme?.mode == AccentMode.DYNAMIC && !(theme?.isLastWaveTheme ?: false),
+                                checked = theme?.mode == AccentMode.DYNAMIC && !(theme?.isShifyTheme ?: false),
                                 onCheckedChange = { enabled ->
                                     if (enabled && (theme?.isLastWaveTheme == true)) {
                                         viewModel.setLastWaveTheme(false)
@@ -1459,7 +1459,7 @@ fun SettingsScreen(
                                 currentMode = theme?.mode ?: AccentMode.MANUAL,
                                 selectedHex = theme?.accentColorHex,
                                 onPickPreset = { hex ->
-                                    if (theme?.isLastWaveTheme == true) {
+                                    if (theme?.isShifyTheme == true) {
                                         viewModel.setLastWaveTheme(false)
                                     }
                                     viewModel.setManualAccent(Color(android.graphics.Color.parseColor(hex)))
@@ -1895,7 +1895,7 @@ fun SettingsScreen(
                         else ->
                             if (!ytConnected) "Connect an account first"
                             else if (ytSyncEnabled) "Selected playlists mirror to your account, 24/7" + lastSyncSuffix(ytLastSyncAt)
-                            else "Keep your YT Music library in sync with LastWave"
+                            else "Keep your YT Music library in sync with Shify"
                     }
                     // Display name of the active channel: the picked entry when
                     // the channel list was loaded, otherwise the stored name.
@@ -2663,9 +2663,9 @@ fun SettingsScreen(
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_source_code),
-                                subtitle = "github.com/Clash-Projects/LastWave-native",
+                                subtitle = "github.com/Clash-Projects/Shify-native",
                                 onClick = {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/LastWave-native"))
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/Shify-native"))
                                     if (!startActivitySafely(context, intent)) {
                                         viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
                                     }
@@ -2678,9 +2678,9 @@ fun SettingsScreen(
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_desktop_app),
-                                subtitle = "github.com/Clash-Projects/LastWave-Desktop",
+                                subtitle = "github.com/Clash-Projects/Shify-Desktop",
                                 onClick = {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/LastWave-Desktop"))
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/Shify-Desktop"))
                                     if (!startActivitySafely(context, intent)) {
                                         viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
                                     }
@@ -3027,7 +3027,7 @@ fun SettingsScreen(
     }
 
     if (showJamSheet) {
-        LastWaveJamSheet(
+        ShifyJamSheet(
             viewModel = jamViewModel,
             onDismiss = { showJamSheet = false },
         )

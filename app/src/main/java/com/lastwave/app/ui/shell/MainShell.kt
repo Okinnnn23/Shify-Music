@@ -849,7 +849,7 @@ fun MainShell(
     }
 
     if (showJamSheet) {
-        com.lastwave.app.ui.jam.LastWaveJamSheet(
+        com.lastwave.app.ui.jam.ShifyJamSheet(
             onDismiss = { showJamSheet = false },
         )
     }
@@ -1423,7 +1423,7 @@ private fun JoinSupportDialog(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "LastWave Discord",
+                                text = "Shify Discord",
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,

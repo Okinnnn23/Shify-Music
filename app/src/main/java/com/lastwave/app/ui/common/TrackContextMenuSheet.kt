@@ -441,7 +441,7 @@ fun TrackContextMenuSheet(
     capabilities: TrackMenuCapabilities,
     playableTrack: PlayableTrack? = null,
     onDismiss: () -> Unit,
-    playbackSourceLabel: String = "LastWave",
+    playbackSourceLabel: String = "Shify",
     onPlayInLastWave: (() -> Unit)? = null,
     onStartMix: ((trackName: String, artistName: String) -> Unit)? = null,
     onExploreGenre: ((genre: String) -> Unit)? = null,
@@ -664,7 +664,7 @@ fun TrackContextMenuSheet(
                 addToPlaylist = addToPlaylist,
                 dismissing = dismissing,
                 dismissMenu = { dismissMenu() },
-                onPlayInLastWave = onPlayInLastWave,
+                onPlayInShify = onPlayInLastWave,
                 onStartMix = onStartMix,
                 onExploreGenre = onExploreGenre,
                 onRefreshArtwork = onRefreshArtwork,
@@ -842,7 +842,7 @@ private fun ColumnScope.RedesignedTrackMenuContent(
                 QuickActionsRow(
                     enabled = !dismissing,
                     onPlay = {
-                        onPlayInLastWave?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
+                        onPlayInShify?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
                         dismissMenu()
                     },
                     onPlayNext = { musicPlayer.playNext(playable); dismissMenu() },
@@ -1032,7 +1032,7 @@ private fun ColumnScope.ClassicTrackMenuContent(
     addToPlaylist: (PlayableTrack) -> Unit,
     dismissing: Boolean,
     dismissMenu: () -> Unit,
-    onPlayInLastWave: (() -> Unit)?,
+    onPlayInShify: (() -> Unit)?,
     onStartMix: ((String, String) -> Unit)?,
     onExploreGenre: ((String) -> Unit)?,
     onRefreshArtwork: (() -> Unit)?,
@@ -1190,7 +1190,7 @@ private fun ColumnScope.ClassicTrackMenuContent(
                             position = pos,
                             enabled = !dismissing,
                         ) {
-                            onPlayInLastWave?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
+                            onPlayInShify?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
                             dismissMenu()
                         }
                     }

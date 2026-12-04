@@ -225,7 +225,7 @@ fun LastWaveNavHost(
     }
 }
 
-// Its own restart scope: LastWaveNavHost recomposes on every navigation, and
+// Its own restart scope: ShifyNavHost recomposes on every navigation, and
 // re-running Home from there redrew every visible Feed row on each push and pop.
 @Composable
 private fun KeptShell(
@@ -567,7 +567,7 @@ private fun RootNavHost(navController: NavHostController) {
             ),
         ) { backStackEntry ->
             val code = backStackEntry.arguments?.getString("code")
-            val jamViewModel: com.lastwave.app.ui.jam.LastWaveJamViewModel = hiltViewModel()
+            val jamViewModel: com.lastwave.app.ui.jam.ShifyJamViewModel = hiltViewModel()
             androidx.compose.runtime.LaunchedEffect(code) {
                 if (!code.isNullOrBlank()) {
                     jamViewModel.setPendingCode(code)
@@ -861,7 +861,7 @@ private fun LaunchGate() {
                 )
             }
             Spacer(Modifier.height(18.dp))
-            Text("LastWave", style = MaterialTheme.typography.headlineSmall)
+            Text("Shify", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(20.dp))
             ExpressiveLoadingIndicator(message = "Preparing your music")
         }

@@ -45,10 +45,10 @@ data class ThemePrefs(
     /** Whether bottom navigation tabs are completely hidden. */
     val hideNavTabs: Boolean = false,
     /** Haptic feedback on taps, buttons, toggles and gestures across the app. */
-    val uiHaptics: Boolean = true,
+    val uiHaptics: Boolean = false,
     /** Dedicated LastWave Signature Theme inspired by the app logo icon (#2979FF & #012226). */
     val lastWaveTheme: Boolean = false,
-    val useLegacyColors: Boolean = true,
+    val useLegacyColors: Boolean = false,
     val appIcon: AppIcon = AppIcon.DEFAULT,
 )
 
@@ -79,13 +79,13 @@ class ThemePreferences @Inject constructor(
                 accentColor = p.readSafely(Keys.ACCENT_COLOR) ?: "#2979FF",
                 accentLight = p.readSafely(Keys.ACCENT_LIGHT) ?: "#64B5F6",
                 accentMode = AccentMode.fromStorage(p.readSafely(Keys.ACCENT_MODE)),
-                amoled = p.readSafely(Keys.AMOLED) ?: false,
+                amoled = p.readSafely(Keys.AMOLED) ?: true,
                 liquidGlass = p.readSafely(Keys.LIQUID_GLASS) ?: false,
-                md3NavBar = p.readSafely(Keys.MD3_NAV_BAR) ?: false,
+                md3NavBar = p.readSafely(Keys.MD3_NAV_BAR) ?: true,
                 hideNavTabs = p.readSafely(Keys.HIDE_NAV_TABS) ?: false,
-                uiHaptics = p.readSafely(Keys.UI_HAPTICS) ?: true,
+                uiHaptics = p.readSafely(Keys.UI_HAPTICS) ?: false,
                 lastWaveTheme = p.readSafely(Keys.LASTWAVE_THEME) ?: false,
-                useLegacyColors = true,
+                useLegacyColors = false,
                 appIcon = AppIcon.fromId(p.readSafely(Keys.APP_ICON)),
             )
         }
