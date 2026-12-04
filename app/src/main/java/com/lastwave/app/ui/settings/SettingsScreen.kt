@@ -742,6 +742,7 @@ fun SettingsScreen(
             ) {
                 when (tab) {
                     null, SettingsTab.ROOT -> {
+                if (false) {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 SectionLabel("Collaboration & Social")
@@ -762,6 +763,7 @@ fun SettingsScreen(
                                 }
                             }
                         }
+                }
 
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -855,6 +857,19 @@ fun SettingsScreen(
                             }
                         }
 
+                item {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "Made by Okinnn",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        )
+                    }
+                }
+                if (false) {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 SectionLabel("System & About")
@@ -883,6 +898,7 @@ fun SettingsScreen(
                             }
                         }
                     }
+                }
 
                     SettingsTab.CONNECTORS -> {
                         items(connectorSettingsTabs) { connector ->
