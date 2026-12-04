@@ -403,14 +403,14 @@ internal fun PlayerProgressSlider(
                 val width = size.width
                 val centerY = size.height / 2f
 
-                val trackHeightPx = 14.dp.toPx()
+                val trackHeightPx = 10.dp.toPx()
                 val cornerRadius = CornerRadius(
                     trackHeightPx / 2f,
                     trackHeightPx / 2f,
                 )
-                val thumbWidthPx = 5.dp.toPx()
-                val thumbHeightPx = 38.dp.toPx()
-                val thumbClearancePx = 9.dp.toPx()
+                val thumbWidthPx = 4.dp.toPx()
+                val thumbHeightPx = 28.dp.toPx()
+                val thumbClearancePx = 7.dp.toPx()
 
                 val rawThumbCenterX = fraction * width
                 val thumbCenterX = if (width > thumbWidthPx) {
@@ -783,11 +783,11 @@ internal fun SeekBar(
                 val width = size.width
                 val height = size.height
                 val centerY = height / 2f
-                val trackHeightPx = 14.dp.toPx()
+                val trackHeightPx = 10.dp.toPx()
                 val cornerRadius = CornerRadius(trackHeightPx / 2f, trackHeightPx / 2f)
-                val thumbWidthPx = 5.dp.toPx()
-                val thumbHeightPx = 38.dp.toPx()
-                val thumbClearancePx = 9.dp.toPx()
+                val thumbWidthPx = 4.dp.toPx()
+                val thumbHeightPx = 28.dp.toPx()
+                val thumbClearancePx = 7.dp.toPx()
                 val rawThumbCenterX = fraction * width
                 val thumbCenterX = if (width > thumbWidthPx) {
                     rawThumbCenterX.coerceIn(thumbWidthPx / 2f, width - thumbWidthPx / 2f)
