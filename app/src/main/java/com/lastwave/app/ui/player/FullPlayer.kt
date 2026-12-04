@@ -964,7 +964,7 @@ internal fun FullPlayer(
                     val lyricsArtBlurModifier = Modifier.graphicsLayer {
                         val radius = 6.dp.toPx() * lyricsArtBlur.value
                         renderEffect = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && radius > 0.5f && heroBottomPx > heroTopPx) {
-                            lyricsAreaBlur(radius, heroTopPx, heroBottomPx, feather = 24.dp.toPx())
+                            lyricsAreaBlur(radius, heroTopPx, heroBottomPx, feather = 20.dp.toPx())
                         } else null
                     }
                     val isTallCanvas = remember(activeCanvas, canvasAspect, canvasGradientBlurEnabled) {
