@@ -119,7 +119,11 @@ fun SharePreviewScreen(
     ) {
     val derived = ColorContrastHelper.deriveTextColors(selectedSwatchColor, isCoverScrim = isCoverSelected)
         val hasRtl = selectedLines.any { it.isRtl }
-        ShareCardSpec(
+        val customCoverBgState = remember(isCoverSelected) { mutableStateOf(isCoverSelected) }
+    val customBoldFontState = remember(boldFont) { mutableStateOf(boldFont) }
+    var customCoverBg by customCoverBgState
+    var customBoldFont by customBoldFontState
+    ShareCardSpec(
             mode = selectedMode,
             lines = selectedLines,
             title = snapshot.trackInfo.title,
@@ -419,10 +423,6 @@ fun SharePreviewScreen(
                 }
             }
 
-            val customCoverBgState = remember(isCoverSelected) { mutableStateOf(isCoverSelected) }
-        val customBoldFontState = remember(boldFont) { mutableStateOf(boldFont) }
-        var customCoverBg by customCoverBgState
-        var customBoldFont by customBoldFontState
         Row(
             modifier = Modifier
                 .fillMaxWidth()
