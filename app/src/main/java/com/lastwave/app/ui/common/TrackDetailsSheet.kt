@@ -172,7 +172,7 @@ private fun describeLiveResolution(state: MusicPlayerState): String {
     // so a reported 16 is corrected to 24 there rather than shown as 16. At or
     // below 48kHz nothing is assumed.
     val depth = resolveDepthForDisplay(state.bitDepth, rate)
-        ?: com.lastwave.app.playback.inferBitDepth(state.copy(bitDepth = null), allowRateGuess = false)
+        ?: com.Shify.app.playback.inferBitDepth(state.copy(bitDepth = null), allowRateGuess = false)
     val kbps = state.bitrateKbps
     // Never label a lossy codec as FLAC: the rate-only fallback below used to
     // append FLAC unconditionally, so an Opus stream read as "48 kHz FLAC".
@@ -221,7 +221,7 @@ class TrackDetailsViewModel @Inject constructor(
     private val genreResolver: GenreResolver,
     private val iTunesSearchClient: ITunesSearchClient,
     private val canvasRepository: CanvasRepository,
-    private val listeningStats: com.lastwave.app.data.scrobbler.TrackListeningStatsRepository,
+    private val listeningStats: com.Shify.app.data.scrobbler.TrackListeningStatsRepository,
 ) : ViewModel() {
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -324,7 +324,7 @@ class TrackDetailsViewModel @Inject constructor(
                     var listeners = 0L
                     var loved = false
 
-                    val (cleanTitle, cleanArtist) = com.lastwave.app.util.cleanScrobbleMetadata(title, artist)
+                    val (cleanTitle, cleanArtist) = com.Shify.app.util.cleanScrobbleMetadata(title, artist)
                     val primaryArtist = com.lastwave.app.util.ArtistHelper.primaryArtist(cleanArtist).ifBlank { cleanArtist }
 
                     suspend fun queryLastFmTrackInfo(trackQuery: String, artistQuery: String) {
@@ -400,7 +400,7 @@ class TrackDetailsViewModel @Inject constructor(
                     }.getOrNull()
 
                     // Fallback to recent tracks if gettrackscrobbles had no match
-                    val targetLooseKey = com.lastwave.app.data.local.db.listeningTrackKey(cleanTitle, primaryArtist)
+                    val targetLooseKey = com.Shify.app.data.local.db.listeningTrackKey(cleanTitle, primaryArtist)
                     val recentFallback = if (lastPlayed == null) {
                         runCatching {
                             val recentResp = lastFmApi.get(
@@ -417,7 +417,7 @@ class TrackDetailsViewModel @Inject constructor(
                                 val parsed = json.decodeFromString<RecentTracksEnvelope>(body)
                                 val match = parsed.recenttracks?.track?.tracks?.firstOrNull {
                                     (it.name.equals(title, ignoreCase = true) && it.artist.displayName.equals(artist, ignoreCase = true)) ||
-                                        com.lastwave.app.data.local.db.listeningTrackKey(it.name, it.artist.displayName) == targetLooseKey
+                                        com.Shify.app.data.local.db.listeningTrackKey(it.name, it.artist.displayName) == targetLooseKey
                                 }
                                 if (match?.isNowPlaying == true) {
                                     "Playing now"

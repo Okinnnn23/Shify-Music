@@ -55,7 +55,7 @@ class SearchHistoryRepository @Inject constructor(
     }
 
     companion object {
-        private const val PREFS_NAME = "lastwave_search_history"
+        private const val PREFS_NAME = "Shify_search_history"
         private const val KEY_HISTORY = "recent_queries"
         private const val MAX_HISTORY_ITEMS = 25
     }

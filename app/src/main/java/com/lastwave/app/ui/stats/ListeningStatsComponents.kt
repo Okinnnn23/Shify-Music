@@ -366,7 +366,7 @@ fun RankedCategoryRow(
                     )
                 }
                 Spacer(Modifier.width(14.dp))
-                com.lastwave.app.ui.common.ArtworkImage(
+                com.Shify.app.ui.common.ArtworkImage(
                     name = item.artworkName,
                     artist = item.artworkArtist,
                     embeddedUrl = item.artworkUrl,

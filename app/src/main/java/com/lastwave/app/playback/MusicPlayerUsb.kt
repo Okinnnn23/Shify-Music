@@ -322,7 +322,7 @@ internal fun MusicPlayer.setupSpatializerListener() {
      * the Bit-Perfect toggle decides bypass, volume policy and verdict.
      * The SOURCE rate always drives the output-stream request (44.1/48/
      * 88.2/96/176.4/192/352.8/384 kHz) â€” never a fixed 48 kHz â€” so no
-     * LastWave resampler runs when the route accepts the source format.
+     * Shify resampler runs when the route accepts the source format.
      */
 internal fun MusicPlayer.applyDacRoutingFor(sourceRateHz: Int?, streamCodec: String? = null) {
         val isSpatial = isSpatialAudioCodec(streamCodec) || isSpatialAudioCodec(_state.value.audioCodec)
@@ -456,7 +456,7 @@ internal fun MusicPlayer.manageDacSystemVolume(engaged: Boolean) {
     }
 
 internal fun MusicPlayer.volumeSessionPrefs() =
-        appContext.getSharedPreferences("lastwave_bitperfect_volume", Context.MODE_PRIVATE)
+        appContext.getSharedPreferences("Shify_bitperfect_volume", Context.MODE_PRIVATE)
 
 internal fun MusicPlayer.persistedVolumeManaged(): Boolean = runCatching {
         volumeSessionPrefs().getBoolean(KEY_VOLUME_MANAGED, false)

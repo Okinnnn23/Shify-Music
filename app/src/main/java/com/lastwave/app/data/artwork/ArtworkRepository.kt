@@ -54,7 +54,7 @@ class ArtworkRepository @Inject constructor(
     private val cacheDao: ArtworkCacheDao,
     private val lastFm: LastFmTrackInfoProvider,
     private val itunes: ITunesArtworkProvider,
-    private val innerTube: com.lastwave.app.data.music.InnerTubeMusicApi,
+    private val innerTube: com.Shify.app.data.music.InnerTubeMusicApi,
     private val http: okhttp3.OkHttpClient,
 ) {
     private val _resolved = MutableStateFlow<Map<String, String>>(emptyMap())
@@ -409,7 +409,7 @@ class ArtworkRepository @Inject constructor(
     private fun lyricsTitleOk(songTitle: String, title: String): Boolean {
         if (songTitle.isBlank() || title.isBlank()) return false
         if (songTitle.equals(title, ignoreCase = true)) return true
-        if (!com.lastwave.app.data.lyrics.LrclibLyricsApi.sameVersion(title, songTitle)) return false
+        if (!com.Shify.app.data.lyrics.LrclibLyricsApi.sameVersion(title, songTitle)) return false
         return com.lastwave.app.data.lyrics.LrclibLyricsApi.titlesMatch(
             com.lastwave.app.data.lyrics.LrclibLyricsApi.cleanTrackTitle(songTitle),
             com.lastwave.app.data.lyrics.LrclibLyricsApi.cleanTrackTitle(title),
@@ -449,7 +449,7 @@ class ArtworkRepository @Inject constructor(
             .filter { ytVerified(it.title, it.artist, name, artist) }
         // Strongly prefer official YouTube Music thumbnails (googleusercontent/ggpht) over YouTube video thumbnails (ytimg)
         val best = verified.filter { ArtworkNormalizer.isYtMusicThumbnail(it.artworkUrl) }
-            .maxByOrNull { com.lastwave.app.data.music.TextMatch.matchScore(it, name, artist) }
+            .maxByOrNull { com.Shify.app.data.music.TextMatch.matchScore(it, name, artist) }
             ?: verified.maxByOrNull { com.lastwave.app.data.music.TextMatch.matchScore(it, name, artist) }
         val raw = best?.artworkUrl ?: return null
         return ArtworkNormalizer.upscaleYoutubeArtwork(raw)

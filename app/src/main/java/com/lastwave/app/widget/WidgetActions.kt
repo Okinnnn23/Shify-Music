@@ -20,9 +20,9 @@ import kotlinx.coroutines.delay
  * own receiver — no library, nothing that can leave the widget loading.
  */
 object WidgetActions {
-    const val ACTION_TOGGLE = "com.lastwave.app.widget.action.TOGGLE"
-    const val ACTION_NEXT = "com.lastwave.app.widget.action.NEXT"
-    const val ACTION_PREV = "com.lastwave.app.widget.action.PREV"
+    const val ACTION_TOGGLE = "com.Shify.app.widget.action.TOGGLE"
+    const val ACTION_NEXT = "com.Shify.app.widget.action.NEXT"
+    const val ACTION_PREV = "com.Shify.app.widget.action.PREV"
 
     private const val REQ_TOGGLE = 101
     private const val REQ_NEXT = 102

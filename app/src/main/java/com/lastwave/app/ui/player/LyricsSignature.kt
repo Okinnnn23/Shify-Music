@@ -206,7 +206,7 @@ internal fun LyricsSignatureStatus(mode: SignatureMode, onRetry: () -> Unit = {}
 }
 
 /**
- * LastWave's title card: song, artist, the gold provider credit and the
+ * Shify's title card: song, artist, the gold provider credit and the
  * glowing wordmark. One composable for every screen so they never drift.
  */
 @Composable
@@ -304,7 +304,7 @@ internal fun LyricsSignatureCard(
 }
 
 /**
- * "LastWave" with a soft artwork-coloured glow around the letters and a light
+ * "Shify" with a soft artwork-coloured glow around the letters and a light
  * sweep across them. The sweep is read in a draw lambda only, so it never
  * recomposes anything, and it stops with "remove animations" on.
  */
@@ -340,7 +340,7 @@ private fun SignatureWordmark(
             label = "lwSignatureSweep",
         )
     } else null
-    val text = "LastWave"
+    val text = "Shify"
     Box(modifier, contentAlignment = Alignment.Center) {
         // Glow: the same glyphs with a soft shadow under the wordmark. No
         // graphicsLayer here: a layer clips the blur to the text box and

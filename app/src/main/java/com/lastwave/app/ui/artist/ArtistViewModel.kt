@@ -133,7 +133,7 @@ class ArtistViewModel @Inject constructor(
                 throw e
             } catch (e: Exception) {
                 if (_uiState.value !is ArtistUiState.Success) {
-                    _uiState.value = ArtistUiState.Error(e.message ?: appContext.getString(com.lastwave.app.R.string.art_load_fail))
+                    _uiState.value = ArtistUiState.Error(e.message ?: appContext.getString(com.Shify.app.R.string.art_load_fail))
                 }
             }
         }

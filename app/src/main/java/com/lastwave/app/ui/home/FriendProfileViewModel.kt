@@ -123,7 +123,7 @@ class FriendProfileViewModel @Inject constructor(
                         it.copy(
                             isLoading = false,
                             isRefreshing = false,
-                            error = err.message ?: appContext.getString(com.lastwave.app.R.string.fr_load_error),
+                            error = err.message ?: appContext.getString(com.Shify.app.R.string.fr_load_error),
                         )
                     }
                 }
@@ -149,7 +149,7 @@ class FriendProfileViewModel @Inject constructor(
     }
 
     private fun parseRecent(
-        nowPlayingRaw: com.lastwave.app.data.model.RecentTrack?,
+        nowPlayingRaw: com.Shify.app.data.model.RecentTrack?,
         recentList: List<com.lastwave.app.data.model.RecentTrack>,
         topTracks: List<HomeTrack>,
     ): Pair<HomeTrack?, List<HomeTrack>> {

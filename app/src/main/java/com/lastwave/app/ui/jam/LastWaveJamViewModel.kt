@@ -56,7 +56,7 @@ data class JamUiState(
 )
 
 @HiltViewModel
-class LastWaveJamViewModel @Inject constructor(
+class ShifyJamViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val jamRepository: JamRepository,
     private val musicPlayer: MusicPlayer,
@@ -76,7 +76,7 @@ class LastWaveJamViewModel @Inject constructor(
     val chatMessages: StateFlow<List<ChatMessagePayload>> = jamRepository.chatMessages
 
     /** Server rejections shown inside a room (cooldown, host rules). */
-    val notice: StateFlow<com.lastwave.app.data.jam.JamNotice?> = jamRepository.notice
+    val notice: StateFlow<com.Shify.app.data.jam.JamNotice?> = jamRepository.notice
 
     fun clearNotice() = jamRepository.clearNotice()
 
@@ -304,11 +304,11 @@ class LastWaveJamViewModel @Inject constructor(
         val inviteLink = jamRepository.inviteLink(roomCode)
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "Join my LastWave Jam session")
-            putExtra(Intent.EXTRA_TEXT, "Join my LastWave Jam session! Room code: $roomCode\n$inviteLink")
+            putExtra(Intent.EXTRA_SUBJECT, "Join my Shify Jam session")
+            putExtra(Intent.EXTRA_TEXT, "Join my Shify Jam session! Room code: $roomCode\n$inviteLink")
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        val chooser = Intent.createChooser(shareIntent, "Share LastWave Jam Invite").apply {
+        val chooser = Intent.createChooser(shareIntent, "Share Shify Jam Invite").apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(chooser)

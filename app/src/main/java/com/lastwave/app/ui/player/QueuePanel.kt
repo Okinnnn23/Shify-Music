@@ -590,7 +590,7 @@ internal fun QueuePanel(
                                 ) {
                                     Icon(
                                         Icons.Rounded.DeleteOutline,
-                                        contentDescription = stringResource(com.lastwave.app.R.string.player_delete_cd),
+                                        contentDescription = stringResource(com.Shify.app.R.string.player_delete_cd),
                                         tint = MaterialTheme.colorScheme.onErrorContainer,
                                     )
                                 }
@@ -653,7 +653,7 @@ internal fun QueuePanel(
                                     ) {
                                         Icon(
                                             Icons.Rounded.MoreVert,
-                                            contentDescription = stringResource(com.lastwave.app.R.string.player_menu_cd),
+                                            contentDescription = stringResource(com.Shify.app.R.string.player_menu_cd),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
@@ -795,7 +795,7 @@ internal fun QueuePanel(
     menuIndex?.let { index ->
         val itemTrack = state.queue.getOrNull(index)
         if (itemTrack != null) {
-            com.lastwave.app.ui.common.TrackContextMenuSheet(
+            com.Shify.app.ui.common.TrackContextMenuSheet(
                 target = com.lastwave.app.ui.common.TrackMenuTarget.Track(itemTrack.title, itemTrack.artist, itemTrack.album ?: ""),
                 capabilities = com.lastwave.app.ui.common.TrackMenuCapabilities(),
                 playableTrack = itemTrack,

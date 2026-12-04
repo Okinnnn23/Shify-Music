@@ -685,10 +685,10 @@ internal fun AudioControlsSheet(
                 }
             }
 
-            com.lastwave.app.ui.common.ConnectedButtonGroup(
+            com.Shify.app.ui.common.ConnectedButtonGroup(
                 items = listOf(
                     com.lastwave.app.ui.common.ConnectedButtonItem("Equalizer", Icons.Rounded.GraphicEq),
-                    com.lastwave.app.ui.common.ConnectedButtonItem("Auto EQ", Icons.Rounded.Headphones),
+                    com.Shify.app.ui.common.ConnectedButtonItem("Auto EQ", Icons.Rounded.Headphones),
                 ),
                 selectedIndices = buildSet {
                     if (equalizerEnabled) add(0)

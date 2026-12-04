@@ -28,7 +28,7 @@ data class ListeningHistoryEntity(
 )
 
 fun listeningTrackKey(title: String, artist: String): String {
-    val (cleanTitle, cleanArtist) = com.lastwave.app.util.cleanScrobbleMetadata(title, artist)
+    val (cleanTitle, cleanArtist) = com.Shify.app.util.cleanScrobbleMetadata(title, artist)
     return "${cleanTitle.trim()}|${cleanArtist.trim()}".lowercase(Locale.ROOT)
 }
 

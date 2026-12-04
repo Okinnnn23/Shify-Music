@@ -458,7 +458,7 @@ internal fun AddToPlaylistDialog(
             val playlist = duplicatePlaylists.first()
             AlertDialog(
                 onDismissRequest = { duplicateConfirmation = null },
-                title = { Text(stringResource(com.lastwave.app.R.string.add_dup_single_title)) },
+                title = { Text(stringResource(com.Shify.app.R.string.add_dup_single_title)) },
                 text = {
                     Text(
                         stringResource(com.lastwave.app.R.string.add_dup_single_text, track.title, track.artist, playlist.title),
@@ -557,7 +557,7 @@ internal fun AddToPlaylistDialog(
                 ) {
                     Text(
                         when {
-                            duplicatePlaylistIds.isNotEmpty() -> stringResource(com.lastwave.app.R.string.add_dup_add_anyway)
+                            duplicatePlaylistIds.isNotEmpty() -> stringResource(com.Shify.app.R.string.add_dup_add_anyway)
                             missingCount > 0 -> stringResource(com.lastwave.app.R.string.add_dup_add_missing)
                             else -> stringResource(com.lastwave.app.R.string.add_dup_leave)
                         },
@@ -623,7 +623,7 @@ internal fun AddToPlaylistDialog(
                             showCreateDialog = false
                         },
                     ) {
-                        Text(stringResource(com.lastwave.app.R.string.add_create_and_add))
+                        Text(stringResource(com.Shify.app.R.string.add_create_and_add))
                     }
                 },
                 dismissButton = {
@@ -668,7 +668,7 @@ internal fun AddToPlaylistDialog(
                     onClick = { showCreateDialog = true },
                     modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
                 ) {
-                    Icon(Icons.Rounded.Add, contentDescription = stringResource(com.lastwave.app.R.string.player_create_cd))
+                    Icon(Icons.Rounded.Add, contentDescription = stringResource(com.Shify.app.R.string.player_create_cd))
                 }
             }
 
@@ -795,7 +795,7 @@ internal fun AddToPlaylistDialog(
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TextButton(onClick = onDismiss) { Text(stringResource(com.lastwave.app.R.string.common_cancel)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(com.Shify.app.R.string.common_cancel)) }
                 Spacer(Modifier.width(8.dp))
                 Button(
                     onClick = { requestAdd(selectedPlaylistIds) },
@@ -846,7 +846,7 @@ private fun AddToOfflinePlaylistDialog(
     if (showCreateDialog) {
         AlertDialog(
             onDismissRequest = { showCreateDialog = false },
-            title = { Text(stringResource(com.lastwave.app.R.string.local_new_playlist)) },
+            title = { Text(stringResource(com.Shify.app.R.string.local_new_playlist)) },
             text = {
                 OutlinedTextField(
                     value = newName,
@@ -1036,7 +1036,7 @@ private fun AddToOfflinePlaylistDialog(
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TextButton(onClick = onDismiss) { Text(stringResource(com.lastwave.app.R.string.common_cancel)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(com.Shify.app.R.string.common_cancel)) }
                 Spacer(Modifier.width(8.dp))
                 Button(
                     onClick = { onAdd(selectedIds) },

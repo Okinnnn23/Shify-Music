@@ -376,7 +376,7 @@ internal fun FullPlayer(
     lyricsButtonsAutoHideSeconds: Int = 5,
     /** Language the lyric translate button targets; blank = app language. */
     translationLanguage: String = "",
-    canvas: com.lastwave.app.data.canvas.CanvasArtwork? = null,
+    canvas: com.Shify.app.data.canvas.CanvasArtwork? = null,
     canvasEnabled: Boolean = true,
     canvasFullBleedEnabled: Boolean = true,
     canvasGradientBlurEnabled: Boolean = false,
@@ -974,7 +974,7 @@ internal fun FullPlayer(
                             canvasAspect <= 0.72f
                         } else {
                             // Spotify Canvas is natively 9:16 vertical by specification
-                            activeCanvas.source == com.lastwave.app.data.canvas.CanvasSource.SPOTIFY
+                            activeCanvas.source == com.Shify.app.data.canvas.CanvasSource.SPOTIFY
                         }
                     }
 
@@ -1200,7 +1200,7 @@ internal fun FullPlayer(
                                     if (currentTab == FullPlayerTab.LYRICS) {
                                         "${track.title} • ${track.artist}"
                                     } else {
-                                        state.sourceLabel.takeIf { it.isNotBlank() } ?: "LastWave"
+                                        state.sourceLabel.takeIf { it.isNotBlank() } ?: "Shify"
                                     },
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (isThemeLight) Color(0xFF444448) else Color.White.copy(alpha = 0.70f),
@@ -1808,7 +1808,7 @@ internal fun FullPlayer(
                                                         Box(contentAlignment = Alignment.Center) {
                                                             Icon(
                                                                 Icons.Rounded.FastRewind,
-                                                                contentDescription = stringResource(com.lastwave.app.R.string.player_seek_back_cd),
+                                                                contentDescription = stringResource(com.Shify.app.R.string.player_seek_back_cd),
                                                                 tint = Color.White,
                                                                 modifier = Modifier.size(28.dp),
                                                             )
@@ -1853,7 +1853,7 @@ internal fun FullPlayer(
                                                         Box(contentAlignment = Alignment.Center) {
                                                             Icon(
                                                                 Icons.Rounded.FastForward,
-                                                                contentDescription = stringResource(com.lastwave.app.R.string.player_seek_fwd_cd),
+                                                                contentDescription = stringResource(com.Shify.app.R.string.player_seek_fwd_cd),
                                                                 tint = Color.White,
                                                                 modifier = Modifier.size(28.dp),
                                                             )
@@ -1900,7 +1900,7 @@ internal fun FullPlayer(
                                             )
                                             Spacer(Modifier.height(4.dp))
                                             val splitArtists = remember(track.artist) {
-                                                com.lastwave.app.util.ArtistHelper.splitArtists(track.artist)
+                                                com.Shify.app.util.ArtistHelper.splitArtists(track.artist)
                                             }
                                             Row(
                                                 modifier = Modifier
@@ -2003,7 +2003,7 @@ internal fun FullPlayer(
                                                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                                         Icon(
                                                             Icons.Rounded.FormatQuote,
-                                                            contentDescription = stringResource(com.lastwave.app.R.string.player_show_lyrics_cd),
+                                                            contentDescription = stringResource(com.Shify.app.R.string.player_show_lyrics_cd),
                                                             modifier = Modifier.size(24.dp),
                                                         )
                                                     }

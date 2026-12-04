@@ -197,7 +197,7 @@ fun PlaylistDetailScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
-    val musicPlayer = com.lastwave.app.ui.player.LocalMusicPlayer.current
+    val musicPlayer = com.Shify.app.ui.player.LocalMusicPlayer.current
     val playbackState by musicPlayer.listPlaybackState.collectAsStateWithLifecycle()
 
     LaunchedEffect(playlistId) {
@@ -297,7 +297,7 @@ fun PlaylistDetailScreen(
 
     val isLikedPlaylist = playlist.mode == LIKED_SONGS_MODE ||
         playlist.title.equals("Liked Songs", ignoreCase = true) ||
-        playlist.remotePlaylistId?.let(com.lastwave.app.data.playlist.PlaylistImportManager::isYtLikedId) == true
+        playlist.remotePlaylistId?.let(com.Shify.app.data.playlist.PlaylistImportManager::isYtLikedId) == true
     val displayTrackIndices = remember(playlist.tracks, playlist.remotePlaylistId, playlist.mode, currentSort, sortAscending, searchQuery) {
         playlistTrackDisplayIndices(
             playlist.tracks, playlist.tracks, currentSort, sortAscending, searchQuery,
@@ -454,7 +454,7 @@ fun PlaylistDetailScreen(
                     // Metadata line (tracks count & date)
                     Text(
                         text = if (playlist.isYouTubeOnly) {
-                            playlist.remoteTrackCount?.let { stringResource(com.lastwave.app.R.string.pd_yt_subtitle, "$it") } ?: stringResource(com.lastwave.app.R.string.pd_yt_only)
+                            playlist.remoteTrackCount?.let { stringResource(com.Shify.app.R.string.pd_yt_subtitle, "$it") } ?: stringResource(com.Shify.app.R.string.pd_yt_only)
                         } else {
                             stringResource(com.lastwave.app.R.string.pd_subtitle_local, playlist.tracks.size, formatDate(playlist.createdAtMillis))
                         },
@@ -711,7 +711,7 @@ fun PlaylistDetailScreen(
                             trailingIcon = {
                                 if (searchQuery.isNotEmpty()) {
                                     IconButton(onClick = { searchQuery = "" }) {
-                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(com.lastwave.app.R.string.pd_clear_search_cd))
+                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(com.Shify.app.R.string.pd_clear_search_cd))
                                     }
                                 }
                             },
@@ -743,7 +743,7 @@ fun PlaylistDetailScreen(
                         contentAlignment = Alignment.Center,
                     ) {
                         if (state.isDetailLoading) {
-                            ExpressiveLoadingIndicator(message = stringResource(com.lastwave.app.R.string.pd_loading))
+                            ExpressiveLoadingIndicator(message = stringResource(com.Shify.app.R.string.pd_loading))
                         } else {
                             Text(
                                 stringResource(com.lastwave.app.R.string.pd_empty),
@@ -758,7 +758,7 @@ fun PlaylistDetailScreen(
                     item(key = "reorder_sort_hint", contentType = "hint") {
                         Text(
                             stringResource(
-                                if (searchQuery.isNotBlank()) com.lastwave.app.R.string.playlist_rearrange_clear_search
+                                if (searchQuery.isNotBlank()) com.Shify.app.R.string.playlist_rearrange_clear_search
                                 else com.lastwave.app.R.string.pd_reorder_hint,
                             ),
                             style = MaterialTheme.typography.bodySmall,
@@ -851,7 +851,7 @@ fun PlaylistDetailScreen(
                                 {
                                     Icon(
                                         Icons.Rounded.DragHandle,
-                                        stringResource(com.lastwave.app.R.string.queue_drag_hint),
+                                        stringResource(com.Shify.app.R.string.queue_drag_hint),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (isDragging) 1f else 0.6f),
                                         modifier = Modifier
                                             .padding(start = 4.dp)
@@ -993,7 +993,7 @@ fun PlaylistDetailScreen(
                 ) {
                     Icon(
                         Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(com.lastwave.app.R.string.pd_back_cd),
+                        contentDescription = stringResource(com.Shify.app.R.string.pd_back_cd),
                         tint = if (showScrolledHeader) MaterialTheme.colorScheme.onSurface else Color.White,
                         modifier = Modifier.size(22.dp),
                     )
@@ -1076,7 +1076,7 @@ fun PlaylistDetailScreen(
                         ) {
                             Icon(
                                 Icons.Rounded.Search,
-                                contentDescription = stringResource(com.lastwave.app.R.string.pd_search_cd),
+                                contentDescription = stringResource(com.Shify.app.R.string.pd_search_cd),
                                 tint = if (isSearchActive) MaterialTheme.colorScheme.primary else if (showScrolledHeader) MaterialTheme.colorScheme.onSurface else Color.White,
                             )
                         }
@@ -1121,7 +1121,7 @@ fun PlaylistDetailScreen(
                                 )
                             }
                             if (canMoveTracks && playlist.tracks.isNotEmpty()) DropdownMenuItem(
-                                text = { Text(stringResource(com.lastwave.app.R.string.pd_select_songs)) },
+                                text = { Text(stringResource(com.Shify.app.R.string.pd_select_songs)) },
                                 leadingIcon = { Icon(Icons.Rounded.Checklist, contentDescription = null) },
                                 onClick = {
                                     selectedKeys = emptySet()
@@ -1374,7 +1374,7 @@ fun PlaylistDetailScreen(
                         coverPicker.launch(arrayOf("image/*"))
                     },
                 ) {
-                    Text(if (playlist.customCoverUri.isNullOrBlank()) stringResource(com.lastwave.app.R.string.pl_choose_image) else stringResource(com.lastwave.app.R.string.pl_change_image))
+                    Text(if (playlist.customCoverUri.isNullOrBlank()) stringResource(com.Shify.app.R.string.pl_choose_image) else stringResource(com.lastwave.app.R.string.pl_change_image))
                 }
             },
             dismissButton = {
@@ -1400,7 +1400,7 @@ fun PlaylistDetailScreen(
             .sortedByDescending { it.mode == LIKED_SONGS_MODE }
         AlertDialog(
             onDismissRequest = { moveDialogOpen = false },
-            title = { Text(stringResource(com.lastwave.app.R.string.pd_move_to)) },
+            title = { Text(stringResource(com.Shify.app.R.string.pd_move_to)) },
             text = {
                 LazyColumn(Modifier.heightIn(max = 360.dp)) {
                     items(targets, key = { it.id }) { target ->

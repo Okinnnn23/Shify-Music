@@ -61,7 +61,7 @@ class YouTubeLoginViewModel @Inject constructor(
         if (_uiState.value.verifying) return
         val raw = rawCookieHeader.orEmpty()
         val cookies = runCatching {
-            com.lastwave.app.data.ytmusic.CookieNormalizer.normalize(raw)
+            com.Shify.app.data.ytmusic.CookieNormalizer.normalize(raw)
         }.getOrDefault(raw)
         val hasSapisid = listOf("__Secure-3PAPISID=", "SAPISID=", "APISID=").any { it in cookies }
         if (!hasSapisid) {
@@ -90,7 +90,7 @@ class YouTubeLoginViewModel @Inject constructor(
                 // flushed the final cookies yet, so re-read cookies between
                 // attempts instead of hammering instantly. Failure to resolve
                 // the name does NOT fail the connection.
-                var info: com.lastwave.app.data.music.YtAccountInfo? = null
+                var info: com.Shify.app.data.music.YtAccountInfo? = null
                 for ((attempt, waitMs) in longArrayOf(0L, 1_200L, 2_500L, 4_000L).withIndex()) {
                     if (waitMs > 0L) kotlinx.coroutines.delay(waitMs)
                     if (attempt > 0) {

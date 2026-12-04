@@ -159,7 +159,7 @@ class DiscordPresenceManager @Inject constructor(
         lock.withLock {
             val track = state.current
             // Only a playing track has a card. Discord keeps the last activity
-            // even after LastWave's process dies, and OEMs kill or freeze a
+            // even after Shify's process dies, and OEMs kill or freeze a
             // paused app within minutes, so a paused card stayed on profiles
             // for hours. This also keeps a restored session from publishing.
             if (!enabled || !DiscordPresence.isConfigured() || track == null ||

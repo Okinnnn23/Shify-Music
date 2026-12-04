@@ -203,7 +203,7 @@ internal fun Modifier.videoTapGestures(
 /** IPv4-first on ordinary networks; VPN transport detection preserves the VPN resolver's address order. */
 internal fun videoMediaHttp(context: android.content.Context): okhttp3.OkHttpClient =
     okhttp3.OkHttpClient.Builder()
-        .dns(com.lastwave.app.data.network.Ipv4FirstDnsResolver(context = context))
+        .dns(com.Shify.app.data.network.Ipv4FirstDnsResolver(context = context))
         .connectTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
         .readTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
         .build()

@@ -270,7 +270,7 @@ class DualDeckTransportCoordinator @Inject constructor(
             cueInMs = plan.cueInMs,
             overlapMs = minOf(left, LATE_FADE_MS),
             shape = MixShape.EQUAL_POWER,
-            style = com.lastwave.app.playback.automix.api.TransitionStyle.PERCEPTUAL_FADE,
+            style = com.Shify.app.playback.automix.api.TransitionStyle.PERCEPTUAL_FADE,
         )
         decision = late
         return late

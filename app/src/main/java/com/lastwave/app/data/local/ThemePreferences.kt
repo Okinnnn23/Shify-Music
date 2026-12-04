@@ -34,19 +34,19 @@ enum class ThemeMode(val storageValue: String) {
 
 data class ThemePrefs(
     val themeMode: ThemeMode = ThemeMode.DARK,
-    val accentColor: String = "#006B58",
-    val accentLight: String = "#5ADBBC",
-    val accentMode: AccentMode = AccentMode.DYNAMIC,
+    val accentColor: String = "#2979FF",
+    val accentLight: String = "#64B5F6",
+    val accentMode: AccentMode = AccentMode.MANUAL,
     val amoled: Boolean = true,
     /** Optional translucent glass chrome. Off by default for clean Material You Expressive surfaces. */
-    val liquidGlass: Boolean = true,
+    val liquidGlass: Boolean = false,
     /** Optional compact Material 3 floating dock instead of the standard bottom tabs. */
     val md3NavBar: Boolean = false,
     /** Whether bottom navigation tabs are completely hidden. */
     val hideNavTabs: Boolean = false,
     /** Haptic feedback on taps, buttons, toggles and gestures across the app. */
     val uiHaptics: Boolean = true,
-    /** Dedicated LastWave Signature Theme inspired by the app logo icon (#C9FB00 & #012226). */
+    /** Dedicated Shify Signature Theme inspired by the app logo icon (#2979FF & #012226). */
     val lastWaveTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
@@ -66,7 +66,7 @@ class ThemePreferences @Inject constructor(
         val MD3_NAV_BAR = booleanPreferencesKey("lw_md3NavBar")
         val HIDE_NAV_TABS = booleanPreferencesKey("lw_hideNavTabs")
         val UI_HAPTICS = booleanPreferencesKey("lw_ui_haptics")
-        val LASTWAVE_THEME = booleanPreferencesKey("lw_lastwave_theme")
+        val Shify_THEME = booleanPreferencesKey("lw_lastwave_theme")
         val USE_LEGACY_COLORS = booleanPreferencesKey("lw_useLegacyColors")
         val APP_ICON = stringPreferencesKey("lw_app_icon")
     }
@@ -76,15 +76,15 @@ class ThemePreferences @Inject constructor(
         .map { p ->
             ThemePrefs(
                 themeMode = ThemeMode.fromStorage(p.readSafely(Keys.THEME_MODE)),
-                accentColor = p.readSafely(Keys.ACCENT_COLOR) ?: "#006B58",
-                accentLight = p.readSafely(Keys.ACCENT_LIGHT) ?: "#5ADBBC",
+                accentColor = p.readSafely(Keys.ACCENT_COLOR) ?: "#2979FF",
+                accentLight = p.readSafely(Keys.ACCENT_LIGHT) ?: "#64B5F6",
                 accentMode = AccentMode.fromStorage(p.readSafely(Keys.ACCENT_MODE)),
                 amoled = p.readSafely(Keys.AMOLED) ?: false,
                 liquidGlass = p.readSafely(Keys.LIQUID_GLASS) ?: false,
                 md3NavBar = p.readSafely(Keys.MD3_NAV_BAR) ?: false,
                 hideNavTabs = p.readSafely(Keys.HIDE_NAV_TABS) ?: false,
                 uiHaptics = p.readSafely(Keys.UI_HAPTICS) ?: true,
-                lastWaveTheme = p.readSafely(Keys.LASTWAVE_THEME) ?: false,
+                ShifyTheme = p.readSafely(Keys.LASTWAVE_THEME) ?: false,
                 useLegacyColors = true,
                 appIcon = AppIcon.fromId(p.readSafely(Keys.APP_ICON)),
             )
@@ -106,7 +106,7 @@ class ThemePreferences @Inject constructor(
     suspend fun setMode(mode: AccentMode) {
         dataStore.edit {
             it[Keys.ACCENT_MODE] = mode.storageValue
-            if (mode == AccentMode.DYNAMIC || mode == AccentMode.MONOCHROME) {
+            if (mode == AccentMode.MANUAL || mode == AccentMode.MONOCHROME) {
                 it[Keys.LASTWAVE_THEME] = false
             }
         }
@@ -140,8 +140,8 @@ class ThemePreferences @Inject constructor(
         dataStore.edit {
             it[Keys.LASTWAVE_THEME] = enabled
             if (enabled) {
-                it[Keys.ACCENT_COLOR] = "#C9FB00"
-                it[Keys.ACCENT_LIGHT] = "#C9FB00"
+                it[Keys.ACCENT_COLOR] = "#2979FF"
+                it[Keys.ACCENT_LIGHT] = "#2979FF"
                 it[Keys.ACCENT_MODE] = AccentMode.MANUAL.storageValue
             }
         }

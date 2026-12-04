@@ -182,7 +182,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
             val themeViewModel: ThemeViewModel = hiltViewModel()
             val themeState by themeViewModel.uiState.collectAsStateWithLifecycle()
 
-            LastWaveTheme(themeState = themeState) {
+            ShifyTheme(themeState = themeState) {
                 val currentConfig = androidx.compose.ui.platform.LocalViewConfiguration.current
                 val customViewConfig = androidx.compose.runtime.remember(currentConfig) {
                     object : androidx.compose.ui.platform.ViewConfiguration by currentConfig {
@@ -218,7 +218,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
                             hideMiniPlayer = isJamScreen,
                             webContentScreen = isWebLoginScreen,
                         ) {
-                            LastWaveNavHost(navController)
+                            ShifyNavHost(navController)
                         }
                         // Desktop-style in-app update dialog, shared by every screen.
                         com.lastwave.app.ui.update.AppUpdateDialogHost()
@@ -257,7 +257,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
      */
     override fun onStop() {
         super.onStop()
-        com.lastwave.app.diagnostics.AppLog.flush()
+        com.Shify.app.diagnostics.AppLog.flush()
     }
 
     /**
@@ -269,7 +269,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
      */
     override fun onDestroy() {
         if (isFinishing) {
-            com.lastwave.app.diagnostics.Diagnostics.markCleanShutdown(this)
+            com.Shify.app.diagnostics.Diagnostics.markCleanShutdown(this)
         }
         super.onDestroy()
     }
@@ -311,7 +311,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
 
     private fun handlePlaybackIntent(intent: Intent?) {
         if (intent?.action == android.provider.MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH) {
-            val playbackIntent = Intent(this, com.lastwave.app.playback.MusicPlaybackService::class.java)
+            val playbackIntent = Intent(this, com.Shify.app.playback.MusicPlaybackService::class.java)
                 .setAction(intent.action)
             intent.extras?.let { playbackIntent.putExtras(it) }
             androidx.core.content.ContextCompat.startForegroundService(this, playbackIntent)
@@ -340,7 +340,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
             runCatching { appRouteNavigator.get().navigateTo(Screen.Search.createRoute()) }
             return
         }
-        if (intent.action == com.lastwave.app.widget.wave.WaveWidgetNavigation.ACTION_OPEN_NOW_PLAYING) {
+        if (intent.action == com.Shify.app.widget.wave.WaveWidgetNavigation.ACTION_OPEN_NOW_PLAYING) {
             com.lastwave.app.widget.wave.WaveWidgetNavigation.requestOpen()
             return
         }
@@ -352,7 +352,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
             runCatching { appRouteNavigator.get().navigateTo(Screen.Jam.createRoute(code)) }
             return
         }
-        val isDownloadsTarget = intent.action == com.lastwave.app.data.download.TrackDownloadManager.ACTION_VIEW_DOWNLOADS ||
+        val isDownloadsTarget = intent.action == com.Shify.app.data.download.TrackDownloadManager.ACTION_VIEW_DOWNLOADS ||
             intent.getStringExtra(com.lastwave.app.data.download.TrackDownloadManager.EXTRA_NAVIGATE_TO) == Screen.Downloads.route
         if (isDownloadsTarget) {
             runCatching { appRouteNavigator.get().navigateTo(Screen.Downloads.route) }
@@ -410,7 +410,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
     }
 
     private companion object {
-        const val STARTUP_TAG = "LastWaveStartup"
+        const val STARTUP_TAG = "ShifyStartup"
         @Volatile
         var hasPromptedAudioThisSession = false
     }

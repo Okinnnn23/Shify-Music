@@ -115,7 +115,7 @@ class HomeRepository @Inject constructor(
         checks.awaitAll().filterNotNull()
     }
 
-    private suspend fun requireSession(): com.lastwave.app.data.local.SessionData =
+    private suspend fun requireSession(): com.Shify.app.data.local.SessionData =
         sessionPreferences.awaitLoadedSession()
 
     private suspend fun fetchStatsBody(params: Map<String, String>): Result<String> = try {
@@ -171,7 +171,7 @@ class HomeRepository @Inject constructor(
     }
 
     private suspend fun fetchRecentTracksInternal(
-        session: com.lastwave.app.data.local.SessionData,
+        session: com.Shify.app.data.local.SessionData,
         targetUser: String,
         page: Int,
         limit: Int,
@@ -261,7 +261,7 @@ class HomeRepository @Inject constructor(
     }
 
     private suspend fun fetchStatsInternal(
-        session: com.lastwave.app.data.local.SessionData,
+        session: com.Shify.app.data.local.SessionData,
         targetUser: String,
     ): Result<HomeStats> = try {
         if (targetUser.isBlank() || targetUser.equals("Guest User", ignoreCase = true)) {

@@ -327,7 +327,7 @@ internal fun MusicPlayer.updateCrossfade(positionMs: Long): Boolean {
             standbyQueue.getOrNull(nextIndex)?.mediaId == nextItem?.mediaId
         val standby = currentStandby()
         val isNextLocal = nextItem?.mediaId?.startsWith("local:") == true
-        val isNextNonPlaceholder = nextItem?.localConfiguration?.uri?.scheme?.let { it != "lastwave" } == true
+        val isNextNonPlaceholder = nextItem?.localConfiguration?.uri?.scheme?.let { it != "Shify" } == true
         val isStreamDead = stream?.isExpired() == true
 
         val plan = planCrossfade(
@@ -463,7 +463,7 @@ internal fun MusicPlayer.handOffCrossfade(standby: ExoPlayer, overlapMs: Long) {
         musicHapticsController.bindToPlayer(standby)
         musicHapticsController.onAudioSessionIdChanged(standby.audioSessionId)
         standby.addListener(listener)
-        // Keep handleAudioFocus = false: LastWave manages audio focus manually via requestMediaAudioFocus().
+        // Keep handleAudioFocus = false: Shify manages audio focus manually via requestMediaAudioFocus().
         // Setting true here activates ExoPlayer's internal AudioFocusManager which steals focus, causing Android
         // to send AUDIOFOCUS_LOSS (-1) to LastWave's own focus listener, immediately pausing playback.
         standby.setAudioAttributes(standby.audioAttributes, false)

@@ -31,15 +31,15 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 object WaveWidgetActions {
-    const val ACTION_TOGGLE = "com.lastwave.app.wave.action.TOGGLE"
-    const val ACTION_NEXT = "com.lastwave.app.wave.action.NEXT"
-    const val ACTION_PREVIOUS = "com.lastwave.app.wave.action.PREVIOUS"
-    const val ACTION_LIKE = "com.lastwave.app.wave.action.LIKE"
-    const val ACTION_SHUFFLE = "com.lastwave.app.wave.action.SHUFFLE"
-    const val ACTION_REPEAT = "com.lastwave.app.wave.action.REPEAT"
-    const val ACTION_JUMP = "com.lastwave.app.wave.action.JUMP"
-    const val ACTION_RECENT = "com.lastwave.app.wave.action.RECENT"
-    const val ACTION_PLAYLIST = "com.lastwave.app.wave.action.PLAYLIST"
+    const val ACTION_TOGGLE = "com.Shify.app.wave.action.TOGGLE"
+    const val ACTION_NEXT = "com.Shify.app.wave.action.NEXT"
+    const val ACTION_PREVIOUS = "com.Shify.app.wave.action.PREVIOUS"
+    const val ACTION_LIKE = "com.Shify.app.wave.action.LIKE"
+    const val ACTION_SHUFFLE = "com.Shify.app.wave.action.SHUFFLE"
+    const val ACTION_REPEAT = "com.Shify.app.wave.action.REPEAT"
+    const val ACTION_JUMP = "com.Shify.app.wave.action.JUMP"
+    const val ACTION_RECENT = "com.Shify.app.wave.action.RECENT"
+    const val ACTION_PLAYLIST = "com.Shify.app.wave.action.PLAYLIST"
 
     const val PLAYLIST_LIKED = "liked"
     const val PLAYLIST_RECENT = "recent"
@@ -54,7 +54,7 @@ object WaveWidgetActions {
         val intent = Intent(context, WaveWidgetActionReceiver::class.java).apply {
             this.action = action
             data = Uri.Builder()
-                .scheme("lastwave")
+                .scheme("Shify")
                 .authority("wave-widget")
                 .appendPath(widgetId.toString())
                 .appendPath(action.substringAfterLast('.'))
@@ -84,7 +84,7 @@ object WaveWidgetActions {
         stableRequestCode("$appWidgetId|search"),
         Intent(context, MainShellActivity::class.java)
             .setAction(Intent.ACTION_SEARCH)
-            .setData(Uri.parse("lastwave://wave-widget/$appWidgetId/search"))
+            .setData(Uri.parse("Shify://wave-widget/$appWidgetId/search"))
             .putExtra("widget_navigation", "search")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,

@@ -412,7 +412,7 @@ internal fun ModernLyricsControls(
         ) {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = if (com.lastwave.app.ui.theme.LocalIsDarkTheme.current) {
+                color = if (com.Shify.app.ui.theme.LocalIsDarkTheme.current) {
                     Color.Black.copy(alpha = 0.35f)
                 } else {
                     MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f)

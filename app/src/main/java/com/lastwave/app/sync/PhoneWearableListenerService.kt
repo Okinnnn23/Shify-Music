@@ -16,7 +16,7 @@ class PhoneWearableListenerService : WearableListenerService() {
     @Inject lateinit var bridgeProvider: Lazy<PhoneWearableBridge>
 
     override fun onMessageReceived(event: MessageEvent) {
-        if (!event.path.startsWith("/lastwave/") || event.data.size > 90_000) return
+        if (!event.path.startsWith("/Shify/") || event.data.size > 90_000) return
         // Play services keeps this worker alive until the request finishes, including
         // commands received while the phone UI is closed.
         runBlocking {

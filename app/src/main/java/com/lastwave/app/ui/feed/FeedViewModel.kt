@@ -100,7 +100,7 @@ class FeedViewModel @Inject constructor(
     private val innerTube: InnerTubeMusicApi,
     private val recommendationRepository: RecommendationRepository,
     private val ytAuth: YtMusicAuthManager,
-    private val discoverRepository: com.lastwave.app.data.discover.DiscoverRepository,
+    private val discoverRepository: com.Shify.app.data.discover.DiscoverRepository,
     private val genresRepository: com.lastwave.app.data.generate.GenresRepository,
     private val songPlayStatsDao: SongPlayStatsDao,
     private val tasteProfileProvider: TasteProfileProvider,
@@ -367,7 +367,7 @@ class FeedViewModel @Inject constructor(
             } catch (_: Exception) {
                 ensureActive()
                 _uiState.update {
-                    it.copy(isLoading = false, isFeedUpdating = false, isRefreshing = false, isRefreshIndicatorVisible = false, error = appContext.getString(com.lastwave.app.R.string.feed_update_error))
+                    it.copy(isLoading = false, isFeedUpdating = false, isRefreshing = false, isRefreshIndicatorVisible = false, error = appContext.getString(com.Shify.app.R.string.feed_update_error))
                 }
             } finally {
                 // Every exit above the success path — cancellation mid-load
@@ -470,7 +470,7 @@ class FeedViewModel @Inject constructor(
                             isRefreshing = false,
                             isRefreshIndicatorVisible = false,
                             chipBackgroundUrl = null,
-                            error = appContext.getString(com.lastwave.app.R.string.feed_update_error),
+                            error = appContext.getString(com.Shify.app.R.string.feed_update_error),
                         )
                     }
                 }
@@ -817,7 +817,7 @@ class FeedViewModel @Inject constructor(
             if (playlistId.isNullOrBlank()) {
                 val feed = _uiState.value.feedData
                 val found = feed.ytSuggestedPlaylists.firstOrNull { it.title.contains("Discover Mix", ignoreCase = true) }
-                    ?: feed.nativeShelves.flatMap { it.items }.filterIsInstance<com.lastwave.app.data.music.HomeShelfItem.Playlist>()
+                    ?: feed.nativeShelves.flatMap { it.items }.filterIsInstance<com.Shify.app.data.music.HomeShelfItem.Playlist>()
                         .map { it.playlist }.firstOrNull { it.title.contains("Discover Mix", ignoreCase = true) }
                 playlistId = found?.id
             }
@@ -840,7 +840,7 @@ class FeedViewModel @Inject constructor(
             if (playlistId.isNullOrBlank()) {
                 val feed = _uiState.value.feedData
                 val found = feed.ytSuggestedPlaylists.firstOrNull { it.title.contains("Discover Mix", ignoreCase = true) }
-                    ?: feed.nativeShelves.flatMap { it.items }.filterIsInstance<com.lastwave.app.data.music.HomeShelfItem.Playlist>()
+                    ?: feed.nativeShelves.flatMap { it.items }.filterIsInstance<com.Shify.app.data.music.HomeShelfItem.Playlist>()
                         .map { it.playlist }.firstOrNull { it.title.contains("Discover Mix", ignoreCase = true) }
                 playlistId = found?.id
             }

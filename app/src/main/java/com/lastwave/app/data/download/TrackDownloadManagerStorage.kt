@@ -811,7 +811,7 @@ internal suspend fun TrackDownloadManager.syncDownloadsFromStorageImpl() = withC
         runCatching { repairCorruptedDownloadMetadata() }
         val existingEntities = downloadedTrackDao.getAllList().toMutableList()
         // Storage scans can discover new downloads, but must also reconcile
-        // rows whose files were removed outside LastWave (for example in a
+        // rows whose files were removed outside Shify (for example in a
         // file manager). Otherwise Room keeps showing a song that no longer
         // exists on disk forever.
         val missingTracks = existingEntities.filter { recordedAudioAvailability(it) == false }
@@ -1082,14 +1082,14 @@ internal fun TrackDownloadManager.storageVolumeRootMissing(file: File): Boolean 
         return !root.isDirectory || root.list().isNullOrEmpty()
     }
 
-internal fun com.lastwave.app.data.music.YouTubeAudioStream.isOpusStream(): Boolean {
+internal fun com.Shify.app.data.music.YouTubeAudioStream.isOpusStream(): Boolean {
         val m = mimeType.orEmpty().lowercase()
         return m.contains("webm") || m.contains("ogg") ||
             codec.orEmpty().contains("opus", ignoreCase = true)
     }
 
 /** Same test the resolver's [probeStream] uses: an .m3u8 manifest is not a downloadable file. */
-internal fun com.lastwave.app.data.music.YouTubeAudioStream.isHlsPlaylist(): Boolean =
+internal fun com.Shify.app.data.music.YouTubeAudioStream.isHlsPlaylist(): Boolean =
         mimeType?.contains("mpegurl", ignoreCase = true) == true ||
             url.substringBefore('?').endsWith(".m3u8", ignoreCase = true) ||
             codec?.equals("hls", ignoreCase = true) == true

@@ -232,7 +232,7 @@ internal fun SquareItemCard(
                 artworkUrl = ep.artworkUrl,
                 fallbackIcon = Icons.Rounded.Mic,
                 onClick = { onPlayTrack(ep.toYouTubeMusicTrack(), shelfTitle) },
-                cardWidth = com.lastwave.app.ui.feed.cards.rememberSquareCardWidth(),
+                cardWidth = com.Shify.app.ui.feed.cards.rememberSquareCardWidth(),
             )
         }
     }
@@ -289,7 +289,7 @@ internal fun WideItemCard(
                 infoLine = listOfNotNull(ep.subtitle, ep.showName).joinToString(" \u2022 "),
                 artworkUrl = ep.artworkUrl,
                 onClick = { onPlayTrack(ep.toYouTubeMusicTrack(), shelfTitle) },
-                cardWidth = com.lastwave.app.ui.feed.cards.rememberWideCardWidth(),
+                cardWidth = com.Shify.app.ui.feed.cards.rememberWideCardWidth(),
             )
         }
     }
@@ -349,7 +349,7 @@ internal fun FeaturedItemCard(
                 artworkUrl = ep.artworkUrl,
                 caption = shelfItem.caption,
                 onClick = { onPlayTrack(ep.toYouTubeMusicTrack(), shelfTitle) },
-                cardWidth = com.lastwave.app.ui.feed.cards.rememberFeaturedCardWidth(),
+                cardWidth = com.Shify.app.ui.feed.cards.rememberFeaturedCardWidth(),
             )
         }
     }

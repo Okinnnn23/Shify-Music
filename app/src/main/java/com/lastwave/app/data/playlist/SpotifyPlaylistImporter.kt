@@ -567,7 +567,7 @@ class SpotifyPlaylistImporter @Inject constructor(
      * retried. Same artist credit on every try: the loose artist check let "Paul Personne"
      * alone accept "P. Paul Fenech".
      */
-    private suspend fun findMatch(row: ExternalTrackRow): com.lastwave.app.data.music.YouTubeMusicTrack? {
+    private suspend fun findMatch(row: ExternalTrackRow): com.Shify.app.data.music.YouTubeMusicTrack? {
         val title = youTubeStyleTitle(row.title)
         repeat(MATCH_ATTEMPTS) { attempt ->
             if (attempt > 0) delay(MATCH_RETRY_BACKOFF_MS * attempt)

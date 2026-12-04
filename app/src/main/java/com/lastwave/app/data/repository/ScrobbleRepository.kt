@@ -49,7 +49,7 @@ class ScrobbleRepository @Inject constructor(
     private val sessionPreferences: SessionPreferences,
     private val rateGuard: LastFmRateGuard,
     private val extras: ExtraScrobblers,
-    private val history: com.lastwave.app.data.local.db.ListeningHistoryDao,
+    private val history: com.Shify.app.data.local.db.ListeningHistoryDao,
 ) {
     private val json = Json { ignoreUnknownKeys = true }
     private val callMutex = Mutex()
@@ -113,7 +113,7 @@ class ScrobbleRepository @Inject constructor(
         }
         if (track.isNotBlank() && artist.isNotBlank() && timestampSec > 0L) {
             // The detector already qualified this play; retries must keep its original timestamp.
-            val key = com.lastwave.app.data.local.db.listeningTrackKey(track, artist)
+            val key = com.Shify.app.data.local.db.listeningTrackKey(track, artist)
             val timestampMs = timestampSec * 1000L
             try {
                 history.insert(listOf(com.lastwave.app.data.local.db.ListeningHistoryEntity(

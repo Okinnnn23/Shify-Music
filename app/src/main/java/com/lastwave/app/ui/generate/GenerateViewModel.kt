@@ -32,24 +32,24 @@ private const val GENERATION_TIMEOUT_MS = 60_000L
  *  gaps when connected, and guest/offline falls back to local + charts. */
 enum class GenerateMode(val labelRes: Int, val descriptionRes: Int, val storageValue: String) {
     TOP(com.lastwave.app.R.string.gen_mode_top, com.lastwave.app.R.string.gen_mode_top_desc, "top"),
-    RECENT(com.lastwave.app.R.string.gen_mode_recent, com.lastwave.app.R.string.gen_mode_recent_desc, "recent"),
-    SIMILAR_TRACKS(com.lastwave.app.R.string.gen_mode_song_radio, com.lastwave.app.R.string.gen_mode_song_radio_desc, "similar-tracks"),
-    SIMILAR_ARTISTS(com.lastwave.app.R.string.gen_mode_sim_artists, com.lastwave.app.R.string.gen_mode_sim_artists_desc, "similar-artists"),
-    TAG(com.lastwave.app.R.string.gen_mode_tag, com.lastwave.app.R.string.gen_mode_tag_desc, "tag"),
-    MIX(com.lastwave.app.R.string.gen_mode_mix, com.lastwave.app.R.string.gen_mode_mix_desc, "mix"),
-    RECOMMENDATIONS(com.lastwave.app.R.string.gen_mode_reco, com.lastwave.app.R.string.gen_mode_reco_desc, "recommendations"),
-    NEVER_HEARD(com.lastwave.app.R.string.gen_mode_never, com.lastwave.app.R.string.gen_mode_never_desc, "never-heard"),
-    LIBRARY(com.lastwave.app.R.string.gen_mode_library, com.lastwave.app.R.string.gen_mode_library_desc, "library"),
+    RECENT(com.Shify.app.R.string.gen_mode_recent, com.lastwave.app.R.string.gen_mode_recent_desc, "recent"),
+    SIMILAR_TRACKS(com.Shify.app.R.string.gen_mode_song_radio, com.lastwave.app.R.string.gen_mode_song_radio_desc, "similar-tracks"),
+    SIMILAR_ARTISTS(com.Shify.app.R.string.gen_mode_sim_artists, com.lastwave.app.R.string.gen_mode_sim_artists_desc, "similar-artists"),
+    TAG(com.Shify.app.R.string.gen_mode_tag, com.lastwave.app.R.string.gen_mode_tag_desc, "tag"),
+    MIX(com.Shify.app.R.string.gen_mode_mix, com.lastwave.app.R.string.gen_mode_mix_desc, "mix"),
+    RECOMMENDATIONS(com.Shify.app.R.string.gen_mode_reco, com.lastwave.app.R.string.gen_mode_reco_desc, "recommendations"),
+    NEVER_HEARD(com.Shify.app.R.string.gen_mode_never, com.lastwave.app.R.string.gen_mode_never_desc, "never-heard"),
+    LIBRARY(com.Shify.app.R.string.gen_mode_library, com.lastwave.app.R.string.gen_mode_library_desc, "library"),
 }
 
 /** Exact 6 period chips shared by Top Tracks + My Library. */
 val GENERATE_PERIODS = listOf(
-    "overall" to com.lastwave.app.R.string.gen_period_all,
-    "12month" to com.lastwave.app.R.string.gen_period_12mo,
-    "6month" to com.lastwave.app.R.string.gen_period_6mo,
-    "3month" to com.lastwave.app.R.string.gen_period_3mo,
-    "1month" to com.lastwave.app.R.string.gen_period_1mo,
-    "7day" to com.lastwave.app.R.string.gen_period_7d,
+    "overall" to com.Shify.app.R.string.gen_period_all,
+    "12month" to com.Shify.app.R.string.gen_period_12mo,
+    "6month" to com.Shify.app.R.string.gen_period_6mo,
+    "3month" to com.Shify.app.R.string.gen_period_3mo,
+    "1month" to com.Shify.app.R.string.gen_period_1mo,
+    "7day" to com.Shify.app.R.string.gen_period_7d,
 )
 
 /** Exact 12 quick-select genre chips from generator.html's tag-suggestions. */
@@ -82,7 +82,7 @@ sealed interface GenerateNavEvent {
 class GenerateViewModel @Inject constructor(
     private val repository: GenerateRepository,
     private val playlistRepository: PlaylistRepository,
-    private val artworkRepository: com.lastwave.app.data.artwork.ArtworkRepository,
+    private val artworkRepository: com.Shify.app.data.artwork.ArtworkRepository,
     private val generationStatus: GenerationStatus,
     private val mixLauncher: MixLauncher,
     private val musicPlayer: com.lastwave.app.playback.MusicPlayer,

@@ -121,7 +121,7 @@ private fun formatMs(ms: Long): String {
 
 @Composable
 fun JamScreen(
-    viewModel: LastWaveJamViewModel = androidx.hilt.navigation.compose.hiltViewModel(),
+    viewModel: ShifyJamViewModel = androidx.hilt.navigation.compose.hiltViewModel(),
     onBack: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -348,7 +348,7 @@ fun JamScreen(
                                     onClick = {
                                         val clip = clipboard.getText()?.text?.trim()
                                         if (!clip.isNullOrBlank()) {
-                                            val cleanCode = com.lastwave.app.data.jam.parseJamCode(clip).take(8)
+                                            val cleanCode = com.Shify.app.data.jam.parseJamCode(clip).take(8)
                                             viewModel.setPendingCode(cleanCode)
                                         }
                                     },

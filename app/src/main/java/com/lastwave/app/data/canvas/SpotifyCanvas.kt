@@ -135,7 +135,7 @@ class SpotifyCanvas @Inject constructor(
             }
             val body = response.body?.string().orEmpty()
             val parsed = runCatching {
-                json.decodeFromString<com.lastwave.app.data.spotify.SpotifyWebSearchResponse>(body)
+                json.decodeFromString<com.Shify.app.data.spotify.SpotifyWebSearchResponse>(body)
             }.getOrNull()
             val items = parsed?.tracks?.items.orEmpty()
             if (items.isEmpty()) return@use null

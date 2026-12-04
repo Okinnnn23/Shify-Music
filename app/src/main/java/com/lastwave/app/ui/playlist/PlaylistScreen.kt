@@ -199,7 +199,7 @@ fun PlaylistScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val musicPlayer = com.lastwave.app.ui.player.LocalMusicPlayer.current
+    val musicPlayer = com.Shify.app.ui.player.LocalMusicPlayer.current
     val playbackState by musicPlayer.listPlaybackState.collectAsStateWithLifecycle()
     val addToPlaylist = com.lastwave.app.ui.player.LocalAddToPlaylist.current
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
@@ -512,7 +512,7 @@ fun PlaylistScreen(
                         effectiveSpotify.isEmpty() -> EmptyState()
                     else -> LazyColumn(
                         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = FloatingNavDefaults.contentBottomPadding()),
-                        verticalArrangement = Arrangement.spacedBy(com.lastwave.app.ui.common.GroupGap),
+                        verticalArrangement = Arrangement.spacedBy(com.Shify.app.ui.common.GroupGap),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(TopCurvedSectionClipShape(horizontalInset = 16.dp, cornerRadius = 28.dp)),
@@ -568,7 +568,7 @@ fun PlaylistScreen(
 
                         if (state.isGenerating) {
                             item(key = "generationProgress", contentType = "generationProgress") {
-                                com.lastwave.app.ui.common.GenerationProgressCard(message = state.generatingMessage)
+                                com.Shify.app.ui.common.GenerationProgressCard(message = state.generatingMessage)
                             }
                         }
 
@@ -595,7 +595,7 @@ fun PlaylistScreen(
 
                         fun playlistGroupPosition(index: Int): GroupPosition = when {
                             hasHeroRow -> if (index == totalPlaylistCount - 1) GroupPosition.BOTTOM else GroupPosition.MIDDLE
-                            else -> com.lastwave.app.ui.common.groupPositionFor(index, totalPlaylistCount)
+                            else -> com.Shify.app.ui.common.groupPositionFor(index, totalPlaylistCount)
                         }
 
                         if (effectiveSpotify.isNotEmpty()) {

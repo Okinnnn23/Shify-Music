@@ -50,7 +50,7 @@ sealed interface YtSyncState {
  * ("sync here → there, 24/7") — including the built-in Liked Songs, which
  * syncs as its own private "Liked Songs" mirror. Importing FROM YT Music
  * stays selective — the user picks which playlists to import — but everything
- * saved in LastWave is pushed up automatically.
+ * saved in Shify is pushed up automatically.
  *
  * Reconcile model (idempotent full-diff per playlist — safe to run any number
  * of times, on any trigger):
@@ -95,7 +95,7 @@ class YtMusicSyncManager @Inject constructor(
 
         // Startup + heartbeat only while a screen is shown: each pass loads
         // WebView's CookieManager and reconciles the library, and running it
-        // every minute in a UI-less background process got LastWave killed
+        // every minute in a UI-less background process got Shify killed
         // for "excessive cpu" (diagnostics, LG L-51A, reason 9).
         applicationScope.launch {
             delay(INITIAL_DELAY_MS)
@@ -146,12 +146,12 @@ class YtMusicSyncManager @Inject constructor(
             // "Local songs" holds files from this device only; never mirrored.
             val allPlaylists = playlistRepository.getAll()
                 .filterNot { it.remotePlaylistId != null }
-                .filterNot { it.mode == com.lastwave.app.data.playlist.LOCAL_SONGS_MODE }
+                .filterNot { it.mode == com.Shify.app.data.playlist.LOCAL_SONGS_MODE }
                 // The account's "Liked Music" is where this app's likes already go: the
                 // direct like marks the song there. Mirroring the local list as well
                 // would leave the account with two copies of the same likes, and would
                 // rewrite every one of them on every pass.
-                .filterNot { it.mode == com.lastwave.app.data.playlist.LIKED_SONGS_MODE }
+                .filterNot { it.mode == com.Shify.app.data.playlist.LIKED_SONGS_MODE }
             val syncedIds = preferences.syncedPlaylistIds.first()
             val playlists = if (syncedIds != null) allPlaylists.filter { it.id in syncedIds } else allPlaylists
 
@@ -356,7 +356,7 @@ class YtMusicSyncManager @Inject constructor(
             // adopting a same-title playlist can never delete its songs.
             localSet + remoteSet
         } else if (baseline.isEmpty()) {
-            // A newly linked mirror has no shared history yet; LastWave is
+            // A newly linked mirror has no shared history yet; Shify is
             // authoritative for that first pass so stale remote entries do
             // not get imported as random local songs.
             localSet
@@ -459,7 +459,7 @@ class YtMusicSyncManager @Inject constructor(
     }
 
     /**
-     * Mappings whose local playlist vanished mean "deleted in LastWave":
+     * Mappings whose local playlist vanished mean "deleted in Shify":
      * delete the remote mirror too. Persists once for all removals.
      */
     private suspend fun deleteOrphanedMirrors(mappings: MutableMap<Long, YtPlaylistMapping>, liveIds: Set<Long>) {
@@ -499,7 +499,7 @@ class YtMusicSyncManager @Inject constructor(
 
     /** The title YouTube stores for [title] (same cleanup as createRemotePlaylist). */
     private fun remoteTitleOf(title: String): String =
-        title.replace("<", "(").replace(">", ")").take(150).ifBlank { "LastWave Playlist" }.trim()
+        title.replace("<", "(").replace(">", ")").take(150).ifBlank { "Shify Playlist" }.trim()
 
     private fun Throwable.isAuthError(): Boolean =
         this is InnerTubeMusicApi.InnerTubeHttpException && (responseCode == 401 || responseCode == 403)

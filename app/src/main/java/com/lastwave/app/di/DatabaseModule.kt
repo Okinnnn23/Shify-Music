@@ -317,7 +317,7 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase =
-        Room.databaseBuilder(context, AppDatabase::class.java, "lastwave.db")
+        Room.databaseBuilder(context, AppDatabase::class.java, "Shify.db")
             // PlaylistRepository mirrors playlists to public JSON before
             // future schema changes can rebuild Room, then restores that
             // mirror if the database opens empty. Artwork is cache.

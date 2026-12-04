@@ -47,7 +47,7 @@ class GenresViewModel @Inject constructor(
     private val generateRepository: GenerateRepository,
     private val playlistRepository: PlaylistRepository,
     private val genreExplorer: GenreExplorer,
-    private val musicPlayer: com.lastwave.app.playback.MusicPlayer,
+    private val musicPlayer: com.Shify.app.playback.MusicPlayer,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(GenresUiState())
@@ -167,7 +167,7 @@ class GenresViewModel @Inject constructor(
                     genresRepository.explorePersonalizedGenre(genre)
                 }
                 val playable = tracks.map { track ->
-                    com.lastwave.app.playback.PlayableTrack(
+                    com.Shify.app.playback.PlayableTrack(
                         title = track.name,
                         artist = track.artist,
                         album = track.album,

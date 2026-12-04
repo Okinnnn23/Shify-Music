@@ -281,7 +281,7 @@ internal fun YouTubeChannelSheet(
     selectedAuthUser: Int?,
     selectedPageId: String = "",
     onReload: () -> Unit,
-    onSelect: (com.lastwave.app.data.music.YtChannelOption) -> Unit,
+    onSelect: (com.Shify.app.data.music.YtChannelOption) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -436,7 +436,7 @@ internal fun YouTubeChannelSheet(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun YouTubeLibraryVisibilitySheet(
-    playlists: List<com.lastwave.app.data.music.YouTubePlaylistSummary>,
+    playlists: List<com.Shify.app.data.music.YouTubePlaylistSummary>,
     hiddenIds: Set<String>,
     onSetVisible: (String, Boolean) -> Unit,
     onSetAllVisible: (Boolean) -> Unit,
@@ -557,7 +557,7 @@ internal fun YouTubeLibraryVisibilitySheet(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SyncPlaylistsSheet(
-    playlists: List<com.lastwave.app.data.playlist.SavedPlaylist>,
+    playlists: List<com.Shify.app.data.playlist.SavedPlaylist>,
     syncedIds: Set<Long>?,
     onToggleSync: (Long, Boolean) -> Unit,
     onSelectAll: (Boolean) -> Unit,

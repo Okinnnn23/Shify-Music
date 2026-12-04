@@ -194,14 +194,14 @@ internal fun trackTray(track: YouTubeMusicTrack, shelfTitle: String, onPlayTrack
         onPlay = { onPlayTrack(track, shelfTitle) },
     )
 
-internal fun playlistInfoLine(p: com.lastwave.app.data.music.YouTubePlaylistSummary): String =
+internal fun playlistInfoLine(p: com.Shify.app.data.music.YouTubePlaylistSummary): String =
     listOfNotNull(
         p.author,
         p.trackCountText,
     ).joinToString(" \u2022 ").ifBlank { p.author.orEmpty() }
 
 internal fun openPlaylistOrAlbum(
-    playlist: com.lastwave.app.data.music.YouTubePlaylistSummary,
+    playlist: com.Shify.app.data.music.YouTubePlaylistSummary,
     onOpenFeedPlaylist: (String) -> Unit,
     onOpenAlbum: (title: String, artist: String, browseId: String) -> Unit,
 ) {

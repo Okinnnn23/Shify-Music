@@ -66,7 +66,7 @@ class GenreResolver @Inject constructor(
                 if (response.isSuccessful && !body.isNullOrBlank()) {
                     val parsed = json.parseToJsonElement(body).jsonObject
                     val tagsEl = parsed["track"]?.jsonObject?.get("toptags")?.jsonObject?.get("tag")
-                    val names = com.lastwave.app.data.generate.GenerateJson.asObjectList(tagsEl)
+                    val names = com.Shify.app.data.generate.GenerateJson.asObjectList(tagsEl)
                         .mapNotNull { (it["name"] as? kotlinx.serialization.json.JsonPrimitive)?.content }
                         .filter { it.lowercase() != "seen live" }
                         .take(2)

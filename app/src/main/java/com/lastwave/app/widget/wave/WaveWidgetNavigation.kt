@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /** Cold-start-safe one-shot bridge from a widget tap to the Compose player host. */
 object WaveWidgetNavigation {
-    const val ACTION_OPEN_NOW_PLAYING = "com.lastwave.app.action.OPEN_NOW_PLAYING"
+    const val ACTION_OPEN_NOW_PLAYING = "com.Shify.app.action.OPEN_NOW_PLAYING"
 
     private val sequence = AtomicLong()
     private val consumed = AtomicLong()

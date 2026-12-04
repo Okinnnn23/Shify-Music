@@ -137,7 +137,7 @@ class YtMusicHistorySyncManager @Inject constructor(
         }
         if (!historyEnabled || !activeAccount.isConnected) return
         val currentTrack = track ?: return
-        if (currentTrack.mediaType != com.lastwave.app.playback.MediaType.SONG ||
+        if (currentTrack.mediaType != com.Shify.app.playback.MediaType.SONG ||
             !currentTrack.showId.isNullOrBlank() ||
             currentTrack.artist.equals("Podcast", ignoreCase = true)
         ) {

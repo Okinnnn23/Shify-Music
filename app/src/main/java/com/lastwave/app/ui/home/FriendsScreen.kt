@@ -129,7 +129,7 @@ fun FriendsScreen(
             ) {
             when {
                 isLoading -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                    com.lastwave.app.ui.common.ExpressiveLoadingIndicator(message = "Loading friends")
+                    com.Shify.app.ui.common.ExpressiveLoadingIndicator(message = "Loading friends")
                 }
                 friends.isEmpty() -> Text(
                     "No friends found on this Last.fm account.",

@@ -24,11 +24,11 @@ jobs:
       - name: Beri izin gradlew
         run: chmod +x ./gradlew
 
-      - name: Rakit Shify APK
-        run: ./gradlew assembleDebug
+      - name: Rakit Shify APK Release Ringan
+        run: ./gradlew assembleRelease -Pandroid.injected.signing.store.file=/home/runner/.android/debug.keystore -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android || ./gradlew assembleRelease
 
       - name: Unggah Hasil APK Shify
         uses: actions/upload-artifact@v4
         with:
           name: Shify-Music-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/release/*.apk

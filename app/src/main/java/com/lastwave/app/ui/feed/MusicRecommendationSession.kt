@@ -78,7 +78,7 @@ internal class MusicRecommendationSession(
 
     private val continuation: String?
         get() = if (!exhausted && (homeContinuation != null || playlists.isNotEmpty() || seeds.isNotEmpty())) {
-            "lastwave:music:$requestCount"
+            "Shify:music:$requestCount"
         } else null
 
     suspend fun next(

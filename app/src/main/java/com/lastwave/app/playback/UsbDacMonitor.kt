@@ -206,7 +206,7 @@ class UsbDacMonitor @Inject constructor(
     }
 
     private companion object {
-        const val ACTION_USB_PERMISSION = "com.lastwave.app.playback.USB_PERMISSION"
+        const val ACTION_USB_PERMISSION = "com.Shify.app.playback.USB_PERMISSION"
         const val USB_PERMISSION_REQUEST = 4107
     }
 }

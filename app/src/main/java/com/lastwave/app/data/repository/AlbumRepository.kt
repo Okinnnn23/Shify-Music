@@ -52,7 +52,7 @@ class AlbumRepository @Inject constructor(
                 var match = searchResults.firstOrNull { it.name.equals(cleanTitle, ignoreCase = true) }
                     ?: searchResults.firstOrNull()
                 if (match == null && cleanArtist.isNotBlank()) {
-                    val split = com.lastwave.app.util.ArtistHelper.splitArtists(cleanArtist)
+                    val split = com.Shify.app.util.ArtistHelper.splitArtists(cleanArtist)
                     if (split.size > 1) {
                         val secondaryResults = runCatching { innerTube.searchAlbums("$cleanTitle ${split.first()}", limit = 5) }.getOrNull().orEmpty()
                         match = secondaryResults.firstOrNull { it.name.equals(cleanTitle, ignoreCase = true) }
@@ -127,7 +127,7 @@ class AlbumRepository @Inject constructor(
                             if (isCoverOrReaction && !finalTitle.lowercase().contains("cover")) return@filter false
 
                             val artistOk = track.artist.equals(finalArtist, ignoreCase = true) ||
-                                com.lastwave.app.util.ArtistHelper.splitArtists(track.artist)
+                                com.Shify.app.util.ArtistHelper.splitArtists(track.artist)
                                     .any { it.equals(finalArtist, ignoreCase = true) } ||
                                 finalArtist.contains(track.artist, ignoreCase = true) ||
                                 track.artist.equals("Unknown artist", ignoreCase = true)

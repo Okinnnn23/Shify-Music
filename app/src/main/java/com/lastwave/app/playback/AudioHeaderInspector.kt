@@ -78,7 +78,7 @@ object AudioHeaderInspector {
             Uri.parse(targetUrl)
         }
         val decodedLower = (runCatching { Uri.decode(uri.path ?: targetUrl) }.getOrNull() ?: targetUrl).lowercase()
-        val extMime = com.lastwave.app.data.generate.LocalAudioFormats.mimeFor(targetUrl)
+        val extMime = com.Shify.app.data.generate.LocalAudioFormats.mimeFor(targetUrl)
         var effectiveMime = fallbackMime?.takeIf(String::isNotBlank)
             ?: extMime
             ?: if (targetUrl.startsWith("content://")) {

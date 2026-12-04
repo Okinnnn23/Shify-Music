@@ -345,7 +345,7 @@ internal fun VideoTimelineRow(
 
 @Composable
 internal fun VideoQualityDialog(
-    bundle: com.lastwave.app.data.music.SyncedVideoStreamBundle,
+    bundle: com.Shify.app.data.music.SyncedVideoStreamBundle,
     selectedHeight: Int?,
     onSelectQuality: (Int?) -> Unit,
     onDismiss: () -> Unit,

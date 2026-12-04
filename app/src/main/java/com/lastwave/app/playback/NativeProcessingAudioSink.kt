@@ -439,7 +439,7 @@ class NativeProcessingAudioSink(
             } else {
                 // 16/24/32-bit integer PCM straight through in its native
                 // packing: the source rate opens the AudioTrack, so no
-                // LastWave resampler runs at any depth.
+                // Shify resampler runs at any depth.
                 safeResetProcessor()
                 configureUsbOutput(format, format.pcmEncoding, outputChannels)
                 mixerIgnoresVolume = usbOutput?.isConfigured() == true
@@ -728,7 +728,7 @@ class NativeProcessingAudioSink(
         }
         if (hapticsBuffer !== buffer) {
             hapticsBuffer = buffer
-            rhythmAnalyzer.isAnalysisActive = com.lastwave.app.playback.rhythm.FluidRhythmEngine.let {
+            rhythmAnalyzer.isAnalysisActive = com.Shify.app.playback.rhythm.FluidRhythmEngine.let {
                 it.isEnabled && it.liveSink === this
             }
             // Read-only (works on a duplicate) and before the EQ so it sees the source signal.

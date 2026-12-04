@@ -2,7 +2,7 @@
  * Shelf header v2: optional uppercase eyebrow (strapline), title, optional
  * subtitle, optional "more" chevron, and a "Play all" pill for playable shelves.
  */
-package com.lastwave.app.ui.feed.cards
+package com.Shify.app.ui.feed.cards
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.combinedClickable

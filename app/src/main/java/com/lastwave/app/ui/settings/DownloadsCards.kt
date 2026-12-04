@@ -192,7 +192,7 @@ internal fun ActiveDownloadCard(
                     )
                 }
                 IconButton(onClick = onCancel, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(com.lastwave.app.R.string.dl_cancel_dl_cd), tint = MaterialTheme.colorScheme.error)
+                    Icon(Icons.Rounded.Close, contentDescription = stringResource(com.Shify.app.R.string.dl_cancel_dl_cd), tint = MaterialTheme.colorScheme.error)
                 }
             }
 

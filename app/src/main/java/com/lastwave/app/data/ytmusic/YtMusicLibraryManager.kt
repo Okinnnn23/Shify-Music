@@ -103,7 +103,7 @@ class YtMusicLibraryManager @Inject constructor(
     }.stateIn(applicationScope, SharingStarted.Eagerly, emptyList())
 
     private val remoteIdsByLocalId = ConcurrentHashMap<Long, String>()
-    private val ownedPlaylistCache = ConcurrentHashMap<Long, Pair<Long, com.lastwave.app.data.music.YtOwnedPlaylist>>()
+    private val ownedPlaylistCache = ConcurrentHashMap<Long, Pair<Long, com.Shify.app.data.music.YtOwnedPlaylist>>()
     private val ownedPlaylistLocks = ConcurrentHashMap<Long, Mutex>()
     private val knownArtworkByRemoteId = ConcurrentHashMap<String, String>()
     private val artworkRequests = ConcurrentHashMap.newKeySet<String>()
@@ -625,7 +625,7 @@ class YtMusicLibraryManager @Inject constructor(
         localId: Long,
         remoteId: String,
         targetVideoId: String?,
-    ): com.lastwave.app.data.music.YtOwnedPlaylist? {
+    ): com.Shify.app.data.music.YtOwnedPlaylist? {
         val now = System.currentTimeMillis()
         ownedPlaylistCache[localId]?.takeIf {
             now - it.first < OWNED_PLAYLIST_CACHE_TTL_MS &&
@@ -674,7 +674,7 @@ class YtMusicLibraryManager @Inject constructor(
     }
 
     /**
-     * Deletes a connected-account playlist and removes it from LastWave's
+     * Deletes a connected-account playlist and removes it from Shify's
      * library projection. The visibility preference is written only after the
      * remote delete succeeds, so a failed request leaves the playlist usable.
      * YouTube Music's Liked Music is a built-in library, not a deletable

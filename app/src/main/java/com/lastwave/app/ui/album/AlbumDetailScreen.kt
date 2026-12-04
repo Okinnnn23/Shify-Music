@@ -259,7 +259,7 @@ fun AlbumDetailScreen(
 
                                     // Clickable Artist Link(s)
                                     val splitArtists = remember(data.artist) {
-                                        com.lastwave.app.util.ArtistHelper.splitArtists(data.artist)
+                                        com.Shify.app.util.ArtistHelper.splitArtists(data.artist)
                                     }
                                     androidx.compose.foundation.layout.FlowRow(
                                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -452,7 +452,7 @@ fun AlbumDetailScreen(
                         ExpressiveGroupTrackRow(
                             title = track.title,
                             subtitle = if (track.artist.isNotBlank() &&
-                                !com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(track.artist) &&
+                                !com.Shify.app.util.ArtistHelper.isPlayCountOrStat(track.artist) &&
                                 !track.artist.equals(data.artist, ignoreCase = true)
                             ) {
                                 "${track.artist} \u2022 Track ${index + 1}"
@@ -475,7 +475,7 @@ fun AlbumDetailScreen(
                                 ) {
                                     ArtworkImage(
                                         name = track.title,
-                                        artist = track.artist.takeIf { !com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(it) && it.isNotBlank() } ?: data.artist,
+                                        artist = track.artist.takeIf { !com.Shify.app.util.ArtistHelper.isPlayCountOrStat(it) && it.isNotBlank() } ?: data.artist,
                                         embeddedUrl = track.artworkUrl ?: data.artworkUrl,
                                         fallbackIcon = Icons.Rounded.Album,
                                         modifier = Modifier.fillMaxSize(),
@@ -681,7 +681,7 @@ fun AlbumDetailScreen(
 
     // Context Menu Sheet for Tracks
     selectedTrackMenu?.let { track ->
-        val safeArtist = track.artist.takeIf { !com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(it) && it.isNotBlank() } ?: (uiState as? AlbumUiState.Success)?.data?.artist ?: ""
+        val safeArtist = track.artist.takeIf { !com.Shify.app.util.ArtistHelper.isPlayCountOrStat(it) && it.isNotBlank() } ?: (uiState as? AlbumUiState.Success)?.data?.artist ?: ""
         val safeTrack = if (track.artist != safeArtist && safeArtist.isNotBlank()) track.copy(artist = safeArtist) else track
         TrackContextMenuSheet(
             target = TrackMenuTarget.Track(safeTrack.title, safeTrack.artist, ""),
@@ -714,7 +714,7 @@ private fun AlbumCard(
             ) {
                 ArtworkImage(
                     name = item.title,
-                    artist = com.lastwave.app.util.ArtistHelper.primaryArtist(artist),
+                    artist = com.Shify.app.util.ArtistHelper.primaryArtist(artist),
                     embeddedUrl = item.artworkUrl,
                     fallbackIcon = Icons.Rounded.Album,
                     modifier = Modifier.fillMaxSize(),

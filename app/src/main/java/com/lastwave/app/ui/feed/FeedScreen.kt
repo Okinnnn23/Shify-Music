@@ -351,7 +351,7 @@ fun FeedScreen(
         contentAlignment = Alignment.TopCenter,
     ) {
         if (isPodcastsActive) {
-            com.lastwave.app.ui.feed.cards.PodcastHeroBackground(
+            com.Shify.app.ui.feed.cards.PodcastHeroBackground(
                 backgroundUrl = state.chipBackgroundUrl,
                 scrollOffsetY = { podcastHeroScrollOffset },
             )
@@ -831,7 +831,7 @@ fun FeedScreen(
                                     }
                                 } else HomeContainerSection(shape = RoundedCornerShape(28.dp)) {
                                     Column(verticalArrangement = Arrangement.spacedBy(CardTokens.sectionGap)) {
-                                        com.lastwave.app.ui.feed.cards.ShelfSquareSkeletonRow(
+                                        com.Shify.app.ui.feed.cards.ShelfSquareSkeletonRow(
                                             cardWidth = com.lastwave.app.ui.feed.cards.rememberSquareCardWidth(),
                                         )
                                         com.lastwave.app.ui.feed.cards.ShelfWideSkeletonRow(
@@ -1563,7 +1563,7 @@ fun FeedScreen(
                                                         contentType = { "podcast_show" },
                                                     ) { show ->
                                                         Box(Modifier.animateItem()) {
-                                                            com.lastwave.app.ui.feed.cards.ShelfSquareCard(
+                                                            com.Shify.app.ui.feed.cards.ShelfSquareCard(
                                                                 title = show.title,
                                                                 infoLine = show.publisher.orEmpty(),
                                                                 artworkUrl = show.artworkUrl,
@@ -1582,7 +1582,7 @@ fun FeedScreen(
                                     feedSectionItem(key = "moods_and_genres", contentType = "moods_and_genres") {
                                         HomeContainerSection(shape = getContainerShape("moods_and_genres")) {
                                             val moodsTitle = stringResource(R.string.moods_title)
-                                            com.lastwave.app.ui.moods.HomeMoodsSection(
+                                            com.Shify.app.ui.moods.HomeMoodsSection(
                                                 onLongClick = { sectionMenuTarget = "moods_and_genres" to moodsTitle },
                                             )
                                         }
@@ -1699,7 +1699,7 @@ fun FeedScreen(
                 actions = {
                     HeaderActionIcon(Icons.Rounded.Search, "Search", onOpenSearch)
                     IconButton(onClick = onOpenSettings) {
-                        com.lastwave.app.ui.home.ProfileAvatar(avatarUrl = state.avatarUrl, modifier = Modifier.size(38.dp))
+                        com.Shify.app.ui.home.ProfileAvatar(avatarUrl = state.avatarUrl, modifier = Modifier.size(38.dp))
                     }
                 },
             )

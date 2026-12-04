@@ -396,7 +396,7 @@ fun PlayerHost(
     val lyricsOpen = expanded &&
         (currentTab == FullPlayerTab.LYRICS || (currentTab == FullPlayerTab.NOW_PLAYING && playerLyrics))
     DisposableEffect(lyricsOpen) {
-        com.lastwave.app.playback.PlaybackUiDemand.needsHighFrequency = lyricsOpen
+        com.Shify.app.playback.PlaybackUiDemand.needsHighFrequency = lyricsOpen
         onDispose { com.lastwave.app.playback.PlaybackUiDemand.needsHighFrequency = false }
     }
     var playlistTrack by remember { mutableStateOf<PlayableTrack?>(null) }

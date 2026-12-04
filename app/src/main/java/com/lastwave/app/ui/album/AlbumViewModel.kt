@@ -87,7 +87,7 @@ class AlbumViewModel @Inject constructor(
                 throw e
             } catch (e: Exception) {
                 if (_uiState.value !is AlbumUiState.Success) {
-                    _uiState.value = AlbumUiState.Error(e.message ?: appContext.getString(com.lastwave.app.R.string.alb_load_fail))
+                    _uiState.value = AlbumUiState.Error(e.message ?: appContext.getString(com.Shify.app.R.string.alb_load_fail))
                 }
             }
         }
@@ -167,7 +167,7 @@ class AlbumViewModel @Inject constructor(
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (_: Exception) {
-                _saveUiState.value = AlbumSaveUiState(saveError = appContext.getString(com.lastwave.app.R.string.alb_save_fail))
+                _saveUiState.value = AlbumSaveUiState(saveError = appContext.getString(com.Shify.app.R.string.alb_save_fail))
             }
         }
     }

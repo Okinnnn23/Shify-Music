@@ -218,7 +218,7 @@ internal fun DownloadFolderDialog(
                 )
                 if (isChanged) {
                     Text(
-                        stringResource(com.lastwave.app.R.string.dl_folder_will_save, sanitized),
+                        stringResource(com.Shify.app.R.string.dl_folder_will_save, sanitized),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                     )

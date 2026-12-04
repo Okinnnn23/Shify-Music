@@ -441,22 +441,22 @@ internal fun StatsProviderDialog(
                 Spacer(Modifier.height(4.dp))
                 val options = listOf(
                     Triple(
-                        com.lastwave.app.ui.home.HomeStatsSource.LOCAL,
+                        com.Shify.app.ui.home.HomeStatsSource.LOCAL,
                         true,
                         "Plays recorded on this device",
                     ),
                     Triple(
-                        com.lastwave.app.ui.home.HomeStatsSource.LAST_FM,
+                        com.Shify.app.ui.home.HomeStatsSource.LAST_FM,
                         lastFmConnected,
                         if (lastFmConnected) "Connected as $lastFmUsername" else "Connect Last.fm below to use",
                     ),
                     Triple(
-                        com.lastwave.app.ui.home.HomeStatsSource.LISTENBRAINZ,
+                        com.Shify.app.ui.home.HomeStatsSource.LISTENBRAINZ,
                         listenBrainzConnected,
                         if (listenBrainzConnected) "Connected as $listenBrainzUsername" else "Connect ListenBrainz below to use",
                     ),
                     Triple(
-                        com.lastwave.app.ui.home.HomeStatsSource.LIBREFM,
+                        com.Shify.app.ui.home.HomeStatsSource.LIBREFM,
                         libreFmConnected,
                         if (libreFmConnected) "Connected as $libreFmUsername" else "Connect Libre.fm below to use",
                     ),
@@ -941,7 +941,7 @@ private fun LiveWaveformSeekbarPreview(
 
 @Composable
 internal fun NowPlayingBackgroundDialog(
-    current: com.lastwave.app.data.local.NowPlayingBackgroundStyle,
+    current: com.Shify.app.data.local.NowPlayingBackgroundStyle,
     onSelect: (com.lastwave.app.data.local.NowPlayingBackgroundStyle) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -950,7 +950,7 @@ internal fun NowPlayingBackgroundDialog(
         title = { Text("Now Playing Background") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                com.lastwave.app.data.local.NowPlayingBackgroundStyle.entries.forEach { style ->
+                com.Shify.app.data.local.NowPlayingBackgroundStyle.entries.forEach { style ->
                     SettingsRadioOption(
                         label = style.title,
                         subtitle = style.subtitle,
@@ -982,7 +982,7 @@ internal fun NowPlayingMonetDialog(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                com.lastwave.app.data.local.NowPlayingMonetMode.entries.forEach { mode ->
+                com.Shify.app.data.local.NowPlayingMonetMode.entries.forEach { mode ->
                     SettingsRadioOption(
                         label = mode.title,
                         subtitle = mode.subtitle,
@@ -1004,7 +1004,7 @@ internal fun NowPlayingMonetDialog(
                     ACCENT_PRESETS.take(3).forEach { preset ->
                         ColorTile(
                             label = preset.name,
-                            selected = currentMode == com.lastwave.app.data.local.NowPlayingMonetMode.CUSTOM &&
+                            selected = currentMode == com.Shify.app.data.local.NowPlayingMonetMode.CUSTOM &&
                                 currentHex.equals(preset.hex, ignoreCase = true),
                             modifier = Modifier.weight(1f),
                             onClick = { onSelectCustomHex(preset.hex) },

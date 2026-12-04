@@ -156,7 +156,7 @@ class ArtistAlbumMenuViewModel @Inject constructor(
  *  them: the playing song keeps playing and the mix replaces what came after it. */
 @HiltViewModel
 class StartMixMenuViewModel @Inject constructor(
-    private val generateRepository: com.lastwave.app.data.generate.GenerateRepository,
+    private val generateRepository: com.Shify.app.data.generate.GenerateRepository,
     private val musicPlayer: com.lastwave.app.playback.MusicPlayer,
     @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
 ) : ViewModel() {
@@ -193,7 +193,7 @@ enum class TrackDownloadStatus {
 
 @HiltViewModel
 class DownloadMenuViewModel @Inject constructor(
-    private val downloadManager: com.lastwave.app.data.download.TrackDownloadManager,
+    private val downloadManager: com.Shify.app.data.download.TrackDownloadManager,
     settingsPreferences: com.lastwave.app.data.local.SettingsPreferences,
     private val routeNavigator: com.lastwave.app.ui.navigation.AppRouteNavigator,
 ) : ViewModel() {
@@ -326,7 +326,7 @@ private fun DownloadMenuAction(
  *  each of them needing to pass onExploreGenre + a NavController down
  *  through their own screen. */
 @HiltViewModel
-class ExploreGenreMenuViewModel @Inject constructor(private val genreExplorer: com.lastwave.app.ui.genres.GenreExplorer) : ViewModel() {
+class ExploreGenreMenuViewModel @Inject constructor(private val genreExplorer: com.Shify.app.ui.genres.GenreExplorer) : ViewModel() {
     fun explore(genre: String) {
         genreExplorer.explore(genre)
     }
@@ -359,7 +359,7 @@ internal fun extractYouTubeVideoId(urlOrId: String?): String? {
 
 @HiltViewModel
 class TrackLinkViewModel @Inject constructor(
-    private val innerTube: com.lastwave.app.data.music.InnerTubeMusicApi,
+    private val innerTube: com.Shify.app.data.music.InnerTubeMusicApi,
     @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
 ) : ViewModel() {
     fun copyYouTubeLink(
@@ -441,7 +441,7 @@ fun TrackContextMenuSheet(
     capabilities: TrackMenuCapabilities,
     playableTrack: PlayableTrack? = null,
     onDismiss: () -> Unit,
-    playbackSourceLabel: String = "LastWave",
+    playbackSourceLabel: String = "Shify",
     onPlayInLastWave: (() -> Unit)? = null,
     onStartMix: ((trackName: String, artistName: String) -> Unit)? = null,
     onExploreGenre: ((genre: String) -> Unit)? = null,
@@ -664,7 +664,7 @@ fun TrackContextMenuSheet(
                 addToPlaylist = addToPlaylist,
                 dismissing = dismissing,
                 dismissMenu = { dismissMenu() },
-                onPlayInLastWave = onPlayInLastWave,
+                onPlayInShify = onPlayInLastWave,
                 onStartMix = onStartMix,
                 onExploreGenre = onExploreGenre,
                 onRefreshArtwork = onRefreshArtwork,
@@ -842,7 +842,7 @@ private fun ColumnScope.RedesignedTrackMenuContent(
                 QuickActionsRow(
                     enabled = !dismissing,
                     onPlay = {
-                        onPlayInLastWave?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
+                        onPlayInShify?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
                         dismissMenu()
                     },
                     onPlayNext = { musicPlayer.playNext(playable); dismissMenu() },
@@ -1032,7 +1032,7 @@ private fun ColumnScope.ClassicTrackMenuContent(
     addToPlaylist: (PlayableTrack) -> Unit,
     dismissing: Boolean,
     dismissMenu: () -> Unit,
-    onPlayInLastWave: (() -> Unit)?,
+    onPlayInShify: (() -> Unit)?,
     onStartMix: ((String, String) -> Unit)?,
     onExploreGenre: ((String) -> Unit)?,
     onRefreshArtwork: (() -> Unit)?,
@@ -1136,7 +1136,7 @@ private fun ColumnScope.ClassicTrackMenuContent(
                         }
                     }
                 }
-                val downloadKey = com.lastwave.app.data.download.TrackDownloadManager.makeDownloadKey(t.name, t.artist)
+                val downloadKey = com.Shify.app.data.download.TrackDownloadManager.makeDownloadKey(t.name, t.artist)
                 val isDownloading = activeDownloads[downloadKey]?.let { !it.isFinished } == true
                 if (!isLocalFile) add { pos ->
                     when {

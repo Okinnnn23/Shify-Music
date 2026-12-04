@@ -450,7 +450,7 @@ class PlayerViewModel @Inject constructor(
     private val _lyricsState = MutableStateFlow<LyricsUiState>(LyricsUiState.Idle)
     val lyricsState = _lyricsState.asStateFlow()
 
-    private val _lyricsProviderStatuses = MutableStateFlow<Map<com.lastwave.app.data.local.LyricsProvider, LyricsSyncType>>(emptyMap())
+    private val _lyricsProviderStatuses = MutableStateFlow<Map<com.Shify.app.data.local.LyricsProvider, LyricsSyncType>>(emptyMap())
     val lyricsProviderStatuses = _lyricsProviderStatuses.asStateFlow()
     private var probeLyricsJob: Job? = null
 
@@ -520,7 +520,7 @@ class PlayerViewModel @Inject constructor(
                 if (key != currentCanvasTrackKey) {
                     currentCanvasTrackKey = key
                     canvasJob?.cancel()
-                    if (track != null && enabled && track.mediaType != com.lastwave.app.playback.MediaType.PODCAST_EPISODE) {
+                    if (track != null && enabled && track.mediaType != com.Shify.app.playback.MediaType.PODCAST_EPISODE) {
                         _canvasState.value = canvasRepository.cached(track)
                         canvasJob = viewModelScope.launch {
                             waitUntilAudible(track)
@@ -609,7 +609,7 @@ class PlayerViewModel @Inject constructor(
         }
     }
 
-    fun selectLyricsProvider(provider: com.lastwave.app.data.local.LyricsProvider) {
+    fun selectLyricsProvider(provider: com.Shify.app.data.local.LyricsProvider) {
         val track = player.state.value.current ?: return
         spotLyricsOverride = Pair(provider, emptySet())
         loadLyrics(track, forceRefresh = true, overrideProvider = provider, excludedProviders = emptySet())
@@ -693,7 +693,7 @@ class PlayerViewModel @Inject constructor(
                 } else null
 
                 val result = try {
-                    val resolvedLocalUrl = com.lastwave.app.data.generate.LocalAudioFormats
+                    val resolvedLocalUrl = com.Shify.app.data.generate.LocalAudioFormats
                         .importedPathOrNull(track.playbackUrl)
                     val resolvedLrc = resolvedLocalUrl?.let { localMusicLibrary.lrcUriFor(it) }
                         ?: resolvedLocalUrl?.let(com.lastwave.app.data.generate.LocalAudioFormats::lrcPathFor)
@@ -748,7 +748,7 @@ class PlayerViewModel @Inject constructor(
         }
         when (result) {
             is LyricsResult.Success -> {
-                val prov = com.lastwave.app.data.lyrics.providerForSource(result.source)
+                val prov = com.Shify.app.data.lyrics.providerForSource(result.source)
                 if (prov != null) {
                     val status = when {
                         result.isWordSynced -> LyricsSyncType.WORD_SYNC

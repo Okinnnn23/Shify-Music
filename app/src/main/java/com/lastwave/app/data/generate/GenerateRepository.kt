@@ -58,7 +58,7 @@ class GenerateRepository @Inject constructor(
     private val recommendationExclusionDao: RecommendationExclusionDao,
     private val tasteProfileProvider: TasteProfileProvider,
     private val playlistRepository: PlaylistRepository,
-    private val viewingProfileState: com.lastwave.app.data.repository.ViewingProfileState,
+    private val viewingProfileState: com.Shify.app.data.repository.ViewingProfileState,
     private val innerTube: com.lastwave.app.data.music.InnerTubeMusicApi,
     private val recommendationRepository: RecommendationRepository,
     private val songPlayStatsDao: SongPlayStatsDao,
@@ -591,7 +591,7 @@ class GenerateRepository @Inject constructor(
         return filterRecommendationExclusions(fallback.map { it.toGeneratedTrack() }).take(limit)
     }
 
-    private fun com.lastwave.app.data.repository.HomeTrack.toGeneratedTrack() = GeneratedTrack(
+    private fun com.Shify.app.data.repository.HomeTrack.toGeneratedTrack() = GeneratedTrack(
         name = name,
         artist = artist,
         album = album,
@@ -1747,7 +1747,7 @@ class GenerateRepository @Inject constructor(
             playlist.tracks.forEach { recordHeard(it.name, it.artist, it.youtubeVideoIdOrNull(), it.key) }
         }
 
-        // 4. Room: Song play stats (tracks played locally in LastWave)
+        // 4. Room: Song play stats (tracks played locally in Shify)
         runCatching { songPlayStatsDao.getAllTrackKeys() }.getOrDefault(emptyList()).forEach {
             heardKeys.add(it.lowercase())
         }

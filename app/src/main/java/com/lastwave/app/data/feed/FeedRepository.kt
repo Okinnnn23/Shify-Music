@@ -845,7 +845,7 @@ class FeedRepository @Inject constructor(
             likedSongsId?.let {
                 add(
                     FeedQuickTile(
-                        title = com.lastwave.app.data.playlist.LIKED_SONGS_TITLE,
+                        title = com.Shify.app.data.playlist.LIKED_SONGS_TITLE,
                         subtitle = "Your collection",
                         localPlaylistId = it,
                         isLiked = true,
