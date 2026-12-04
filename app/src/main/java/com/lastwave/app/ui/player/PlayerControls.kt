@@ -391,7 +391,7 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
             onClick = hapticClick(action = player::previous),
             interactionSource = prevInteraction,
             shape = CircleShape,
-            color = liquidGlassContainerColor(if (isTranslucent) playerForeground.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.40f)),
+            color = liquidGlassContainerColor(if (isTranslucent) playerForeground.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.28f)),
             contentColor = if (isTranslucent) playerForeground.copy(alpha = 0.94f) else MaterialTheme.colorScheme.onSurface,
             tonalElevation = 0.dp,
             shadowElevation = 0.dp,
@@ -467,7 +467,7 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
             onClick = hapticClick(action = player::next),
             interactionSource = nextInteraction,
             shape = CircleShape,
-            color = liquidGlassContainerColor(if (isTranslucent) playerForeground.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.40f)),
+            color = liquidGlassContainerColor(if (isTranslucent) playerForeground.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.28f)),
             contentColor = if (isTranslucent) playerForeground.copy(alpha = 0.94f) else MaterialTheme.colorScheme.onSurface,
             tonalElevation = 0.dp,
             shadowElevation = 0.dp,
@@ -543,8 +543,8 @@ internal fun PlayerModeButton(
 
 /** Outer corners fully round, inner corners tight: one connected button group. */
 private fun connectedShape(index: Int, count: Int): RoundedCornerShape {
-    val outer = 24.dp
-    val inner = 6.dp
+    val outer = 16.dp
+    val inner = 12.dp
     return RoundedCornerShape(
         topStart = if (index == 0) outer else inner,
         bottomStart = if (index == 0) outer else inner,
@@ -563,9 +563,9 @@ internal fun PlayerUtilityControls(
 ) {
     val playerForeground = LocalPlayerForeground.current
     val edgeButtonBackground = if (isTranslucent) {
-        playerForeground.copy(alpha = 0.12f)
+        playerForeground.copy(alpha = 0.10f)
     } else {
-        MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.40f)
+        MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.28f)
     }
     val edgeButtonContent = if (isTranslucent) {
         playerForeground.copy(alpha = 0.85f)
@@ -575,7 +575,7 @@ internal fun PlayerUtilityControls(
 
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         PlayerModeButton(
