@@ -2650,29 +2650,6 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "about.check_updates"),
                             )
                     }
-                                },
-                                position = position,
-                                isHighlighted = (highlightedSettingId == "about.source_code"),
-                            )
-                            SettingsActionCard(
-                                icon = Icons.Rounded.Download,
-                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
-                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = stringResource(R.string.settings_desktop_app),
-                                subtitle = "github.com/Clash-Projects/Shify-Desktop",
-                                onClick = {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/Shify-Desktop"))
-                                    if (!startActivitySafely(context, intent)) {
-                                        viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
-                                    }
-                                },
-                                position = position,
-                                isHighlighted = (highlightedSettingId == "about.desktop_app"),
-                            )
-                        }
-                    }
-                        }
-                    )
                 }
             }
                     }
