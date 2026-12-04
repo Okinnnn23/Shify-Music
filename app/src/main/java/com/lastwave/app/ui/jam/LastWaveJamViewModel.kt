@@ -56,7 +56,7 @@ data class JamUiState(
 )
 
 @HiltViewModel
-class ShifyJamViewModel @Inject constructor(
+class LastWaveJamViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val jamRepository: JamRepository,
     private val musicPlayer: MusicPlayer,

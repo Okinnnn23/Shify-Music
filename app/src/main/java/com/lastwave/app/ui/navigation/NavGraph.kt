@@ -567,7 +567,7 @@ private fun RootNavHost(navController: NavHostController) {
             ),
         ) { backStackEntry ->
             val code = backStackEntry.arguments?.getString("code")
-            val jamViewModel: com.lastwave.app.ui.jam.ShifyJamViewModel = hiltViewModel()
+            val jamViewModel: com.lastwave.app.ui.jam.LastWaveJamViewModel = hiltViewModel()
             androidx.compose.runtime.LaunchedEffect(code) {
                 if (!code.isNullOrBlank()) {
                     jamViewModel.setPendingCode(code)

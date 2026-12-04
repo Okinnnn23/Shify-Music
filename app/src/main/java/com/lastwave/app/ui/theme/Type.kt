@@ -221,7 +221,7 @@ private fun lastWaveTypography(boost: Float) = Typography(
 )
 
 const val REGULAR_FONT_TRIM = 0f
-val ShifyTypography = lastWaveTypography(REGULAR_FONT_TRIM)
+val LastWaveTypography = lastWaveTypography(REGULAR_FONT_TRIM)
 val LastWaveBoldTypography = lastWaveTypography(BOLD_FONT_BOOST)
 
 /**
@@ -232,7 +232,7 @@ val LastWaveThinTypography = LastWaveTypography
 
 /**
  * The "Use Application Font" toggle's off-state: plain platform default
- * (FontFamily.Default), same sizes/weights as [ShifyTypography] so
+ * (FontFamily.Default), same sizes/weights as [LastWaveTypography] so
  * turning the toggle off changes ONLY the typeface, not the whole scale.
  */
 val SystemTypography = Typography(
