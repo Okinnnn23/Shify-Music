@@ -18,6 +18,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Buat Keystore Resmi Shify
+        run: keytool -genkeypair -v -keystore shify.keystore -alias shifykey -keyalg RSA -keysize 2048 -validity 10000 -storepass shify123 -keypass shify123 -dname "CN=Shify, OU=Music, O=Shify, L=Jakarta, S=ID, C=ID"
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
@@ -25,7 +28,12 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Rakit Shify APK Release Ringan
-        run: ./gradlew assembleRelease -Pandroid.injected.signing.store.file=/home/runner/.android/debug.keystore -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android || ./gradlew assembleRelease
+        env:
+          RELEASE_STORE_FILE: ${{ github.workspace }}/shify.keystore
+          RELEASE_STORE_PASSWORD: shify123
+          RELEASE_KEY_ALIAS: shifykey
+          RELEASE_KEY_PASSWORD: shify123
+        run: ./gradlew assembleRelease
 
       - name: Unggah Hasil APK Shify
         uses: actions/upload-artifact@v4
