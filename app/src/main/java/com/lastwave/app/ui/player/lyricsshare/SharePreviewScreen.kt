@@ -530,12 +530,12 @@ private fun CardModeTab(
 ) {
     val bg by animateColorAsState(
         targetValue = if (selected) contentColor else Color.Transparent,
-        animationSpec = androidx.compose.animation.core.tween(150),
+        animationSpec = androidx.compose.animation.core.tween(180),
         label = "modeTabBg",
     )
     val fg by animateColorAsState(
         targetValue = if (selected) (if (contentColor == Color.White) Color.Black else Color.White) else contentColor.copy(alpha = 0.70f),
-        animationSpec = androidx.compose.animation.core.tween(150),
+        animationSpec = androidx.compose.animation.core.tween(180),
         label = "modeTabFg",
     )
 
@@ -544,7 +544,7 @@ private fun CardModeTab(
             .clip(CircleShape)
             .background(bg)
             .clickable(onClick = onClick)
-            .padding(horizontal = 22.dp, vertical = 8.dp),
+            .padding(horizontal = 24.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
