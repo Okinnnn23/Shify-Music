@@ -1,4 +1,4 @@
-<Shifyxml version="1.0" encoding="utf-8"Shify>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="widget_surface">#FF9C3645</color>
     <color name="widget_surface_top">#FF9C3645</color>

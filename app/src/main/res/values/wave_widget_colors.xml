@@ -1,4 +1,4 @@
-<Shifyxml version="1.0" encoding="utf-8"Shify>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color
         name="wave_widget_background">#FF1D1C32</color>

@@ -1,4 +1,4 @@
-<Shifyxml version="1.0" encoding="utf-8"Shify>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Use Android 12+ dynamic colors (Monet) -->
     <color name="widget_surface">@android:color/system_accent1_800</color>

@@ -1,4 +1,4 @@
-<Shifyxml version="1.0" encoding="utf-8"Shify>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Shify</string>
     <string name="widget_name">Shify Player</string>
@@ -253,14 +253,14 @@
     <string name="storage_cache_limit_summary">Selected cache limit: %1$s • Maximum available: %2$s. Oldest cached items are removed as needed; downloads are excluded.</string>
     <string name="storage_quality_note">Artwork uses smaller thumbnails on mobile data. If a high-resolution cover is already cached, Shify reuses it without downloading it again.</string>
     <string name="storage_clear_cache">Clear cache</string>
-    <string name="storage_clear_cache_title">Clear cached artwork and audioShify</string>
+    <string name="storage_clear_cache_title">Clear cached artwork and audio?</string>
     <string name="storage_clear_cache_message">This removes cached artwork and streamed audio. Downloaded music will stay on your device.</string>
     <string name="storage_download_usage">%1$d songs • %2$s</string>
     <string name="storage_delete_downloads">Delete downloaded music</string>
-    <string name="storage_delete_downloads_title">Delete all downloaded musicShify</string>
-    <string name="storage_delete_downloads_message">Permanently delete all %1$d downloaded songs (%2$s)Shify This cannot be undone.</string>
+    <string name="storage_delete_downloads_title">Delete all downloaded music?</string>
+    <string name="storage_delete_downloads_message">Permanently delete all %1$d downloaded songs (%2$s)? This cannot be undone.</string>
     <string name="storage_manage_downloads">Manage downloads</string>
-    <string name="storage_limit_warning_title">Reduce cache limitShify</string>
+    <string name="storage_limit_warning_title">Reduce cache limit?</string>
     <string name="storage_limit_warning">Some older cached artwork and audio will be removed to fit the new limit. Downloaded music will not be affected.</string>
     <string name="storage_limit_confirm">Apply limit</string>
     <string name="storage_cache_cleared">Cache cleared</string>
@@ -378,10 +378,10 @@
     <string name="dl_open_folder">Open Music/%1$s</string>
     <string name="dl_open_manager">Open in File Manager</string>
     <string name="dl_clear_history_only">Clear Download History Only</string>
-    <string name="dl_clear_history_title">Clear Download HistoryShify</string>
+    <string name="dl_clear_history_title">Clear Download History?</string>
     <string name="dl_clear_history_confirm">Clear History</string>
     <string name="dl_delete_all_files">Delete All Files &amp; Free Space</string>
-    <string name="dl_delete_all_title">Delete All Downloaded FilesShify</string>
+    <string name="dl_delete_all_title">Delete All Downloaded Files?</string>
     <string name="dl_delete_all_confirm">Delete All Files</string>
     <string name="dl_storage_used">Storage: %1$s</string>
     <string name="dl_files">Files</string>
@@ -483,12 +483,12 @@
     <string name="desc_previous">Previous</string>
     <string name="desc_next">Next</string>
 
-    <string name="dialog_clear_all_title">Clear all dataShify</string>
+    <string name="dialog_clear_all_title">Clear all data?</string>
     <string name="dialog_clear_all_text">This removes your credentials, playlists, downloaded songs, and cached data. This can\'t be undone.</string>
     <string name="dialog_clear_all_confirm">Clear Everything</string>
-    <string name="dialog_disconnect_yt_title">Disconnect YouTube MusicShify</string>
+    <string name="dialog_disconnect_yt_title">Disconnect YouTube Music?</string>
     <string name="dialog_disconnect_yt_text">Playlists already mirrored to your account stay there, but Shify stops syncing and forgets the connection.</string>
-    <string name="dialog_logout_title">Log out from Last.fmShify</string>
+    <string name="dialog_logout_title">Log out from Last.fm?</string>
     <string name="dialog_logout_text">Your playlists and cached data will be kept.</string>
 
     <!-- Settings Search -->
@@ -545,7 +545,7 @@
     <string name="local_new_playlist">New playlist</string>
     <string name="local_rename_playlist">Rename playlist</string>
     <string name="local_delete_playlist">Delete playlist</string>
-    <string name="local_delete_playlist_confirm">Delete offline playlist “%1$s”Shify Audio files on your device will stay untouched.</string>
+    <string name="local_delete_playlist_confirm">Delete offline playlist “%1$s”? Audio files on your device will stay untouched.</string>
     <string name="local_playlist_name_hint">Playlist name</string>
     <string name="local_empty_tracks">No local songs yet</string>
     <string name="local_empty_filtered">Nothing matches your search</string>
@@ -734,9 +734,9 @@
     <string name="pl_sort_oldest">Oldest first</string>
     <string name="pl_sort_name">Name</string>
     <string name="pl_sort_track_count">Track count</string>
-    <string name="pl_delete_multi_title">Delete playlistsShify</string>
-    <string name="pl_delete_multi_text">Are you sure you want to permanently delete %1$d selected playlistsShify</string>
-    <string name="pl_delete_single_title">Delete playlistShify</string>
+    <string name="pl_delete_multi_title">Delete playlists?</string>
+    <string name="pl_delete_multi_text">Are you sure you want to permanently delete %1$d selected playlists?</string>
+    <string name="pl_delete_single_title">Delete playlist?</string>
     <string name="pl_delete_undone">This can\'t be undone.</string>
     <string name="pl_create_title">Create custom playlist</string>
     <string name="pl_name_label">Playlist name</string>
@@ -810,7 +810,7 @@
     <string name="pd_cancel_downloads">Cancel playlist downloads</string>
     <string name="pd_change_cover">Change cover image</string>
     <string name="pd_export_share">Export / Share</string>
-    <string name="pd_delete_title">Delete playlistShify</string>
+    <string name="pd_delete_title">Delete playlist?</string>
     <string name="pd_delete_text">This will permanently remove “%1$s”.</string>
     <string name="pd_clear_search_cd">Clear search</string>
     <string name="pd_reorder_locked_cd">Reorder locked</string>
@@ -997,7 +997,7 @@
     <string name="dl_lyrics_row">Download Lyrics</string>
     <string name="dl_offline_cd">Offline Mode</string>
     <string name="dl_offline_banner">Offline Mode • Playing downloaded local tracks</string>
-    <string name="dl_delete_title">Delete “%1$s”Shify</string>
+    <string name="dl_delete_title">Delete “%1$s”?</string>
     <string name="dl_delete_text">You can delete the local audio file to free storage space, or remove it from history only.</string>
     <string name="dl_delete_file">Delete File</string>
     <string name="dl_delete_failed">Couldn\'t delete the file</string>
@@ -1053,7 +1053,7 @@
     <string name="set_lfm_key_hint">Required — add your own API key and secret</string>
     <string name="set_lfm_get">Get API credentials at last.fm/api →</string>
     <string name="set_lfm_how">How to get API credentials →</string>
-    <string name="set_lfm_disc_title">Disconnect Last.fmShify</string>
+    <string name="set_lfm_disc_title">Disconnect Last.fm?</string>
     <string name="set_lfm_disc_text">Global scrobbles pause. Your Stats switch to local listening history — nothing is deleted.</string>
     <string name="set_lfm_disc_btn">Disconnect</string>
     <string name="set_about_title">Shify</string>
@@ -1173,7 +1173,7 @@
     <string name="set_scrobbler_connecting">Updating %1$s connection…</string>
     <string name="set_scrobbler_connected">Connected as %1$s</string>
     <string name="set_scrobbler_not_connected">Not connected</string>
-    <string name="set_scrobbler_disconnect_title">Disconnect %1$sShify</string>
+    <string name="set_scrobbler_disconnect_title">Disconnect %1$s?</string>
     <string name="set_scrobbler_disconnect_text">New listens will stop syncing to this account. Your listening history stays on the service.</string>
     <string name="set_scrobbler_error">Could not update this connection. Please try again.</string>
     <string name="set_scrobbler_browser_error">No browser available to open the token page</string>
@@ -1412,7 +1412,7 @@
     <string name="lyshare_mode_lyrics">Lyrics</string>
     <string name="lyshare_action_share">Share</string>
     <string name="lyshare_action_save">Save</string>
-    <string name="lyshare_saved_to_gallery">Saved to Pictures/LastWave</string>
+    <string name="lyshare_saved_to_gallery">Saved to Pictures/Shify</string>
     <string name="lyshare_save_failed">Couldn\'t save image</string>
     <string name="lyshare_share_failed">Couldn\'t share image</string>
     <string name="lyshare_button_cd">Share lyrics</string>
