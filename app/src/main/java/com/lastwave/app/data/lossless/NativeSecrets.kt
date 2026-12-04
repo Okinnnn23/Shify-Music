@@ -37,7 +37,7 @@ class NativeSecrets @Inject constructor(
     companion object {
         init {
             try {
-                System.loadLibrary("Shify_audio")
+                System.loadLibrary("lastwave_audio")
             } catch (_: Throwable) {
             }
         }

@@ -287,9 +287,9 @@ object Md3SchemeBuilder {
         buildLightScheme("#777777", liquidGlass)
 
     /**
-     * Shify Signature Dark Scheme built specifically around the official app logo colors.
+     * LastWave Signature Dark Scheme built specifically around the official app logo colors.
      */
-    fun buildShifyDarkScheme(
+    fun buildLastWaveDarkScheme(
         amoled: Boolean,
         @Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false,
         useLegacyColors: Boolean = false,
@@ -347,9 +347,9 @@ object Md3SchemeBuilder {
     }
 
     /**
-     * Shify Signature Light Scheme built around the official app logo colors.
+     * LastWave Signature Light Scheme built around the official app logo colors.
      */
-    fun buildShifyLightScheme(@Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false): ColorScheme {
+    fun buildLastWaveLightScheme(@Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false): ColorScheme {
         val brandLime = Color(0xFFC9FB00)
         val darkTeal = Color(0xFF012226)
 

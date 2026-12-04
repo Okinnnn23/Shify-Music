@@ -32,8 +32,8 @@ import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.FolderOpen
-import com.lastwave.app.ui.jam.ShifyJamSheet
-import com.lastwave.app.ui.jam.ShifyJamViewModel
+import com.lastwave.app.ui.jam.LastWaveJamSheet
+import com.lastwave.app.ui.jam.LastWaveJamViewModel
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -441,7 +441,7 @@ fun SettingsScreen(
     onOpenSpotifyTokenImport: () -> Unit = {},
     onOpenJam: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
-    jamViewModel: ShifyJamViewModel = hiltViewModel(),
+    jamViewModel: LastWaveJamViewModel = hiltViewModel(),
 ) {
     val session by viewModel.session.collectAsStateWithLifecycle()
     val jamUiState by jamViewModel.uiState.collectAsStateWithLifecycle()
@@ -1342,12 +1342,12 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.AutoAwesome,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = stringResource(R.string.settings_Shify_theme),
-                                subtitle = stringResource(R.string.settings_Shify_theme_sub),
-                                checked = theme?.isShifyTheme ?: false,
-                                onCheckedChange = viewModel::setShifyTheme,
+                                title = stringResource(R.string.settings_lastwave_theme),
+                                subtitle = stringResource(R.string.settings_lastwave_theme_sub),
+                                checked = theme?.isLastWaveTheme ?: false,
+                                onCheckedChange = viewModel::setLastWaveTheme,
                                 position = position,
-                                isHighlighted = (highlightedSettingId == "appearance.Shify_theme"),
+                                isHighlighted = (highlightedSettingId == "appearance.lastwave_theme"),
                             )
                             3 -> SettingsToggleCard(
                                 icon = Icons.Rounded.Contrast,
@@ -1367,10 +1367,10 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_dynamic_color),
                                 subtitle = stringResource(R.string.settings_dynamic_color_sub),
-                                checked = theme?.mode == AccentMode.DYNAMIC && !(theme?.isShifyTheme ?: false),
+                                checked = theme?.mode == AccentMode.DYNAMIC && !(theme?.isLastWaveTheme ?: false),
                                 onCheckedChange = { enabled ->
-                                    if (enabled && (theme?.isShifyTheme == true)) {
-                                        viewModel.setShifyTheme(false)
+                                    if (enabled && (theme?.isLastWaveTheme == true)) {
+                                        viewModel.setLastWaveTheme(false)
                                     }
                                     viewModel.setAccentMode(if (enabled) AccentMode.DYNAMIC else AccentMode.MANUAL)
                                 },
@@ -1459,14 +1459,14 @@ fun SettingsScreen(
                                 currentMode = theme?.mode ?: AccentMode.MANUAL,
                                 selectedHex = theme?.accentColorHex,
                                 onPickPreset = { hex ->
-                                    if (theme?.isShifyTheme == true) {
-                                        viewModel.setShifyTheme(false)
+                                    if (theme?.isLastWaveTheme == true) {
+                                        viewModel.setLastWaveTheme(false)
                                     }
                                     viewModel.setManualAccent(Color(android.graphics.Color.parseColor(hex)))
                                 },
                                 onPickMono = {
-                                    if (theme?.isShifyTheme == true) {
-                                        viewModel.setShifyTheme(false)
+                                    if (theme?.isLastWaveTheme == true) {
+                                        viewModel.setLastWaveTheme(false)
                                     }
                                     viewModel.setAccentMode(AccentMode.MONOCHROME)
                                 },
@@ -1895,7 +1895,7 @@ fun SettingsScreen(
                         else ->
                             if (!ytConnected) "Connect an account first"
                             else if (ytSyncEnabled) "Selected playlists mirror to your account, 24/7" + lastSyncSuffix(ytLastSyncAt)
-                            else "Keep your YT Music library in sync with Shify"
+                            else "Keep your YT Music library in sync with LastWave"
                     }
                     // Display name of the active channel: the picked entry when
                     // the channel list was loaded, otherwise the stored name.
@@ -3027,7 +3027,7 @@ fun SettingsScreen(
     }
 
     if (showJamSheet) {
-        ShifyJamSheet(
+        LastWaveJamSheet(
             viewModel = jamViewModel,
             onDismiss = { showJamSheet = false },
         )

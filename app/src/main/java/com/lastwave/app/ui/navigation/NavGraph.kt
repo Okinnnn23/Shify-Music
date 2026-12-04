@@ -62,7 +62,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/** Thin bridge so ShifyNavHost (a plain composable, no direct Hilt
+/** Thin bridge so LastWaveNavHost (a plain composable, no direct Hilt
  *  singleton access) can observe GenreExplorer's pending genre and
  *  navigate — same reasoning as MainShellViewModel's bridge to
  *  MixLauncher. */
@@ -156,7 +156,7 @@ private fun NavController.safePopBackStack(fromEntry: NavBackStackEntry? = null)
 }
 
 @Composable
-fun ShifyNavHost(
+fun LastWaveNavHost(
     navController: NavHostController = rememberNavController(),
 ) {
     val appRouteBridge: AppRouteNavBridge = hiltViewModel()
@@ -225,7 +225,7 @@ fun ShifyNavHost(
     }
 }
 
-// Its own restart scope: ShifyNavHost recomposes on every navigation, and
+// Its own restart scope: LastWaveNavHost recomposes on every navigation, and
 // re-running Home from there redrew every visible Feed row on each push and pop.
 @Composable
 private fun KeptShell(
@@ -399,7 +399,7 @@ private fun RootNavHost(navController: NavHostController) {
         // (profile icon / search icon / discover icon), on this same root
         // nav controller, so they can pop back cleanly and (on log out /
         // clear session) return all the way to Login.
-        // Drawn by ShifyNavHost underneath, so it survives pushes.
+        // Drawn by LastWaveNavHost underneath, so it survives pushes.
         composable(Screen.MainShell.route) {}
 
         composable(Screen.Create.route) { backStackEntry ->
@@ -567,7 +567,7 @@ private fun RootNavHost(navController: NavHostController) {
             ),
         ) { backStackEntry ->
             val code = backStackEntry.arguments?.getString("code")
-            val jamViewModel: com.lastwave.app.ui.jam.ShifyJamViewModel = hiltViewModel()
+            val jamViewModel: com.lastwave.app.ui.jam.LastWaveJamViewModel = hiltViewModel()
             androidx.compose.runtime.LaunchedEffect(code) {
                 if (!code.isNullOrBlank()) {
                     jamViewModel.setPendingCode(code)

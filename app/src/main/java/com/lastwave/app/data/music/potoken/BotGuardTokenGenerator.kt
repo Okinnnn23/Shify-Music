@@ -125,7 +125,7 @@ object BotGuardTokenGenerator {
         Log.d(TAG, "BotGuard Token Generator initialized")
     }
 
-    suspend fun preWarm(sessionId: String = "Shify_session") {
+    suspend fun preWarm(sessionId: String = "lastwave_session") {
         val ctx = appContext ?: return
         if (permanentlyBroken || sessionId.isBlank() || !hasUsableWebView()) return
         if (System.currentTimeMillis() < bootstrapCooldownUntilMs) return
@@ -138,7 +138,7 @@ object BotGuardTokenGenerator {
 
     suspend fun mintToken(
         videoId: String,
-        sessionId: String = "Shify_session",
+        sessionId: String = "lastwave_session",
     ): PoTokenResult? {
         val ctx = appContext ?: return null
         if (permanentlyBroken || !hasUsableWebView()) return null

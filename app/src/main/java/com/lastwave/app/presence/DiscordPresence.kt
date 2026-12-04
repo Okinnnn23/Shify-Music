@@ -149,7 +149,7 @@ object DiscordPresence {
      */
     fun activityName(title: String): String {
         val trimmed = title.trim()
-        return if (trimmed.isEmpty()) "Shify" else "Shify \u00B7 " + clip(trimmed)
+        return if (trimmed.isEmpty()) "LastWave" else "LastWave \u00B7 " + clip(trimmed)
     }
 
     /**
@@ -162,7 +162,7 @@ object DiscordPresence {
      * visible on both platforms, so the audio format never depends on hovering.
      */
     fun stateLine(artist: String, album: String?, quality: String): String {
-        val head = artist.trim().ifEmpty { album?.trim()?.takeIf { it.isNotEmpty() } ?: "Shify" }
+        val head = artist.trim().ifEmpty { album?.trim()?.takeIf { it.isNotEmpty() } ?: "LastWave" }
         return clip(if (quality.isEmpty()) head else "$head \u00B7 $quality", MAX_STATE)
     }
 
@@ -301,10 +301,10 @@ object DiscordPresence {
         // audio-format line in the brand badge's tooltip.
         val smallText = clip(
             when {
-                !playing && quality.isEmpty() -> "Shify \u00B7 Paused"
-                !playing -> "Shify \u00B7 Paused \u00B7 $quality"
-                quality.isEmpty() -> "Shify"
-                else -> "Shify \u00B7 $quality"
+                !playing && quality.isEmpty() -> "LastWave \u00B7 Paused"
+                !playing -> "LastWave \u00B7 Paused \u00B7 $quality"
+                quality.isEmpty() -> "LastWave"
+                else -> "LastWave \u00B7 $quality"
             },
         )
 

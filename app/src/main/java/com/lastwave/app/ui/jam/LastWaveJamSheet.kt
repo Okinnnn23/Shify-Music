@@ -98,8 +98,8 @@ private fun formatMs(ms: Long): String {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ShifyJamSheet(
-    viewModel: ShifyJamViewModel = androidx.hilt.navigation.compose.hiltViewModel(),
+fun LastWaveJamSheet(
+    viewModel: LastWaveJamViewModel = androidx.hilt.navigation.compose.hiltViewModel(),
     onDismiss: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -169,7 +169,7 @@ fun ShifyJamSheet(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            painter = painterResource(id = R.drawable.ic_Shify_logo_mono),
+                            painter = painterResource(id = R.drawable.ic_lastwave_logo_mono),
                             contentDescription = null,
                             tint = DarkTeal,
                             modifier = Modifier.size(18.dp),

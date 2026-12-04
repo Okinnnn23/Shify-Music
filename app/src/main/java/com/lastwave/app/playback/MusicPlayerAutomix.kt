@@ -327,7 +327,7 @@ internal fun MusicPlayer.updateCrossfade(positionMs: Long): Boolean {
             standbyQueue.getOrNull(nextIndex)?.mediaId == nextItem?.mediaId
         val standby = currentStandby()
         val isNextLocal = nextItem?.mediaId?.startsWith("local:") == true
-        val isNextNonPlaceholder = nextItem?.localConfiguration?.uri?.scheme?.let { it != "Shify" } == true
+        val isNextNonPlaceholder = nextItem?.localConfiguration?.uri?.scheme?.let { it != "lastwave" } == true
         val isStreamDead = stream?.isExpired() == true
 
         val plan = planCrossfade(

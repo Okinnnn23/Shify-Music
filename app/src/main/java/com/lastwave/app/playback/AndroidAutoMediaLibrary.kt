@@ -394,7 +394,7 @@ class AndroidAutoMediaLibrary @Inject constructor(
         runCatching { Uri.parse(this) }.getOrNull()?.takeIf { it.toString().isNotBlank() }
 
     companion object {
-        const val ROOT_ID = "Shify_root"
+        const val ROOT_ID = "lastwave_root"
         const val QUEUE_ID = "category:queue"
         const val PLAYLISTS_ID = "category:playlists"
         const val DOWNLOADS_ID = "category:downloads"

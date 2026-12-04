@@ -94,9 +94,9 @@ internal const val MAX_CAR_QUEUE_ITEMS = 100
 internal const val MAX_CAR_QUEUE_BEFORE_CURRENT = 50
 internal const val MAX_WAVE_USER_PLAYLISTS = 5
 internal const val WAVE_SEEK_DISCONTINUITY_MS = 1_500L
-internal const val CHANNEL_ID = "Shify_playback_v3"
-internal const val LEGACY_CHANNEL_ID = "Shify_playback_v2"
-internal const val LEGACY_CHANNEL_ID_V1 = "Shify_playback"
+internal const val CHANNEL_ID = "lastwave_playback_v3"
+internal const val LEGACY_CHANNEL_ID = "lastwave_playback_v2"
+internal const val LEGACY_CHANNEL_ID_V1 = "lastwave_playback"
 internal const val NOTIFICATION_ID = 4102
 internal const val ACTION_PREVIOUS = "com.lastwave.app.playback.PREVIOUS"
 internal const val ACTION_TOGGLE = "com.lastwave.app.playback.TOGGLE"
@@ -258,12 +258,12 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
         val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
         playbackWakeLock = powerManager?.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "Shify:PlaybackWakeLock",
+            "LastWave:PlaybackWakeLock",
         )?.apply { setReferenceCounted(false) }
 
         createNotificationChannel()
         runCatching {
-            val session = MediaSessionCompat(this, "ShifyPlayer").apply {
+            val session = MediaSessionCompat(this, "LastWavePlayer").apply {
                 setFlags(
                     MediaSessionCompat.FLAG_HANDLES_MEDIA_BUTTONS or
                         MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS,
@@ -724,7 +724,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
             } else {
                 @Suppress("DEPRECATION") Notification.Builder(this)
             }.setSmallIcon(R.drawable.ic_launcher_logo)
-             .setContentTitle(musicPlayer.state.value.current?.title ?: "Shify")
+             .setContentTitle(musicPlayer.state.value.current?.title ?: "LastWave")
              .setContentText(musicPlayer.state.value.current?.artist ?: "Music player")
              .setOnlyAlertOnce(true)
              .build()
@@ -883,9 +883,9 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
         const val MAX_CAR_QUEUE_BEFORE_CURRENT = 50
         const val MAX_WAVE_USER_PLAYLISTS = 5
         const val WAVE_SEEK_DISCONTINUITY_MS = 1_500L
-        const val CHANNEL_ID = "Shify_playback_v3"
-        const val LEGACY_CHANNEL_ID = "Shify_playback_v2"
-        const val LEGACY_CHANNEL_ID_V1 = "Shify_playback"
+        const val CHANNEL_ID = "lastwave_playback_v3"
+        const val LEGACY_CHANNEL_ID = "lastwave_playback_v2"
+        const val LEGACY_CHANNEL_ID_V1 = "lastwave_playback"
         const val NOTIFICATION_ID = 4102
         const val ACTION_PREVIOUS = "com.lastwave.app.playback.PREVIOUS"
         const val ACTION_TOGGLE = "com.lastwave.app.playback.TOGGLE"

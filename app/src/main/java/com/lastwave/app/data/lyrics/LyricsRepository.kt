@@ -109,7 +109,7 @@ fun providerForSource(source: String?): com.lastwave.app.data.local.LyricsProvid
     if (source.isNullOrBlank()) return null
     val s = source.lowercase()
     return when {
-        s.startsWith("Shify") -> com.lastwave.app.data.local.LyricsProvider.LASTWAVE
+        s.startsWith("lastwave") -> com.lastwave.app.data.local.LyricsProvider.LASTWAVE
         s.startsWith("lrc.red") -> com.lastwave.app.data.local.LyricsProvider.LRC_RED
         s.startsWith("apple music") -> com.lastwave.app.data.local.LyricsProvider.APPLE_MUSIC
         s.startsWith("betterlyrics") -> com.lastwave.app.data.local.LyricsProvider.BETTER_LYRICS

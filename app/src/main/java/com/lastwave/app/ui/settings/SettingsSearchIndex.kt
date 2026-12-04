@@ -276,7 +276,7 @@ object SettingsSearchIndex {
                 SettingsEntry(
                     id = "audio.stop_on_recents",
                     title = "Stop Playback When Swiped Away",
-                    subtitle = "Stop music when Shify is removed from Recents",
+                    subtitle = "Stop music when LastWave is removed from Recents",
                     keywords = listOf(
                         "recents", "swipe", "swipe away", "stop playback", "background playback",
                         "continue playing", "task removed", "kill app", "close app"
@@ -497,7 +497,7 @@ object SettingsSearchIndex {
             )
             add(
                 SettingsEntry(
-                    id = "appearance.Shify_theme",
+                    id = "appearance.lastwave_theme",
                     title = "Shify Signature Theme",
                     subtitle = "Bespoke logo palette with Electric Lime and Obsidian Teal",
                     keywords = listOf(
@@ -1091,7 +1091,7 @@ object SettingsSearchIndex {
                 SettingsEntry(
                     id = "youtube.shown_playlists",
                     title = "Show / Hide Account Playlists",
-                    subtitle = "Control which playlists from your YouTube account appear in Shify",
+                    subtitle = "Control which playlists from your YouTube account appear in LastWave",
                     keywords = listOf(
                         "show playlists", "hide playlists", "visibility", "account playlists",
                         "library visibility", "filter playlists"
@@ -1442,8 +1442,8 @@ object SettingsSearchIndex {
                     title = "Import from Spotify / Apple Music",
                     subtitle = "Paste a public playlist URL from Spotify or Apple Music to transfer tracks",
                     keywords = listOf(
-                        "import spotify", "import apple music", "transfer playlist", "spotify to Shify",
-                        "apple to Shify", "playlist converter", "public link"
+                        "import spotify", "import apple music", "transfer playlist", "spotify to lastwave",
+                        "apple to lastwave", "playlist converter", "public link"
                     ),
                     icon = Icons.Rounded.QueueMusic,
                     iconContainer = { MaterialTheme.colorScheme.secondaryContainer },
@@ -1511,7 +1511,7 @@ object SettingsSearchIndex {
                 SettingsEntry(
                     id = "backup.restore",
                     title = "Restore from Backup",
-                    subtitle = "Import a previously saved Shify backup file to restore settings & playlists",
+                    subtitle = "Import a previously saved LastWave backup file to restore settings & playlists",
                     keywords = listOf(
                         "restore", "import backup", "recover data", "load backup", "restore playlists",
                         "restore settings", "json restore"

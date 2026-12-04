@@ -149,7 +149,7 @@ object NetworkModule {
         }
 
         private companion object {
-            const val TAG = "ShifyTraffic"
+            const val TAG = "LastWaveTraffic"
         }
     }
 

@@ -84,6 +84,6 @@ class StreamExtraction(
     }
 
     private companion object {
-        const val TAG = "ShifyResolver"
+        const val TAG = "LastWaveResolver"
     }
 }

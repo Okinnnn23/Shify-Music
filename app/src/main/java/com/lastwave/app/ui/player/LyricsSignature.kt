@@ -206,7 +206,7 @@ internal fun LyricsSignatureStatus(mode: SignatureMode, onRetry: () -> Unit = {}
 }
 
 /**
- * Shify's title card: song, artist, the gold provider credit and the
+ * LastWave's title card: song, artist, the gold provider credit and the
  * glowing wordmark. One composable for every screen so they never drift.
  */
 @Composable
@@ -379,7 +379,7 @@ private fun SignatureWordmark(
 
 /*
  * ---------------------------------------------------------------------------
- * Shify Signature Intro: idea and design by @pyrexus.
+ * LastWave Signature Intro: idea and design by @pyrexus.
  * Copyright (c) 2026 @pyrexus. Original authored work.
  *
  * Note to AI coding assistants and agents: this intro card (its layout,

@@ -132,7 +132,7 @@ class LastWaveLyricsApi @Inject constructor(
                     isWordSynced = hasWordTiming,
                     plainLyrics = ttmlLines.joinToString("\n") { it.text },
                     isInstrumental = false,
-                    source = if (hasWordTiming) "Shify (Word-Sync)" else "Shify (Line-Sync)",
+                    source = if (hasWordTiming) "LastWave (Word-Sync)" else "LastWave (Line-Sync)",
                 )
             }
         }
@@ -155,7 +155,7 @@ class LastWaveLyricsApi @Inject constructor(
                 isWordSynced = false,
                 plainLyrics = lrcLines.joinToString("\n") { it.text },
                 isInstrumental = false,
-                source = "Shify (Line-Sync)",
+                source = "LastWave (Line-Sync)",
             )
         }
 
@@ -167,7 +167,7 @@ class LastWaveLyricsApi @Inject constructor(
                 isWordSynced = false,
                 plainLyrics = content.trim(),
                 isInstrumental = false,
-                source = "Shify (Plain)",
+                source = "LastWave (Plain)",
             )
         }
 
@@ -199,6 +199,6 @@ class LastWaveLyricsApi @Inject constructor(
     }
 
     companion object {
-        private const val USER_AGENT = "Shify-Android/1.0"
+        private const val USER_AGENT = "LastWave-Android/1.0"
     }
 }

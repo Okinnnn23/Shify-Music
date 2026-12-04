@@ -2102,7 +2102,7 @@ internal fun FullPlayer(
             ),
             playableTrack = track,
             onDismiss = { showTrackMenu = false },
-            onPlayInShify = { player.play(track, sourceLabel = state.sourceLabel) },
+            onPlayInLastWave = { player.play(track, sourceLabel = state.sourceLabel) },
             canWatchVideo = canWatchVideo,
             isVideoActive = showSyncedVideo,
             onWatchVideo = onToggleSyncedVideo,

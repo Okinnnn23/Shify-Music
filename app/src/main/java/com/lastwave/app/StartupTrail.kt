@@ -16,7 +16,7 @@ import java.util.Locale
  *  every call is exception-proof. */
 object StartupTrail {
 
-    private const val LOG_FILE_NAME = "Shify_startup_trail.log"
+    private const val LOG_FILE_NAME = "lastwave_startup_trail.log"
     private val MAX_LAUNCHES_KEPT = com.lastwave.app.diagnostics.core.Retention.KEEP_LAUNCHES
 
     @Volatile private var logFile: File? = null

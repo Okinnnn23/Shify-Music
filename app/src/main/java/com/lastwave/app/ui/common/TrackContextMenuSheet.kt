@@ -442,7 +442,7 @@ fun TrackContextMenuSheet(
     playableTrack: PlayableTrack? = null,
     onDismiss: () -> Unit,
     playbackSourceLabel: String = "Shify",
-    onPlayInShify: (() -> Unit)? = null,
+    onPlayInLastWave: (() -> Unit)? = null,
     onStartMix: ((trackName: String, artistName: String) -> Unit)? = null,
     onExploreGenre: ((genre: String) -> Unit)? = null,
     onDeleteScrobble: ((trackName: String, artistName: String) -> Unit)? = null,
@@ -531,7 +531,7 @@ fun TrackContextMenuSheet(
                 onDismiss()
             },
             onPlayTrack = {
-                onPlayInShify?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
+                onPlayInLastWave?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
             },
         )
         return
@@ -551,7 +551,7 @@ fun TrackContextMenuSheet(
     }
 
     if (showJamSheet) {
-        com.lastwave.app.ui.jam.ShifyJamSheet(
+        com.lastwave.app.ui.jam.LastWaveJamSheet(
             onDismiss = {
                 showJamSheet = false
                 onDismiss()
@@ -664,7 +664,7 @@ fun TrackContextMenuSheet(
                 addToPlaylist = addToPlaylist,
                 dismissing = dismissing,
                 dismissMenu = { dismissMenu() },
-                onPlayInShify = onPlayInShify,
+                onPlayInLastWave = onPlayInLastWave,
                 onStartMix = onStartMix,
                 onExploreGenre = onExploreGenre,
                 onRefreshArtwork = onRefreshArtwork,
@@ -700,7 +700,7 @@ fun TrackContextMenuSheet(
                 addToPlaylist = addToPlaylist,
                 dismissing = dismissing,
                 dismissMenu = { dismissMenu() },
-                onPlayInShify = onPlayInShify,
+                onPlayInLastWave = onPlayInLastWave,
                 onStartMix = onStartMix,
                 onRefreshArtwork = onRefreshArtwork,
                 onRemoveFromPlaylist = onRemoveFromPlaylist,
@@ -740,7 +740,7 @@ private fun ColumnScope.RedesignedTrackMenuContent(
     addToPlaylist: (PlayableTrack) -> Unit,
     dismissing: Boolean,
     dismissMenu: () -> Unit,
-    onPlayInShify: (() -> Unit)?,
+    onPlayInLastWave: (() -> Unit)?,
     onStartMix: ((String, String) -> Unit)?,
     onRefreshArtwork: (() -> Unit)?,
     onRemoveFromPlaylist: (() -> Unit)?,
@@ -842,7 +842,7 @@ private fun ColumnScope.RedesignedTrackMenuContent(
                 QuickActionsRow(
                     enabled = !dismissing,
                     onPlay = {
-                        onPlayInShify?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
+                        onPlayInLastWave?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
                         dismissMenu()
                     },
                     onPlayNext = { musicPlayer.playNext(playable); dismissMenu() },
@@ -1032,7 +1032,7 @@ private fun ColumnScope.ClassicTrackMenuContent(
     addToPlaylist: (PlayableTrack) -> Unit,
     dismissing: Boolean,
     dismissMenu: () -> Unit,
-    onPlayInShify: (() -> Unit)?,
+    onPlayInLastWave: (() -> Unit)?,
     onStartMix: ((String, String) -> Unit)?,
     onExploreGenre: ((String) -> Unit)?,
     onRefreshArtwork: (() -> Unit)?,
@@ -1190,7 +1190,7 @@ private fun ColumnScope.ClassicTrackMenuContent(
                             position = pos,
                             enabled = !dismissing,
                         ) {
-                            onPlayInShify?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
+                            onPlayInLastWave?.invoke() ?: musicPlayer.play(playable, sourceLabel = playbackSourceLabel)
                             dismissMenu()
                         }
                     }

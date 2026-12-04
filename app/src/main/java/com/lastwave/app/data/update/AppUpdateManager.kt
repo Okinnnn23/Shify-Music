@@ -73,7 +73,7 @@ class AppUpdateManager @Inject constructor(
     private val okHttpClient: OkHttpClient,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val prefs = context.getSharedPreferences("Shify_updates", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("lastwave_updates", Context.MODE_PRIVATE)
 
     private val _updateInfo = MutableStateFlow(
         UpdateInfo(
@@ -128,7 +128,7 @@ class AppUpdateManager @Inject constructor(
                 val request = Request.Builder()
                     .url("https://api.github.com/repos/Clash-Projects/LastWave-native/releases/latest")
                     .header("Accept", "application/vnd.github.v3+json")
-                    .header("User-Agent", "Shify-Android")
+                    .header("User-Agent", "LastWave-Android")
                     .build()
 
                 val response = withContext(Dispatchers.IO) {
@@ -313,7 +313,7 @@ class AppUpdateManager @Inject constructor(
         dir.listFiles()?.forEach(File::delete)
         val partial = File(dir, "$fileName.part")
         val output = File(dir, fileName)
-        val request = Request.Builder().url(url).header("User-Agent", "Shify-Android").build()
+        val request = Request.Builder().url(url).header("User-Agent", "LastWave-Android").build()
         val call = okHttpClient.newCall(request).also { activeDownload = it }
         call.execute().use { response ->
             check(response.isSuccessful) { "HTTP ${response.code}" }

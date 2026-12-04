@@ -15,14 +15,14 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
-    name = "Shify_prefs",
+    name = "lastwave_prefs",
     // Recover from a torn/corrupt preferences file instead of entering a
     // permanent startup crash loop. User playlists/downloads live in Room and
     // public storage, so they are not touched by this settings-only reset.
     // This file also holds login, so the reset used to log users out silently;
     // flag it so Login can say why and point at Restore backup.
     corruptionHandler = ReplaceFileCorruptionHandler { error ->
-        Log.e("DataStoreModule", "Shify_prefs corrupt; reset to defaults", error)
+        Log.e("DataStoreModule", "lastwave_prefs corrupt; reset to defaults", error)
         prefsReset = true
         emptyPreferences()
     },
