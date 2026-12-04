@@ -225,7 +225,7 @@ fun LastWaveNavHost(
     }
 }
 
-// Its own restart scope: ShifyNavHost recomposes on every navigation, and
+// Its own restart scope: LastWaveNavHost recomposes on every navigation, and
 // re-running Home from there redrew every visible Feed row on each push and pop.
 @Composable
 private fun KeptShell(

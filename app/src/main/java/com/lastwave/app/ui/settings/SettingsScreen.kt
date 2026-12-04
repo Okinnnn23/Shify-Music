@@ -1344,7 +1344,7 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_lastwave_theme),
                                 subtitle = stringResource(R.string.settings_lastwave_theme_sub),
-                                checked = theme?.isShifyTheme ?: false,
+                                checked = theme?.isLastWaveTheme ?: false,
                                 onCheckedChange = viewModel::setLastWaveTheme,
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.lastwave_theme"),
@@ -1367,7 +1367,7 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_dynamic_color),
                                 subtitle = stringResource(R.string.settings_dynamic_color_sub),
-                                checked = theme?.mode == AccentMode.DYNAMIC && !(theme?.isShifyTheme ?: false),
+                                checked = theme?.mode == AccentMode.DYNAMIC && !(theme?.isLastWaveTheme ?: false),
                                 onCheckedChange = { enabled ->
                                     if (enabled && (theme?.isLastWaveTheme == true)) {
                                         viewModel.setLastWaveTheme(false)
@@ -1459,7 +1459,7 @@ fun SettingsScreen(
                                 currentMode = theme?.mode ?: AccentMode.MANUAL,
                                 selectedHex = theme?.accentColorHex,
                                 onPickPreset = { hex ->
-                                    if (theme?.isShifyTheme == true) {
+                                    if (theme?.isLastWaveTheme == true) {
                                         viewModel.setLastWaveTheme(false)
                                     }
                                     viewModel.setManualAccent(Color(android.graphics.Color.parseColor(hex)))
@@ -3027,7 +3027,7 @@ fun SettingsScreen(
     }
 
     if (showJamSheet) {
-        ShifyJamSheet(
+        LastWaveJamSheet(
             viewModel = jamViewModel,
             onDismiss = { showJamSheet = false },
         )

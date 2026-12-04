@@ -98,7 +98,7 @@ private fun formatMs(ms: Long): String {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ShifyJamSheet(
+fun LastWaveJamSheet(
     viewModel: LastWaveJamViewModel = androidx.hilt.navigation.compose.hiltViewModel(),
     onDismiss: () -> Unit,
 ) {

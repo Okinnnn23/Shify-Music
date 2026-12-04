@@ -849,7 +849,7 @@ fun MainShell(
     }
 
     if (showJamSheet) {
-        com.lastwave.app.ui.jam.ShifyJamSheet(
+        com.lastwave.app.ui.jam.LastWaveJamSheet(
             onDismiss = { showJamSheet = false },
         )
     }
