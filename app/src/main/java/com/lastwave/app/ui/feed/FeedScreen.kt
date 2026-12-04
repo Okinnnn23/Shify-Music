@@ -1700,7 +1700,6 @@ fun FeedScreen(
                     Surface(
                         onClick = onOpenSearch,
                         modifier = Modifier
-                            .weight(1f, fill = false)
                             .widthIn(min = 130.dp, max = 250.dp)
                             .height(38.dp)
                             .padding(end = 6.dp),
