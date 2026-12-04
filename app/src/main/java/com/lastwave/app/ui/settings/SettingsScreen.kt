@@ -838,7 +838,7 @@ fun SettingsScreen(
                                             onClick = { activeTab = SettingsTab.AUDIO },
                                             position = position,
                                         )
-                                        SettingsActionCard(
+                                        else -> SettingsActionCard(
                                             icon = Icons.Rounded.QueueMusic,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -858,7 +858,9 @@ fun SettingsScreen(
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 SectionLabel("System & About")
-                                SettingsGroup(rowCount = 1) { _, position -> SettingsActionCard(
+                                SettingsGroup(rowCount = 2) { index, position ->
+                                    when (index) {
+                                        0 -> SettingsActionCard(
                                             icon = Icons.Rounded.Backup,
                                             iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -867,7 +869,7 @@ fun SettingsScreen(
                                             onClick = { activeTab = SettingsTab.DATA_BACKUP },
                                             position = position,
                                         )
-                                        SettingsActionCard(
+                                        else -> SettingsActionCard(
                                             icon = Icons.Rounded.Info,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -1477,7 +1479,9 @@ fun SettingsScreen(
 
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SettingsGroup(rowCount = 1) { _, position -> SettingsActionCard(
+                    SettingsGroup(rowCount = 2) { index, position ->
+                        when (index) {
+                            0 -> SettingsActionCard(
                                 icon = Icons.Rounded.Lyrics,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -1486,7 +1490,7 @@ fun SettingsScreen(
                                 onClick = { activeTab = SettingsTab.LYRICS },
                                 position = position,
                             )
-                            SettingsActionCard(
+                            else -> SettingsActionCard(
                                 icon = Icons.Rounded.PlayCircle,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -1603,7 +1607,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_offset"),
                             )
-                            SettingsActionCard(
+                            else -> SettingsActionCard(
                                 icon = Icons.Rounded.Translate,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -2299,7 +2303,9 @@ fun SettingsScreen(
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 SectionLabel("Home & Organization")
-                                SettingsGroup(rowCount = 1) { _, position -> SettingsActionCard(
+                                SettingsGroup(rowCount = 2) { index, position ->
+                                    when (index) {
+                                        0 -> SettingsActionCard(
                                             icon = Icons.Rounded.Dashboard,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -2314,7 +2320,7 @@ fun SettingsScreen(
                                             position = position,
                                             isHighlighted = (highlightedSettingId == "library.home_sections"),
                                         )
-                                        SettingsActionCard(
+                                        else -> SettingsActionCard(
                                             icon = Icons.Rounded.Block,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -2377,7 +2383,7 @@ fun SettingsScreen(
                                             position = position,
                                             isHighlighted = (highlightedSettingId == "library.import_external"),
                                         )
-                                        SettingsActionCard(
+                                        else -> SettingsActionCard(
                                             icon = Icons.Rounded.FileDownload,
                                             iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -2422,7 +2428,9 @@ fun SettingsScreen(
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(stringResource(R.string.settings_section_backup))
-                    SettingsGroup(rowCount = 1) { _, position -> SettingsActionCard(
+                    SettingsGroup(rowCount = 2) { index, position ->
+                        when (index) {
+                            0 -> SettingsActionCard(
                                 icon = Icons.Rounded.Backup,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -2624,8 +2632,9 @@ fun SettingsScreen(
 
                     Spacer(Modifier.height(10.dp))
 
-                    SettingsGroup(rowCount = 1) { _, position ->
-                        SettingsActionCard(
+                    SettingsGroup(rowCount = 3) { index, position ->
+                        when (index) {
+                            0 -> SettingsActionCard(
                                 icon = Icons.Rounded.CloudDownload,
                                 iconContainer = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSecondaryContainer,
@@ -2649,7 +2658,49 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "about.check_updates"),
                             )
+                            1 -> SettingsActionCard(
+                                icon = Icons.Rounded.Code,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = stringResource(R.string.settings_source_code),
+                                subtitle = "github.com/Clash-Projects/Shify-native",
+                                onClick = {
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/Shify-native"))
+                                    if (!startActivitySafely(context, intent)) {
+                                        viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
+                                    }
+                                },
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "about.source_code"),
+                            )
+                            else -> SettingsActionCard(
+                                icon = Icons.Rounded.Download,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = stringResource(R.string.settings_desktop_app),
+                                subtitle = "github.com/Clash-Projects/Shify-Desktop",
+                                onClick = {
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/Shify-Desktop"))
+                                    if (!startActivitySafely(context, intent)) {
+                                        viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
+                                    }
+                                },
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "about.desktop_app"),
+                            )
+                        }
                     }
+
+                    if (false) { Spacer(Modifier.height(14.dp)); SectionLabel("More from us")
+                    Spacer(Modifier.height(8.dp))
+                    MoreFromUsCard(
+                        onOpenUrl = { url ->
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                            if (!startActivitySafely(context, intent)) {
+                                viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
+                            }
+                        }
+                    ) }
                 }
             }
                     }
