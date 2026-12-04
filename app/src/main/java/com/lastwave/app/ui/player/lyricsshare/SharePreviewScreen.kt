@@ -108,6 +108,8 @@ fun SharePreviewScreen(
     val boldFont = LocalUseBoldFont.current
 
     // Build specification for renderer
+    var customCoverBg by remember(isCoverSelected) { mutableStateOf(isCoverSelected) }
+    var customBoldFont by remember(boldFont) { mutableStateOf(boldFont) }
     val spec = remember(
         selectedMode,
         selectedLines,
@@ -148,8 +150,6 @@ fun SharePreviewScreen(
     var isPreviewRendering by remember { mutableStateOf(true) }
     var renderJob by remember { mutableStateOf<Job?>(null) }
 
-    var customCoverBg by mutableStateOf(isCoverSelected)
-    var customBoldFont by mutableStateOf(boldFont)
 
     // Re-render preview with ~100ms debounce when spec changes
     LaunchedEffect(spec) {
