@@ -357,7 +357,7 @@ internal fun MusicPlayer.resolveAndPlayQueueItem(index: Int) {
             track.playbackIdentity()?.let { streamResolver.cache.invalidate(it) }
         }
         val isLocal = mediaItem.mediaId.startsWith("local:") || track.isLocalTrack()
-        val hasNonPlaceholderUri = mediaItem.localConfiguration?.uri?.scheme?.let { it != "Shify" } == true
+        val hasNonPlaceholderUri = mediaItem.localConfiguration?.uri?.scheme?.let { it != "lastwave" } == true
         val isAlreadyResolved = if (isLocal) {
             hasNonPlaceholderUri
         } else {

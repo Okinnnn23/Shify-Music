@@ -26,7 +26,7 @@ data class WidgetSnapshot(
     val progress: Float = 0f,
 ) {
     companion object {
-        internal const val STORE = "Shify_widget_now_playing"
+        internal const val STORE = "lastwave_widget_now_playing"
 
         fun read(context: Context): WidgetSnapshot {
             val prefs = runCatching {

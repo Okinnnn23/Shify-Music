@@ -125,7 +125,7 @@ class ExclusiveUsbOutput @Inject constructor(
     private val audioManager: AudioManager? =
         appContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
     private val volumePrefs =
-        appContext.getSharedPreferences("Shify_exclusive_usb", Context.MODE_PRIVATE)
+        appContext.getSharedPreferences("lastwave_exclusive_usb", Context.MODE_PRIVATE)
 
     init {
         clearBlockedDevices()
@@ -993,7 +993,7 @@ class ExclusiveUsbOutput @Inject constructor(
 
     /** Text for the signal-path "copy USB diagnostic" button. */
     fun diagnosticReport(): String = buildString {
-        append("Shify USB diagnostic\n")
+        append("LastWave USB diagnostic\n")
         append("active=$active wanted=$wanted rate=$configuredRateHz clockMatched=$clockMatched ")
         append("hardwareVolume=$hardwareVolume forceSoftwareVolume=$forceSoftwareVolume\n")
         if (sessionSummary.isNotEmpty()) append(sessionSummary).append('\n')

@@ -110,7 +110,7 @@ internal fun MusicPlaybackService.loadCarLyrics(track: PlayableTrack, durationMs
                 durationSeconds = (durationMs.takeIf { it > 0 } ?: track.durationMs)?.let { (it / 1000).toInt() },
                 wordByWord = false,
                 videoId = track.videoId,
-                localLrcPath = com.Shify.app.data.generate.LocalAudioFormats
+                localLrcPath = com.lastwave.app.data.generate.LocalAudioFormats
                     .importedPathOrNull(track.playbackUrl)
                     ?.let(com.lastwave.app.data.generate.LocalAudioFormats::lrcPathFor),
             )
@@ -217,7 +217,7 @@ private suspend fun MusicPlaybackService.fetchOriginOsLrc(track: PlayableTrack):
                 durationSeconds = durationMs?.takeIf { it > 0 }?.let { (it / 1000).toInt() },
                 wordByWord = false,
                 videoId = track.videoId,
-                localLrcPath = com.Shify.app.data.generate.LocalAudioFormats
+                localLrcPath = com.lastwave.app.data.generate.LocalAudioFormats
                     .importedPathOrNull(track.playbackUrl)
                     ?.let(com.lastwave.app.data.generate.LocalAudioFormats::lrcPathFor),
             )
@@ -248,7 +248,7 @@ internal fun MusicPlaybackService.playCarSearch(query: String) {
             val played = runCatching {
                 withContext(Dispatchers.IO) {
                     if (query.isBlank()) {
-                        // "Hey Google, play music on Shify": no title given.
+                        // "Hey Google, play music on LastWave": no title given.
                         androidAutoLibrary.playAnything(musicPlayer)
                     } else {
                         androidAutoLibrary.playSearch(query, musicPlayer)

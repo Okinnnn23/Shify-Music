@@ -75,7 +75,7 @@ data class TrackMiniTrayData(
     val album: String? = null,
     val artworkUrl: String? = null,
     val videoId: String? = null,
-    val sourceLabel: String = "Shify",
+    val sourceLabel: String = "LastWave",
     val onPlay: (() -> Unit)? = null,
     val durationMs: Long? = null,
 ) {
@@ -190,7 +190,7 @@ fun TrackMiniTraySheet(
 
             val splitArtists = remember(data.artist) { ArtistHelper.splitArtists(data.artist) }
             val downloadKey = remember(data) {
-                com.Shify.app.data.download.TrackDownloadManager.makeDownloadKey(data.title, data.artist)
+                com.lastwave.app.data.download.TrackDownloadManager.makeDownloadKey(data.title, data.artist)
             }
             val isDownloading = activeDownloads[downloadKey]?.let { !it.isFinished } == true
 

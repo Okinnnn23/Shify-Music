@@ -968,7 +968,7 @@ internal fun String.isLikelyArtistDetail(): Boolean {
         if (value.equals("Album", true) || value.equals("Single", true) ||
             value.equals("EP", true) || value.equals("Playlist", true)
         ) return false
-        if (parseDuration(value) != null || value.matches(com.Shify.app.util.ArtistHelper.YEAR)) return false
+        if (parseDuration(value) != null || value.matches(com.lastwave.app.util.ArtistHelper.YEAR)) return false
         // Centralized stat detection covers "15M listens", "15 ml listens",
         // "2.3M monthly listeners", "10K subscribers", "Track 16", etc.
         // The explicit contains-checks below stay as a fast pre-filter so a
@@ -986,7 +986,7 @@ internal fun String.isLikelyArtistDetail(): Boolean {
             value.contains(" monthly", ignoreCase = true) ||
             value.contains(" fan", ignoreCase = true)
         ) return false
-        if (com.Shify.app.util.ArtistHelper.isPlayCountOrStat(value)) return false
+        if (com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(value)) return false
         // Leading digit + stat word anywhere ("15 ml listens") is never an artist.
         // Real artists starting with digits ("1975", "21 Savage", "30 Seconds")
         // don't contain counter words, so this is safe.

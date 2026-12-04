@@ -46,7 +46,7 @@ data class ThemePrefs(
     val hideNavTabs: Boolean = false,
     /** Haptic feedback on taps, buttons, toggles and gestures across the app. */
     val uiHaptics: Boolean = true,
-    /** Dedicated Shify Signature Theme inspired by the app logo icon (#2979FF & #012226). */
+    /** Dedicated LastWave Signature Theme inspired by the app logo icon (#2979FF & #012226). */
     val lastWaveTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
@@ -66,7 +66,7 @@ class ThemePreferences @Inject constructor(
         val MD3_NAV_BAR = booleanPreferencesKey("lw_md3NavBar")
         val HIDE_NAV_TABS = booleanPreferencesKey("lw_hideNavTabs")
         val UI_HAPTICS = booleanPreferencesKey("lw_ui_haptics")
-        val Shify_THEME = booleanPreferencesKey("lw_lastwave_theme")
+        val LASTWAVE_THEME = booleanPreferencesKey("lw_lastwave_theme")
         val USE_LEGACY_COLORS = booleanPreferencesKey("lw_useLegacyColors")
         val APP_ICON = stringPreferencesKey("lw_app_icon")
     }
@@ -84,7 +84,7 @@ class ThemePreferences @Inject constructor(
                 md3NavBar = p.readSafely(Keys.MD3_NAV_BAR) ?: false,
                 hideNavTabs = p.readSafely(Keys.HIDE_NAV_TABS) ?: false,
                 uiHaptics = p.readSafely(Keys.UI_HAPTICS) ?: true,
-                ShifyTheme = p.readSafely(Keys.LASTWAVE_THEME) ?: false,
+                lastWaveTheme = p.readSafely(Keys.LASTWAVE_THEME) ?: false,
                 useLegacyColors = true,
                 appIcon = AppIcon.fromId(p.readSafely(Keys.APP_ICON)),
             )

@@ -183,7 +183,7 @@ internal fun BeatSyncFluidArtworkBackground(
     isPlaying: Boolean,
     modifier: Modifier = Modifier,
     extraBlur: Boolean = false,
-    artworkViewModel: ArtworkViewModel = com.Shify.app.ui.common.LocalArtworkViewModel.current ?: hiltViewModel(),
+    artworkViewModel: ArtworkViewModel = com.lastwave.app.ui.common.LocalArtworkViewModel.current ?: hiltViewModel(),
     fallback: @Composable () -> Unit,
 ) {
     val context = LocalContext.current

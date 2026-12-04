@@ -352,7 +352,7 @@ internal fun AnimatedPlayPauseIcon(isPlaying: Boolean, modifier: Modifier = Modi
     ) { playing ->
         Icon(
             if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-            contentDescription = stringResource(com.Shify.app.R.string.player_play_pause_cd),
+            contentDescription = stringResource(com.lastwave.app.R.string.player_play_pause_cd),
             modifier = Modifier.fillMaxSize(),
         )
     }
@@ -738,7 +738,7 @@ fun PlayingWaveBars(
     containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
     shape: Shape = CircleShape,
 ) {
-    val active = com.Shify.app.ui.common.LocalAmbientAnimationsActive.current &&
+    val active = com.lastwave.app.ui.common.LocalAmbientAnimationsActive.current &&
         rememberPlayerWindowActive()
     val first: androidx.compose.runtime.State<Float>
     val second: androidx.compose.runtime.State<Float>

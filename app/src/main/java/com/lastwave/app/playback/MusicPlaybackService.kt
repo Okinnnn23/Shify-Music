@@ -94,19 +94,19 @@ internal const val MAX_CAR_QUEUE_ITEMS = 100
 internal const val MAX_CAR_QUEUE_BEFORE_CURRENT = 50
 internal const val MAX_WAVE_USER_PLAYLISTS = 5
 internal const val WAVE_SEEK_DISCONTINUITY_MS = 1_500L
-internal const val CHANNEL_ID = "Shify_playback_v3"
-internal const val LEGACY_CHANNEL_ID = "Shify_playback_v2"
-internal const val LEGACY_CHANNEL_ID_V1 = "Shify_playback"
+internal const val CHANNEL_ID = "lastwave_playback_v3"
+internal const val LEGACY_CHANNEL_ID = "lastwave_playback_v2"
+internal const val LEGACY_CHANNEL_ID_V1 = "lastwave_playback"
 internal const val NOTIFICATION_ID = 4102
-internal const val ACTION_PREVIOUS = "com.Shify.app.playback.PREVIOUS"
-internal const val ACTION_TOGGLE = "com.Shify.app.playback.TOGGLE"
-internal const val ACTION_NEXT = "com.Shify.app.playback.NEXT"
-internal const val ACTION_LIKE = "com.Shify.app.playback.LIKE"
-internal const val ACTION_SHUFFLE = "com.Shify.app.playback.SHUFFLE"
-internal const val ACTION_REPEAT = "com.Shify.app.playback.REPEAT"
-internal const val ACTION_TOGGLE_REPEAT = "com.Shify.app.playback.TOGGLE_REPEAT"
-internal const val ACTION_STOP = "com.Shify.app.playback.STOP"
-internal const val ACTION_LYRICS = "com.Shify.app.playback.LYRICS"
+internal const val ACTION_PREVIOUS = "com.lastwave.app.playback.PREVIOUS"
+internal const val ACTION_TOGGLE = "com.lastwave.app.playback.TOGGLE"
+internal const val ACTION_NEXT = "com.lastwave.app.playback.NEXT"
+internal const val ACTION_LIKE = "com.lastwave.app.playback.LIKE"
+internal const val ACTION_SHUFFLE = "com.lastwave.app.playback.SHUFFLE"
+internal const val ACTION_REPEAT = "com.lastwave.app.playback.REPEAT"
+internal const val ACTION_TOGGLE_REPEAT = "com.lastwave.app.playback.TOGGLE_REPEAT"
+internal const val ACTION_STOP = "com.lastwave.app.playback.STOP"
+internal const val ACTION_LYRICS = "com.lastwave.app.playback.LYRICS"
 internal const val KEY_CAR_LYRICS = "car_lyrics"
 internal const val CAR_TICK_MS = 500L
 
@@ -139,7 +139,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
     @Inject lateinit var scrobblerPreferences: ScrobblerPreferences
 
     @Inject lateinit var themeRepository: ThemeRepository
-    @Inject lateinit var artworkRepository: com.Shify.app.data.artwork.ArtworkRepository
+    @Inject lateinit var artworkRepository: com.lastwave.app.data.artwork.ArtworkRepository
     @Inject lateinit var androidAutoLibrary: AndroidAutoMediaLibrary
     @Inject lateinit var carLibrary: dagger.Lazy<AndroidAutoBrowseLibrary>
     private val autoBrowserDelegate = lazy {
@@ -153,7 +153,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
     internal val autoBrowser: AndroidAutoBrowser get() = autoBrowserDelegate.value
     internal val isAutoBrowsing: Boolean get() = autoBrowserDelegate.isInitialized() && autoBrowser.active
     internal var autoPlaybackJob: Job? = null
-    @Inject lateinit var lyricsRepository: com.Shify.app.data.lyrics.LyricsRepository
+    @Inject lateinit var lyricsRepository: com.lastwave.app.data.lyrics.LyricsRepository
     @Inject lateinit var trackLikeController: TrackLikeController
     @Inject lateinit var playlistRepository: PlaylistRepository
     @Inject lateinit var jamPlaybackSync: com.lastwave.app.playback.jam.JamPlaybackSync
@@ -231,7 +231,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
         publishSystemState(musicPlayer.state.value)
     }
     internal var carLyricsKey: String? = null
-    internal var carLyricsLines: List<com.Shify.app.data.lyrics.LyricLine> = emptyList()
+    internal var carLyricsLines: List<com.lastwave.app.data.lyrics.LyricLine> = emptyList()
     internal var carLyricsJob: Job? = null
     internal var systemStateSignature = ""
     internal var legacyBroadcastSignature = ""
@@ -241,7 +241,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
     internal var artworkRequestKey = ""
     internal var notificationPalette = NotificationPalette.default()
     internal var wavePlaylistShortcuts: List<WavePlaylistShortcut> = emptyList()
-    internal var ShifyObservedState: MusicPlayerState? = null
+    internal var lastWaveObservedState: MusicPlayerState? = null
     internal var lastWaveObservedAtMs = 0L
     internal var castVolumeProvider: VolumeProviderCompat? = null
     internal var playbackWakeLock: PowerManager.WakeLock? = null
@@ -258,12 +258,12 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
         val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
         playbackWakeLock = powerManager?.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "Shify:PlaybackWakeLock",
+            "LastWave:PlaybackWakeLock",
         )?.apply { setReferenceCounted(false) }
 
         createNotificationChannel()
         runCatching {
-            val session = MediaSessionCompat(this, "ShifyPlayer").apply {
+            val session = MediaSessionCompat(this, "LastWavePlayer").apply {
                 setFlags(
                     MediaSessionCompat.FLAG_HANDLES_MEDIA_BUTTONS or
                         MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS,
@@ -403,7 +403,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
                             previous.deckBlendTelemetry.phase == current.deckBlendTelemetry.phase))
                 }
                 .collect { state ->
-                    com.Shify.app.diagnostics.SessionMarker.noteActivity(
+                    com.lastwave.app.diagnostics.SessionMarker.noteActivity(
                         this@MusicPlaybackService,
                         playing = state.isPlaying,
                         trackLoaded = state.current != null,
@@ -580,7 +580,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
                                 .build(),
                             MediaBrowserCompat.MediaItem.FLAG_PLAYABLE,
                         )
-                    }.let { OriginOsMusicCard.singlePage(it, "Nothing playing", "Play something in Shify") }
+                    }.let { OriginOsMusicCard.singlePage(it, "Nothing playing", "Play something in LastWave") }
                     OriginOsMusicCard.LIST_FAVORITE -> OriginOsMusicCard.singlePage(
                         withContext(Dispatchers.IO) {
                             androidAutoLibrary.loadChildren(AndroidAutoMediaLibrary.PLAYLISTS_ID, state)
@@ -593,7 +593,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
                             androidAutoLibrary.loadChildren(AndroidAutoMediaLibrary.DOWNLOADS_ID, state)
                         },
                         "No downloads",
-                        "Music downloaded in Shify shows here",
+                        "Music downloaded in LastWave shows here",
                     )
                 }
             }.onFailure { error ->
@@ -724,7 +724,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
             } else {
                 @Suppress("DEPRECATION") Notification.Builder(this)
             }.setSmallIcon(R.drawable.ic_launcher_logo)
-             .setContentTitle(musicPlayer.state.value.current?.title ?: "Shify")
+             .setContentTitle(musicPlayer.state.value.current?.title ?: "LastWave")
              .setContentText(musicPlayer.state.value.current?.artist ?: "Music player")
              .setOnlyAlertOnce(true)
              .build()
@@ -757,7 +757,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
             WaveWidgetActionReceiver.EXTRA_WAVE_WIDGET,
             false,
         ) == true
-        // Voice search (Google Assistant / Gemini "play X on Shify") and
+        // Voice search (Google Assistant / Gemini "play X on LastWave") and
         // media buttons arrive through startForegroundService while nothing
         // plays yet. Not promoting them crashed the app ~5s later with
         // ForegroundServiceDidNotStartInTimeException; if nothing ends up
@@ -843,7 +843,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
         runCatching { if (playbackWakeLock?.isHeld == true) playbackWakeLock?.release() }
         // The service is the last thing standing in a playback-only session, so
         // this is the last chance to get buffered log records onto disk.
-        com.Shify.app.diagnostics.AppLog.flush()
+        com.lastwave.app.diagnostics.AppLog.flush()
         autoPlaybackJob?.cancel()
         if (autoBrowserDelegate.isInitialized()) autoBrowser.disconnect()
         detectorJob?.cancel()
@@ -883,17 +883,17 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
         const val MAX_CAR_QUEUE_BEFORE_CURRENT = 50
         const val MAX_WAVE_USER_PLAYLISTS = 5
         const val WAVE_SEEK_DISCONTINUITY_MS = 1_500L
-        const val CHANNEL_ID = "Shify_playback_v3"
-        const val LEGACY_CHANNEL_ID = "Shify_playback_v2"
-        const val LEGACY_CHANNEL_ID_V1 = "Shify_playback"
+        const val CHANNEL_ID = "lastwave_playback_v3"
+        const val LEGACY_CHANNEL_ID = "lastwave_playback_v2"
+        const val LEGACY_CHANNEL_ID_V1 = "lastwave_playback"
         const val NOTIFICATION_ID = 4102
-        const val ACTION_PREVIOUS = "com.Shify.app.playback.PREVIOUS"
-        const val ACTION_TOGGLE = "com.Shify.app.playback.TOGGLE"
-        const val ACTION_NEXT = "com.Shify.app.playback.NEXT"
-        const val ACTION_LIKE = "com.Shify.app.playback.LIKE"
-        const val ACTION_SHUFFLE = "com.Shify.app.playback.SHUFFLE"
-        const val ACTION_REPEAT = "com.Shify.app.playback.REPEAT"
-        const val ACTION_TOGGLE_REPEAT = "com.Shify.app.playback.TOGGLE_REPEAT"
-        const val ACTION_STOP = "com.Shify.app.playback.STOP"
+        const val ACTION_PREVIOUS = "com.lastwave.app.playback.PREVIOUS"
+        const val ACTION_TOGGLE = "com.lastwave.app.playback.TOGGLE"
+        const val ACTION_NEXT = "com.lastwave.app.playback.NEXT"
+        const val ACTION_LIKE = "com.lastwave.app.playback.LIKE"
+        const val ACTION_SHUFFLE = "com.lastwave.app.playback.SHUFFLE"
+        const val ACTION_REPEAT = "com.lastwave.app.playback.REPEAT"
+        const val ACTION_TOGGLE_REPEAT = "com.lastwave.app.playback.TOGGLE_REPEAT"
+        const val ACTION_STOP = "com.lastwave.app.playback.STOP"
     }
 }

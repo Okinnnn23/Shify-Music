@@ -441,7 +441,7 @@ fun SettingsScreen(
     onOpenSpotifyTokenImport: () -> Unit = {},
     onOpenJam: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
-    jamViewModel: ShifyJamViewModel = hiltViewModel(),
+    jamViewModel: LastWaveJamViewModel = hiltViewModel(),
 ) {
     val session by viewModel.session.collectAsStateWithLifecycle()
     val jamUiState by jamViewModel.uiState.collectAsStateWithLifecycle()
@@ -500,7 +500,7 @@ fun SettingsScreen(
     val lastFmStatsReady = session.username.isNotBlank() &&
         !session.username.equals("Guest User", ignoreCase = true) &&
         session.apiKey.isNotBlank()
-    val activeStatsProvider = com.Shify.app.ui.home.resolveStatsSource(
+    val activeStatsProvider = com.lastwave.app.ui.home.resolveStatsSource(
         preferredId = misc.statsProvider,
         lastFmConnected = lastFmStatsReady,
         listenBrainzConnected = listenBrainzAccount.connected,
@@ -1013,7 +1013,7 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = "AutoMix",
                                 subtitle = if (hfSettings.autoMixEnabled) {
-                                    if (hfSettings.durationMode == com.Shify.app.playback.automix.api.TransitionDurationMode.AUTO) {
+                                    if (hfSettings.durationMode == com.lastwave.app.playback.automix.api.TransitionDurationMode.AUTO) {
                                         "Active \u2022 Phrase-matched transition (Auto)"
                                     } else {
                                         "Active \u2022 Custom DJ blend (${hfSettings.targetDurationSeconds}s)"
@@ -1203,7 +1203,7 @@ fun SettingsScreen(
                                 position = position,
                                 detailDescription = stringResource(
                                     R.string.set_usb_buffer_description,
-                                    com.Shify.app.playback.usb.UsbExclusivePrefs.DEFAULT_BUFFER_MS,
+                                    com.lastwave.app.playback.usb.UsbExclusivePrefs.DEFAULT_BUFFER_MS,
                                 ),
                             )
                             3 -> {
@@ -1309,7 +1309,7 @@ fun SettingsScreen(
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = "DSD Output Mode",
-                                subtitle = "${misc.dsdOutputMode.title} \u2022 ${if (misc.dsdOutputMode == com.Shify.app.data.local.DsdOutputMode.NATIVE) "Direct bit-perfect stream to USB DACs" else "Decimate to 32-bit Float PCM"}",
+                                subtitle = "${misc.dsdOutputMode.title} \u2022 ${if (misc.dsdOutputMode == com.lastwave.app.data.local.DsdOutputMode.NATIVE) "Direct bit-perfect stream to USB DACs" else "Decimate to 32-bit Float PCM"}",
                                 onClick = { showDsdOutputModeDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.dsd_output_mode"),
@@ -1342,7 +1342,7 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.AutoAwesome,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = stringResource(R.string.settings_Shify_theme),
+                                title = stringResource(R.string.settings_lastwave_theme),
                                 subtitle = stringResource(R.string.settings_lastwave_theme_sub),
                                 checked = theme?.isLastWaveTheme ?: false,
                                 onCheckedChange = viewModel::setLastWaveTheme,
@@ -1367,7 +1367,7 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_dynamic_color),
                                 subtitle = stringResource(R.string.settings_dynamic_color_sub),
-                                checked = theme?.mode == AccentMode.DYNAMIC && !(theme?.isShifyTheme ?: false),
+                                checked = theme?.mode == AccentMode.DYNAMIC && !(theme?.isLastWaveTheme ?: false),
                                 onCheckedChange = { enabled ->
                                     if (enabled && (theme?.isLastWaveTheme == true)) {
                                         viewModel.setLastWaveTheme(false)
@@ -1459,7 +1459,7 @@ fun SettingsScreen(
                                 currentMode = theme?.mode ?: AccentMode.MANUAL,
                                 selectedHex = theme?.accentColorHex,
                                 onPickPreset = { hex ->
-                                    if (theme?.isShifyTheme == true) {
+                                    if (theme?.isLastWaveTheme == true) {
                                         viewModel.setLastWaveTheme(false)
                                     }
                                     viewModel.setManualAccent(Color(android.graphics.Color.parseColor(hex)))
@@ -1730,7 +1730,7 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = "Monet Dynamic Color",
                                 subtitle = when (misc.nowPlayingMonetMode) {
-                                    com.Shify.app.data.local.NowPlayingMonetMode.CUSTOM ->
+                                    com.lastwave.app.data.local.NowPlayingMonetMode.CUSTOM ->
                                         "${misc.nowPlayingMonetMode.title} (${misc.nowPlayingMonetColorHex})"
                                     else -> misc.nowPlayingMonetMode.title
                                 },
@@ -1886,16 +1886,16 @@ fun SettingsScreen(
                     SectionLabel(stringResource(R.string.settings_section_youtube))
                     val ytConnected = ytConnection.isConnected
                     val syncSubtitle = when (val sync = ytSyncState) {
-                        is com.Shify.app.data.ytmusic.YtSyncState.Running ->
+                        is com.lastwave.app.data.ytmusic.YtSyncState.Running ->
                             "Syncing ${sync.current}/${sync.total} \u2022 ${sync.label}"
-                        is com.Shify.app.data.ytmusic.YtSyncState.Completed ->
+                        is com.lastwave.app.data.ytmusic.YtSyncState.Completed ->
                             "Playlists mirror to your account \u2022 synced ${relativeTime(sync.atMillis)}"
-                        is com.Shify.app.data.ytmusic.YtSyncState.Failed ->
+                        is com.lastwave.app.data.ytmusic.YtSyncState.Failed ->
                             "Last pass failed \u2014 will retry automatically"
                         else ->
                             if (!ytConnected) "Connect an account first"
                             else if (ytSyncEnabled) "Selected playlists mirror to your account, 24/7" + lastSyncSuffix(ytLastSyncAt)
-                            else "Keep your YT Music library in sync with Shify"
+                            else "Keep your YT Music library in sync with LastWave"
                     }
                     // Display name of the active channel: the picked entry when
                     // the channel list was loaded, otherwise the stored name.
@@ -2181,14 +2181,14 @@ fun SettingsScreen(
                                     SectionLabel("Statistics")
                                     SettingsGroup(rowCount = 1) { _, position ->
                                         val providerSubtitle = when (activeStatsProvider) {
-                                            com.Shify.app.ui.home.HomeStatsSource.LOCAL -> activeStatsProvider.label
+                                            com.lastwave.app.ui.home.HomeStatsSource.LOCAL -> activeStatsProvider.label
                                             com.lastwave.app.ui.home.HomeStatsSource.LAST_FM ->
                                                 if (session.username.isNotBlank()) "${activeStatsProvider.label} • ${session.username}"
                                                 else activeStatsProvider.label
-                                            com.Shify.app.ui.home.HomeStatsSource.LISTENBRAINZ ->
+                                            com.lastwave.app.ui.home.HomeStatsSource.LISTENBRAINZ ->
                                                 if (listenBrainzAccount.user.isNotBlank()) "${activeStatsProvider.label} • ${listenBrainzAccount.user}"
                                                 else activeStatsProvider.label
-                                            com.Shify.app.ui.home.HomeStatsSource.LIBREFM ->
+                                            com.lastwave.app.ui.home.HomeStatsSource.LIBREFM ->
                                                 if (libreFmAccount.user.isNotBlank()) "${activeStatsProvider.label} • ${libreFmAccount.user}"
                                                 else activeStatsProvider.label
                                         }
@@ -2311,7 +2311,7 @@ fun SettingsScreen(
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = stringResource(R.string.settings_home_sections),
                                             subtitle = run {
-                                                val total = com.Shify.app.ui.settings.ALL_DEFAULT_UNIVERSAL_SECTIONS.size
+                                                val total = com.lastwave.app.ui.settings.ALL_DEFAULT_UNIVERSAL_SECTIONS.size
                                                 val hiddenCount = (misc.hiddenHomeSections + misc.ytMusicHiddenSections.map { "yt:$it" }).size
                                                 val visible = (total - hiddenCount).coerceAtLeast(0)
                                                 stringResource(R.string.home_sections_visible, visible, total)
@@ -2437,7 +2437,7 @@ fun SettingsScreen(
                                 title = stringResource(R.string.settings_backup),
                                 subtitle = stringResource(R.string.settings_backup_sub),
                                 onClick = {
-                                    runCatching { backupLauncher.launch("Shify-backup-${System.currentTimeMillis()}.json") }
+                                    runCatching { backupLauncher.launch("lastwave-backup-${System.currentTimeMillis()}.json") }
                                         .onFailure { viewModel.showToast(context.getString(R.string.toast_no_picker)) }
                                 },
                                 position = position,
@@ -2663,9 +2663,9 @@ fun SettingsScreen(
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_source_code),
-                                subtitle = "github.com/Clash-Projects/Shify-native",
+                                subtitle = "github.com/Clash-Projects/LastWave-native",
                                 onClick = {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/Shify-native"))
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/LastWave-native"))
                                     if (!startActivitySafely(context, intent)) {
                                         viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
                                     }
@@ -2678,9 +2678,9 @@ fun SettingsScreen(
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_desktop_app),
-                                subtitle = "github.com/Clash-Projects/Shify-Desktop",
+                                subtitle = "github.com/Clash-Projects/LastWave-Desktop",
                                 onClick = {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/Shify-Desktop"))
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/LastWave-Desktop"))
                                     if (!startActivitySafely(context, intent)) {
                                         viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
                                     }
@@ -3016,7 +3016,7 @@ fun SettingsScreen(
                     enabled = !state.sessionKeyLoading,
                 ) {
                     if (state.sessionKeyLoading) {
-                        com.Shify.app.ui.common.ExpressiveInlineLoadingIndicator(size = 18.dp)
+                        com.lastwave.app.ui.common.ExpressiveInlineLoadingIndicator(size = 18.dp)
                     } else {
                         Text(stringResource(R.string.set_scrobble_enable))
                     }
@@ -3394,7 +3394,7 @@ fun SettingsScreen(
             title = { Text("Playback start") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    com.Shify.app.data.local.HiResStart.entries.forEach { mode ->
+                    com.lastwave.app.data.local.HiResStart.entries.forEach { mode ->
                         SettingsRadioOption(
                             label = mode.title,
                             subtitle = mode.subtitle,

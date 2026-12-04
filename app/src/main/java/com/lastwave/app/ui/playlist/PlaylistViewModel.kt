@@ -88,7 +88,7 @@ class PlaylistViewModel @Inject constructor(
     private val artworkRepository: ArtworkRepository,
     private val authRepository: AuthRepository,
     private val fileExportHelper: FileExportHelper,
-    private val generationStatus: com.Shify.app.data.generate.GenerationStatus,
+    private val generationStatus: com.lastwave.app.data.generate.GenerationStatus,
     private val exportEvents: PlaylistExportEvents,
     private val ytMusicPreferences: com.lastwave.app.data.ytmusic.YtMusicPreferences,
     private val ytMusicSyncManager: com.lastwave.app.data.ytmusic.YtMusicSyncManager,
@@ -275,7 +275,7 @@ class PlaylistViewModel @Inject constructor(
             val local = try {
                 // The built-in "Local songs" playlist is always present.
                 playlistRepository.getAll().let { all ->
-                    if (all.any { it.mode == com.Shify.app.data.playlist.LOCAL_SONGS_MODE }) all
+                    if (all.any { it.mode == com.lastwave.app.data.playlist.LOCAL_SONGS_MODE }) all
                     else runCatching { playlistRepository.ensureLocalSongs() }
                         .map { playlistRepository.getAll() }
                         .getOrDefault(all)
@@ -630,7 +630,7 @@ class PlaylistViewModel @Inject constructor(
      * Moves songs from one local playlist to another. They are added to the
      * target first and only then removed here, so a failure in between leaves
      * a copy instead of losing songs. Liked Songs goes through
-     * [com.Shify.app.data.playlist.LikedSongsManager] so the hearts follow.
+     * [com.lastwave.app.data.playlist.LikedSongsManager] so the hearts follow.
      */
     fun moveTracks(sourceId: Long, targetId: Long, tracks: List<GeneratedTrack>) {
         if (tracks.isEmpty() || sourceId < 0L || targetId < 0L) return
@@ -790,7 +790,7 @@ class PlaylistViewModel @Inject constructor(
     fun dismissToast() = _uiState.update { it.copy(toastMessage = null) }
 
     /** Queues a download for every playlist track that is not already on
-     *  disk in Music/Shify. Already-downloaded (or already-queued)
+     *  disk in Music/LastWave. Already-downloaded (or already-queued)
      *  tracks are skipped so tapping this twice never duplicates files. */
     fun downloadPlaylist(playlistId: Long) {
         viewModelScope.launch {
@@ -827,7 +827,7 @@ class PlaylistViewModel @Inject constructor(
             var skipped = 0
             for (track in tracks) {
                 // Imported files are already on the device.
-                if (track.name.isBlank() || com.Shify.app.data.generate.isLocalAudioPath(track.url)) {
+                if (track.name.isBlank() || com.lastwave.app.data.generate.isLocalAudioPath(track.url)) {
                     skipped++
                     continue
                 }
@@ -855,7 +855,7 @@ class PlaylistViewModel @Inject constructor(
                 )
             }
             if (queued > 0) {
-                routeNavigator.navigateTo(com.Shify.app.ui.navigation.Screen.Downloads.route)
+                routeNavigator.navigateTo(com.lastwave.app.ui.navigation.Screen.Downloads.route)
             }
         }
     }

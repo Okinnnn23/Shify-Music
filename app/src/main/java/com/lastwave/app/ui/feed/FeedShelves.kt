@@ -258,7 +258,7 @@ internal fun HomeShelfCard(
                 t
             }
         }
-        com.Shify.app.ui.feed.cards.ShelfHeaderV2(
+        com.lastwave.app.ui.feed.cards.ShelfHeaderV2(
             title = displayTitle,
             eyebrow = shelf.strapline,
             subtitle = shelf.subtitle,
@@ -316,7 +316,7 @@ internal fun NativeShelfItemCard(
     onPlayPodcastEpisode: ((HomeShelfItem.PodcastEpisode) -> Unit)? = null,
     squareCommunity: Boolean = false,
 ) {
-    val variant = com.Shify.app.ui.feed.cards.selectCardVariant(shelfItem).let {
+    val variant = com.lastwave.app.ui.feed.cards.selectCardVariant(shelfItem).let {
         if (squareCommunity && it == com.lastwave.app.ui.feed.cards.HomeCardVariant.COMMUNITY) {
             com.lastwave.app.ui.feed.cards.HomeCardVariant.SQUARE
         } else it
@@ -387,7 +387,7 @@ internal fun PodcastEpisodeItemCard(
         ep.showName?.takeIf { it.isNotBlank() },
     ).joinToString(" \u2022 ")
 
-    com.Shify.app.ui.feed.cards.ShelfPodcastEpisodeCard(
+    com.lastwave.app.ui.feed.cards.ShelfPodcastEpisodeCard(
         title = ep.title,
         infoLine = infoLine,
         artworkUrl = ep.artworkUrl,

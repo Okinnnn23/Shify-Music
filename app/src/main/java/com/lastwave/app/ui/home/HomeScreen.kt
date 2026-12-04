@@ -170,7 +170,7 @@ fun HomeScreen(
     onOpenDownloads: () -> Unit = {},
     avatarUrl: String? = null,
     viewModel: HomeViewModel = hiltViewModel(),
-    artistAlbumNavigator: com.Shify.app.ui.navigation.ArtistAlbumNavigator = hiltViewModel<ArtistAlbumNavBridgeHome>().navigator,
+    artistAlbumNavigator: com.lastwave.app.ui.navigation.ArtistAlbumNavigator = hiltViewModel<ArtistAlbumNavBridgeHome>().navigator,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val jamViewModel: com.lastwave.app.ui.jam.LastWaveJamViewModel = hiltViewModel()
@@ -208,7 +208,7 @@ fun HomeScreen(
                     friendsEnabled = uiState.statsSource == HomeStatsSource.LAST_FM,
                 )
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    com.Shify.app.ui.common.ExpressiveLoadingIndicator(message = "Loading your listening history")
+                    com.lastwave.app.ui.common.ExpressiveLoadingIndicator(message = "Loading your listening history")
                 }
             }
             return@Scaffold
@@ -320,7 +320,7 @@ fun HomeScreen(
                 val playbackQueue = remember(rows) {
                     rows.mapNotNull { row ->
                         (row as? HomeRow.Track)?.track?.let { track ->
-                            com.Shify.app.playback.PlayableTrack(
+                            com.lastwave.app.playback.PlayableTrack(
                                 title = track.name,
                                 artist = track.artist,
                                 artworkUrl = track.artworkUrl,
@@ -359,7 +359,7 @@ fun HomeScreen(
                         if (n == 0) base else "${base}#$n"
                     }
                 }
-                val musicPlayer = com.Shify.app.ui.player.LocalMusicPlayer.current
+                val musicPlayer = com.lastwave.app.ui.player.LocalMusicPlayer.current
                 // Long-press (deep press) on a track row opens the mini tray;
                 // the 3-dot button keeps opening the full menu sheet.
                 var miniTrayRowIndex by remember { mutableStateOf<Int?>(null) }
@@ -491,7 +491,7 @@ fun HomeScreen(
     }
 
     menuTrack?.let { track ->
-        com.Shify.app.ui.common.TrackContextMenuSheet(
+        com.lastwave.app.ui.common.TrackContextMenuSheet(
             target = com.lastwave.app.ui.common.TrackMenuTarget.Track(track.name, track.artist, track.artworkUrl.orEmpty()),
             capabilities = com.lastwave.app.ui.common.TrackMenuCapabilities(showDeleteScrobble = true),
             playbackSourceLabel = "Home",

@@ -335,17 +335,17 @@ fun EpisodeCardWithoutProgressPreview() {
 @Composable
 fun PopularShowsRowPreview() {
     val sampleShows = listOf(
-        com.Shify.app.data.podcast.PodcastShow(
+        com.lastwave.app.data.podcast.PodcastShow(
             showId = "show_1",
             title = "Financial Audit",
             publisher = "Caleb Hammer",
         ),
-        com.Shify.app.data.podcast.PodcastShow(
+        com.lastwave.app.data.podcast.PodcastShow(
             showId = "show_2",
             title = "Good Mythical Morning",
             publisher = "Good Mythical Morning",
         ),
-        com.Shify.app.data.podcast.PodcastShow(
+        com.lastwave.app.data.podcast.PodcastShow(
             showId = "show_3",
             title = "The Diary Of A CEO",
             publisher = "The Diary Of A CEO",

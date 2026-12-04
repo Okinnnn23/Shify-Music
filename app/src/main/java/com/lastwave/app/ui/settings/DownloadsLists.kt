@@ -203,7 +203,7 @@ internal fun DownloadedSongsList(
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                             modifier = Modifier.height(32.dp),
                         ) {
-                            Icon(Icons.Rounded.Shuffle, contentDescription = stringResource(com.Shify.app.R.string.dl_shuffle_cd), modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.Shuffle, contentDescription = stringResource(com.lastwave.app.R.string.dl_shuffle_cd), modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
                             Text(stringResource(com.lastwave.app.R.string.dl_shuffle_cd), style = MaterialTheme.typography.labelMedium)
                         }
@@ -327,7 +327,7 @@ internal fun DownloadedArtistsList(
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         modifier = Modifier.height(32.dp),
                     ) {
-                        Icon(Icons.Rounded.Shuffle, contentDescription = stringResource(com.Shify.app.R.string.dl_shuffle_all_cd), modifier = Modifier.size(16.dp))
+                        Icon(Icons.Rounded.Shuffle, contentDescription = stringResource(com.lastwave.app.R.string.dl_shuffle_all_cd), modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(stringResource(com.lastwave.app.R.string.dl_shuffle_all), style = MaterialTheme.typography.labelMedium)
                     }
@@ -394,7 +394,7 @@ internal fun DownloadedArtistsList(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     Icons.Rounded.PlayArrow,
-                                    contentDescription = stringResource(com.Shify.app.R.string.dl_play_artist_cd),
+                                    contentDescription = stringResource(com.lastwave.app.R.string.dl_play_artist_cd),
                                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                     modifier = Modifier.size(20.dp),
                                 )
@@ -464,7 +464,7 @@ internal fun DownloadedAlbumsList(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        stringResource(com.Shify.app.R.string.dl_albums_count, albums.size),
+                        stringResource(com.lastwave.app.R.string.dl_albums_count, albums.size),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -546,7 +546,7 @@ internal fun DownloadedAlbumsList(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     Icons.Rounded.PlayArrow,
-                                    contentDescription = stringResource(com.Shify.app.R.string.dl_play_album_cd),
+                                    contentDescription = stringResource(com.lastwave.app.R.string.dl_play_album_cd),
                                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                     modifier = Modifier.size(20.dp),
                                 )
@@ -592,7 +592,7 @@ internal fun ArtistDetailView(
     artistName: String,
     tracks: List<DownloadedTrackEntity>,
     albums: List<DownloadedAlbum>,
-    playbackState: com.Shify.app.playback.PlaybackChromeState,
+    playbackState: com.lastwave.app.playback.PlaybackChromeState,
     onPlayTrack: (DownloadedTrackEntity) -> Unit,
     onPlayNext: (DownloadedTrackEntity) -> Unit,
     onAddToQueue: (DownloadedTrackEntity) -> Unit,
@@ -673,7 +673,7 @@ internal fun ArtistDetailView(
                         ) {
                             Icon(Icons.Rounded.Shuffle, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(stringResource(com.Shify.app.R.string.feed_shuffle))
+                            Text(stringResource(com.lastwave.app.R.string.feed_shuffle))
                         }
                         FilledTonalButton(
                             onClick = {
@@ -796,7 +796,7 @@ internal fun AlbumDetailView(
     albumTitle: String,
     artistName: String,
     tracks: List<DownloadedTrackEntity>,
-    playbackState: com.Shify.app.playback.PlaybackChromeState,
+    playbackState: com.lastwave.app.playback.PlaybackChromeState,
     onPlayTrack: (DownloadedTrackEntity) -> Unit,
     onPlayNext: (DownloadedTrackEntity) -> Unit,
     onAddToQueue: (DownloadedTrackEntity) -> Unit,
@@ -888,7 +888,7 @@ internal fun AlbumDetailView(
                         ) {
                             Icon(Icons.Rounded.Shuffle, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(stringResource(com.Shify.app.R.string.feed_shuffle))
+                            Text(stringResource(com.lastwave.app.R.string.feed_shuffle))
                         }
                         FilledTonalButton(
                             onClick = {

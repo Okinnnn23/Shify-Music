@@ -115,7 +115,7 @@ class DownloadsViewModel @Inject constructor(
     private val downloadedTrackDao: DownloadedTrackDao,
     private val downloadManager: TrackDownloadManager,
     private val musicPlayer: MusicPlayer,
-    private val settingsPreferences: com.Shify.app.data.local.SettingsPreferences,
+    private val settingsPreferences: com.lastwave.app.data.local.SettingsPreferences,
     private val networkMonitor: NetworkMonitor,
 ) : ViewModel() {
 
@@ -144,7 +144,7 @@ class DownloadsViewModel @Inject constructor(
     private fun displayArtist(raw: String): String {
         val trimmed = raw.trim()
         return if (trimmed.isBlank() ||
-            com.Shify.app.util.ArtistHelper.isPlayCountOrStat(trimmed)
+            com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(trimmed)
         ) {
             "Unknown Artist"
         } else {
@@ -156,7 +156,7 @@ class DownloadsViewModel @Inject constructor(
         val trimmed = raw.trim()
         return trimmed.isNotBlank() &&
             !trimmed.equals("Singles", ignoreCase = true) &&
-            !com.Shify.app.util.ArtistHelper.isPlayCountOrStat(trimmed)
+            !com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(trimmed)
     }
 
     val downloadedArtists: StateFlow<List<DownloadedArtist>> = downloadedTracks.map { tracks ->
@@ -236,7 +236,7 @@ class DownloadsViewModel @Inject constructor(
             0L,
         )
 
-    val activeDownloads: StateFlow<Map<String, com.Shify.app.data.download.DownloadProgress>> =
+    val activeDownloads: StateFlow<Map<String, com.lastwave.app.data.download.DownloadProgress>> =
         downloadManager.downloads
 
     val downloadLyrics: StateFlow<Boolean> =
@@ -315,7 +315,7 @@ class DownloadsViewModel @Inject constructor(
 
     fun clearDownloadTreeUri() {
         launchDownloadAction("reset download location") {
-            com.Shify.app.data.download.SafTreeFiles.releasePersistedAccess(
+            com.lastwave.app.data.download.SafTreeFiles.releasePersistedAccess(
                 context,
                 downloadTreeUri.value,
             )
@@ -325,7 +325,7 @@ class DownloadsViewModel @Inject constructor(
 
     /** Synchronous persisted-grant check for the custom location. */
     fun isCustomLocationUsableNow(): Boolean =
-        com.Shify.app.data.download.SafTreeFiles.hasPersistedAccess(
+        com.lastwave.app.data.download.SafTreeFiles.hasPersistedAccess(
             context,
             downloadTreeUri.value,
         )
@@ -333,7 +333,7 @@ class DownloadsViewModel @Inject constructor(
     /** Human-readable label ("SD card › Music/LastWave"), or null when the
      *  default location is active or the grant was lost. */
     fun describeCustomLocation(): String? =
-        com.Shify.app.data.download.SafTreeFiles.describeLocation(
+        com.lastwave.app.data.download.SafTreeFiles.describeLocation(
             context,
             downloadTreeUri.value,
         )
@@ -554,7 +554,7 @@ class DownloadsViewModel @Inject constructor(
         // of the default Music/<folder> path.
         val tree = downloadTreeUri.value
         if (tree.isNotBlank() &&
-            com.Shify.app.data.download.SafTreeFiles.hasPersistedAccess(context, tree)
+            com.lastwave.app.data.download.SafTreeFiles.hasPersistedAccess(context, tree)
         ) {
             try {
                 val treeUri = Uri.parse(tree)

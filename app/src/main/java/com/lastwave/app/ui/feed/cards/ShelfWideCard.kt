@@ -1,7 +1,7 @@
 /*
  * WideCard: 16:9 thumbnail + title + info line ("Channel • 73M views").
  */
-package com.Shify.app.ui.feed.cards
+package com.lastwave.app.ui.feed.cards
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column

@@ -125,7 +125,7 @@ object BotGuardTokenGenerator {
         Log.d(TAG, "BotGuard Token Generator initialized")
     }
 
-    suspend fun preWarm(sessionId: String = "Shify_session") {
+    suspend fun preWarm(sessionId: String = "lastwave_session") {
         val ctx = appContext ?: return
         if (permanentlyBroken || sessionId.isBlank() || !hasUsableWebView()) return
         if (System.currentTimeMillis() < bootstrapCooldownUntilMs) return
@@ -138,7 +138,7 @@ object BotGuardTokenGenerator {
 
     suspend fun mintToken(
         videoId: String,
-        sessionId: String = "Shify_session",
+        sessionId: String = "lastwave_session",
     ): PoTokenResult? {
         val ctx = appContext ?: return null
         if (permanentlyBroken || !hasUsableWebView()) return null
@@ -264,7 +264,7 @@ object BotGuardTokenGenerator {
 
     /**
      * Drops the headless WebView engine (tens of MB of in-process Chromium)
-     * when Android reports memory pressure while Shify sits in the
+     * when Android reports memory pressure while LastWave sits in the
      * background. The next mint rebuilds it on demand, exactly like after
      * expiry. Never touches an engine another call is using: waits for the
      * mutex.

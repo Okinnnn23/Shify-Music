@@ -84,7 +84,7 @@ private fun cleanMemoized(
 ): Triple<String, String, String> {
     val cacheKey = "$rawTitle\u0000$rawArtist"
     return memo.getOrPut(cacheKey) {
-        val (title, artist) = com.Shify.app.util.cleanScrobbleMetadata(rawTitle, rawArtist)
+        val (title, artist) = com.lastwave.app.util.cleanScrobbleMetadata(rawTitle, rawArtist)
         Triple(title, artist, listeningTrackKey(title, artist))
     }
 }

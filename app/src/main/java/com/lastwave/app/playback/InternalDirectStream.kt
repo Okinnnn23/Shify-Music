@@ -124,7 +124,7 @@ class InternalDirectStream : AutoCloseable {
         const val OPEN_BAD_ARGS = -7
 
         private val NATIVE_AVAILABLE: Boolean = runCatching {
-            System.loadLibrary("Shify_audio")
+            System.loadLibrary("lastwave_audio")
             true
         }.getOrDefault(false)
 

@@ -112,7 +112,7 @@ class TasteProfileProvider @Inject constructor(
         var localHistoryRecent: List<GeneratedTrack> = emptyList()
         var localHistoryTopTracks: List<GeneratedTrack> = emptyList()
         var localArtists: List<String> = emptyList()
-        var lbData: com.Shify.app.data.scrobbler.ExtraStatsData? = null
+        var lbData: com.lastwave.app.data.scrobbler.ExtraStatsData? = null
 
         coroutineScope {
             val ytTasteDeferred = async(Dispatchers.IO) {

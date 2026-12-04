@@ -65,7 +65,7 @@ internal object OriginOsMusicCard {
     const val PLAYER_LYRICS_SETTLE_MS = 2_000L
 
     /** Lines the lyrics screen settled on, for the track with [trackKey]. */
-    data class PlayerLyrics(val trackKey: String, val lines: List<com.Shify.app.data.lyrics.LyricLine>)
+    data class PlayerLyrics(val trackKey: String, val lines: List<com.lastwave.app.data.lyrics.LyricLine>)
 
     private val _playerLyrics = kotlinx.coroutines.flow.MutableStateFlow<PlayerLyrics?>(null)
 
@@ -90,7 +90,7 @@ internal object OriginOsMusicCard {
     }
 
     /** Synced lines as whole-song LRC (`[mm:ss.xx]text`), or null without timed lines. */
-    fun lrcOf(lines: List<com.Shify.app.data.lyrics.LyricLine>): String? {
+    fun lrcOf(lines: List<com.lastwave.app.data.lyrics.LyricLine>): String? {
         val timed = lines.filter { it.timeMs >= 0 }
         if (timed.isEmpty() || timed.all { it.timeMs == 0L }) return null
         return timed.joinToString("\n") { line ->

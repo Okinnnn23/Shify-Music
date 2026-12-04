@@ -240,7 +240,7 @@ internal fun TrackRow(
                     ),
                     label = "nowPlayingPulse",
                 )
-                val dotAlpha by com.Shify.app.ui.common.rememberAmbientFloat(
+                val dotAlpha by com.lastwave.app.ui.common.rememberAmbientFloat(
                     initialValue = 0.45f,
                     targetValue = 1f,
                     animationSpec = infiniteRepeatable(
@@ -294,7 +294,7 @@ internal fun TrackRow(
             // HomeScreen.kt, so this doesn't touch the three-dot button on
             // Item 1 (consistency pass): the same OverflowMenuButton is now
             // used on every screen's song list, not just Home.
-            com.Shify.app.ui.common.OverflowMenuButton(onClick = onMenuClick)
+            com.lastwave.app.ui.common.OverflowMenuButton(onClick = onMenuClick)
         }
     }
 }
@@ -469,7 +469,7 @@ internal fun AlbumRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val displayArtist = com.Shify.app.util.ArtistHelper.primaryArtist(album.artist)
+                val displayArtist = com.lastwave.app.util.ArtistHelper.primaryArtist(album.artist)
                 if (displayArtist.isNotBlank()) {
                     Spacer(Modifier.height(2.dp))
                     Text(

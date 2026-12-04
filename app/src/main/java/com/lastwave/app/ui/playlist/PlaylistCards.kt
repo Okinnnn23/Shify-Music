@@ -140,7 +140,7 @@ import java.util.Locale
 internal fun PlaylistCard(
     playlist: SavedPlaylist,
     isNewest: Boolean,
-    position: com.Shify.app.ui.common.GroupPosition,
+    position: com.lastwave.app.ui.common.GroupPosition,
     isRegenerating: Boolean,
     currentTrack: com.lastwave.app.playback.PlayableTrack?,
     isPlaying: Boolean,
@@ -191,7 +191,7 @@ internal fun PlaylistCard(
     )
 
     Card(
-        shape = com.Shify.app.ui.common.groupShape(position),
+        shape = com.lastwave.app.ui.common.groupShape(position),
         colors = CardDefaults.cardColors(containerColor = cardBackground),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
@@ -325,7 +325,7 @@ internal fun PlaylistCard(
                         leadingIcon = { Icon(Icons.Rounded.PushPin, contentDescription = null) },
                         onClick = { onTogglePin(); menuExpanded = false },
                     )
-                    val isLocalSongs = playlist.mode == com.Shify.app.data.playlist.LOCAL_SONGS_MODE
+                    val isLocalSongs = playlist.mode == com.lastwave.app.data.playlist.LOCAL_SONGS_MODE
                     if (!isLocalSongs) DropdownMenuItem(
                         text = { Text(stringResource(R.string.pl_download_all)) },
                         leadingIcon = { Icon(Icons.Rounded.Download, contentDescription = null) },
@@ -503,7 +503,7 @@ internal fun LocalSongsHeroCard(
         modifier = modifier,
         badgeOverlay = if (isThisPlaylistPlaying) {
             {
-                com.Shify.app.ui.player.PlayingWaveBars(
+                com.lastwave.app.ui.player.PlayingWaveBars(
                     Modifier.align(Alignment.BottomEnd).padding(3.dp).size(20.dp, 16.dp),
                 )
             }
@@ -529,7 +529,7 @@ internal fun SpotifyPlaylistCard(
     )
 
     Card(
-        shape = com.Shify.app.ui.common.groupShape(position),
+        shape = com.lastwave.app.ui.common.groupShape(position),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier

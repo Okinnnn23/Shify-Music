@@ -71,7 +71,7 @@ fun LoginScreen(
     val context = LocalContext.current
     var restoreReadError by remember {
         mutableStateOf(
-            if (com.Shify.app.di.DataStoreModule.consumePrefsReset()) context.getString(R.string.login_prefs_reset) else null,
+            if (com.lastwave.app.di.DataStoreModule.consumePrefsReset()) context.getString(R.string.login_prefs_reset) else null,
         )
     }
     val restoreBackupLauncher = rememberLauncherForActivityResult(

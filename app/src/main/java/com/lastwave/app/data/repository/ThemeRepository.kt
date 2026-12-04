@@ -60,7 +60,7 @@ data class ThemeUiState(
     /** Haptic feedback on taps, buttons, toggles and gestures (Settings toggle). */
     val uiHaptics: Boolean = true,
     /** True when the "Dynamic Now Playing" artwork override is currently
-     *  driving the schemes. ShifyTheme uses this so S+ system dynamic
+     *  driving the schemes. LastWaveTheme uses this so S+ system dynamic
      *  (wallpaper) only takes over when no now-playing color is active:
      *  now-playing wins, wallpaper-dynamic is next, manual/mono last. */
     val isNowPlayingThemed: Boolean = false,
@@ -201,7 +201,7 @@ class ThemeRepository @Inject constructor(
 
     /** Wallpaper seed for DYNAMIC mode on pre-S devices (and as the data-layer
      *  fallback on S+ — the real S+ wallpaper Monet scheme is applied in
-     *  ShifyTheme via dynamicDark/LightColorScheme, which are @Composable
+     *  LastWaveTheme via dynamicDark/LightColorScheme, which are @Composable
      *  and can never be called from here). Reads only
      *  WallpaperManager.getWallpaperColors(), safe on any thread. */
     private fun getSystemWallpaperColorHex(): String? {
@@ -248,7 +248,7 @@ class ThemeRepository @Inject constructor(
     ) { prefs: ThemePrefs, dynamic: String?, nowPlaying: ArtworkAccent?, misc: MiscSettings ->
         val isAmoled = prefs.amoled
         val isGlass = prefs.liquidGlass
-        val isShify = prefs.lastWaveTheme
+        val isLastWave = prefs.lastWaveTheme
         val useLegacy = true
         val nowPlayingActive = misc.dynamicNowPlayingEnabled && nowPlaying != null && !isLastWave
         // Real wallpaper Monet on S+. Built here (not only in LastWaveTheme)
@@ -305,7 +305,7 @@ class ThemeRepository @Inject constructor(
             hideNavTabs = prefs.hideNavTabs,
             uiHaptics = prefs.uiHaptics,
             isNowPlayingThemed = nowPlayingActive,
-            isShifyTheme = isLastWave,
+            isLastWaveTheme = isLastWave,
             useLegacyColors = useLegacy,
             appIcon = prefs.appIcon,
         )
@@ -324,7 +324,7 @@ class ThemeRepository @Inject constructor(
             liquidGlass = false,
             md3NavBar = false,
             hideNavTabs = false,
-            isShifyTheme = false,
+            isLastWaveTheme = false,
             useLegacyColors = true,
             appIcon = AppIcon.DEFAULT,
         ),

@@ -186,14 +186,14 @@ fun DownloadsScreen(
     // Human-readable custom label; null when on the default location or the
     // grant was lost (SD card removed / permission revoked).
     val customLocationLabel = remember(context, downloadTreeUri) {
-        com.Shify.app.data.download.SafTreeFiles.describeLocation(context, downloadTreeUri)
+        com.lastwave.app.data.download.SafTreeFiles.describeLocation(context, downloadTreeUri)
     }
     val customLocationStale = hasCustomLocation && customLocationLabel == null
     val storageNoun = customLocationLabel ?: "Music/$downloadFolder"
     val locationPicker =
         rememberLauncherForActivityResult(PersistableOpenDocumentTree()) { uri: android.net.Uri? ->
             if (uri != null) {
-                if (com.Shify.app.data.download.SafTreeFiles.takePersistedAccess(context, uri)) {
+                if (com.lastwave.app.data.download.SafTreeFiles.takePersistedAccess(context, uri)) {
                     viewModel.setDownloadTreeUri(uri.toString())
                 }
             }
@@ -313,7 +313,7 @@ fun DownloadsScreen(
                         ) {
                             Icon(Icons.Rounded.Close, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text(stringResource(com.Shify.app.R.string.dl_cancel_all, activeDownloads.size), style = MaterialTheme.typography.labelSmall)
+                            Text(stringResource(com.lastwave.app.R.string.dl_cancel_all, activeDownloads.size), style = MaterialTheme.typography.labelSmall)
                         }
                         Spacer(Modifier.width(6.dp))
                     }

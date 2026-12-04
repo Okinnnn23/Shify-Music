@@ -408,7 +408,7 @@ fun MainShell(
     }
 
     val backgroundColor = MaterialTheme.colorScheme.background
-    val hideNavTabs = com.Shify.app.ui.theme.LocalHideNavTabs.current
+    val hideNavTabs = com.lastwave.app.ui.theme.LocalHideNavTabs.current
     val useLiquidNavigation = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
         LocalLiquidGlass.current && !hideNavTabs
     val navigationLiquidState = if (useLiquidNavigation) rememberLiquidState() else null
@@ -668,7 +668,7 @@ fun MainShell(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    com.Shify.app.ui.home.ProfileAvatar(
+                    com.lastwave.app.ui.home.ProfileAvatar(
                         avatarUrl = ytConnection.photoUrl.takeIf { ytConnection.isConnected },
                         modifier = Modifier.size(64.dp),
                     )
@@ -690,7 +690,7 @@ fun MainShell(
                         showAccountMenu = false
                         onOpenSettings()
                     },
-                    shape = com.Shify.app.ui.common.groupShape(com.lastwave.app.ui.common.GroupPosition.TOP),
+                    shape = com.lastwave.app.ui.common.groupShape(com.lastwave.app.ui.common.GroupPosition.TOP),
                     color = MaterialTheme.colorScheme.surfaceContainerHighest,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -726,7 +726,7 @@ fun MainShell(
                         showAccountMenu = false
                         showJamSheet = true
                     },
-                    shape = com.Shify.app.ui.common.groupShape(com.lastwave.app.ui.common.GroupPosition.MIDDLE),
+                    shape = com.lastwave.app.ui.common.groupShape(com.lastwave.app.ui.common.GroupPosition.MIDDLE),
                     color = MaterialTheme.colorScheme.surfaceContainerHighest,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -762,7 +762,7 @@ fun MainShell(
                         showAccountMenu = false
                         onOpenListeningStats()
                     },
-                    shape = com.Shify.app.ui.common.groupShape(com.lastwave.app.ui.common.GroupPosition.MIDDLE),
+                    shape = com.lastwave.app.ui.common.groupShape(com.lastwave.app.ui.common.GroupPosition.MIDDLE),
                     color = MaterialTheme.colorScheme.surfaceContainerHighest,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -801,7 +801,7 @@ fun MainShell(
                         if (castAvailable) routeButton?.performClick()
                         else android.widget.Toast.makeText(context, context.getString(R.string.cast_unavailable), android.widget.Toast.LENGTH_SHORT).show()
                     },
-                    shape = com.Shify.app.ui.common.groupShape(com.lastwave.app.ui.common.GroupPosition.BOTTOM),
+                    shape = com.lastwave.app.ui.common.groupShape(com.lastwave.app.ui.common.GroupPosition.BOTTOM),
                     color = MaterialTheme.colorScheme.surfaceContainerHighest,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -849,7 +849,7 @@ fun MainShell(
     }
 
     if (showJamSheet) {
-        com.Shify.app.ui.jam.LastWaveJamSheet(
+        com.lastwave.app.ui.jam.LastWaveJamSheet(
             onDismiss = { showJamSheet = false },
         )
     }
@@ -1423,7 +1423,7 @@ private fun JoinSupportDialog(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Shify Discord",
+                                text = "LastWave Discord",
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,

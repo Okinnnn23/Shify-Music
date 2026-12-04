@@ -223,7 +223,7 @@ internal fun DownloadFilterControls(
                     )
                 },
                 leadingIcon = {
-                    Icon(Icons.Rounded.Search, contentDescription = stringResource(com.Shify.app.R.string.search_cd), modifier = Modifier.size(20.dp))
+                    Icon(Icons.Rounded.Search, contentDescription = stringResource(com.lastwave.app.R.string.search_cd), modifier = Modifier.size(20.dp))
                 },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {

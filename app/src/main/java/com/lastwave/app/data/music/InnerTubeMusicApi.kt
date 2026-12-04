@@ -263,7 +263,7 @@ class InnerTubeMusicApi @Inject constructor(
         // cannot return anything, on the path that pages through thousands of
         // songs.
         val browseId = when {
-            com.Shify.app.data.playlist.PlaylistImportManager.isYtLikedId(rawId) -> YT_LIKED_BROWSE_ID
+            com.lastwave.app.data.playlist.PlaylistImportManager.isYtLikedId(rawId) -> YT_LIKED_BROWSE_ID
             rawId.startsWith("VL") || rawId.startsWith("RDCLAK") || rawId.startsWith("FE") || rawId.startsWith("MPRE") || rawId.startsWith("UC") -> rawId
             else -> "VL$rawId"
         }
@@ -278,7 +278,7 @@ class InnerTubeMusicApi @Inject constructor(
             )
             return@withContext null
         }
-        val isLiked = com.Shify.app.data.playlist.PlaylistImportManager.isYtLikedId(rawId)
+        val isLiked = com.lastwave.app.data.playlist.PlaylistImportManager.isYtLikedId(rawId)
         val header = playlistHeader(root)
         val title = extractTitleFromHeader(header, root)
             ?: if (isLiked) com.lastwave.app.data.playlist.LIKED_YT_SONGS_TITLE else null
@@ -311,7 +311,7 @@ class InnerTubeMusicApi @Inject constructor(
                 if ((trackCountFromHeader(header) ?: 0) > 0) return@withContext null
                 return@withContext YouTubePlaylistResult(
                     id = rawId,
-                    title = title ?: if (isLiked) com.Shify.app.data.playlist.LIKED_YT_SONGS_TITLE else "YouTube Playlist",
+                    title = title ?: if (isLiked) com.lastwave.app.data.playlist.LIKED_YT_SONGS_TITLE else "YouTube Playlist",
                     author = author,
                     artworkUrl = artworkUrl,
                     trackCount = 0,
@@ -482,7 +482,7 @@ class InnerTubeMusicApi @Inject constructor(
         if (rawId.isBlank()) return@withContext null
         // The account's liked list is browsed as "VLLM"; "LM" is not a browse id.
         val browseId = when {
-            com.Shify.app.data.playlist.PlaylistImportManager.isYtLikedId(rawId) -> YT_LIKED_BROWSE_ID
+            com.lastwave.app.data.playlist.PlaylistImportManager.isYtLikedId(rawId) -> YT_LIKED_BROWSE_ID
             rawId.startsWith("VL") || rawId.startsWith("RDCLAK") || rawId.startsWith("FE") || rawId.startsWith("MPRE") || rawId.startsWith("UC") -> rawId
             else -> "VL$rawId"
         }
@@ -499,7 +499,7 @@ class InnerTubeMusicApi @Inject constructor(
     }
 
     private suspend fun fetchPlaylistRoot(browseId: String): Pair<JsonElement, Boolean>? {
-        val isLiked = com.Shify.app.data.playlist.PlaylistImportManager.isYtLikedId(browseId)
+        val isLiked = com.lastwave.app.data.playlist.PlaylistImportManager.isYtLikedId(browseId)
         if (ytAuth.connection.value.isConnected) {
             runCatching { browseRoot(browseId, authenticated = true) }.getOrNull()?.let {
                 if (hasPlaylistContent(it)) return it to true
@@ -1831,11 +1831,11 @@ class InnerTubeMusicApi @Inject constructor(
     suspend fun fetchArtistPage(
         browseId: String,
         artistNameFallback: String = "",
-        onLoaded: (com.Shify.app.data.model.ArtistPageData) -> Unit = {},
+        onLoaded: (com.lastwave.app.data.model.ArtistPageData) -> Unit = {},
         /** Follow the Albums / Singles & EPs "more" pages for every release
          *  (artist screen). Off for callers that only need a preview (feed). */
         includeFullDiscography: Boolean = false,
-    ): com.Shify.app.data.model.ArtistPageData? = withContext(Dispatchers.IO) {
+    ): com.lastwave.app.data.model.ArtistPageData? = withContext(Dispatchers.IO) {
         if (browseId.isBlank()) return@withContext null
         val config = getWebConfig()
         val root = runCatching {
@@ -1859,7 +1859,7 @@ class InnerTubeMusicApi @Inject constructor(
             ?.ifBlank { null }
             ?: header?.string("title")
             ?: artistNameFallback.ifBlank { "Artist" }
-        val title = com.Shify.app.util.ArtistHelper.primaryArtist(rawTitle).trim().ifBlank { rawTitle }
+        val title = com.lastwave.app.util.ArtistHelper.primaryArtist(rawTitle).trim().ifBlank { rawTitle }
 
         val subscriberText = header?.obj("subscriptionButton")?.obj("subscribeButtonRenderer")?.obj("subscriberCountText")?.array("runs")
             ?.joinToString("") { it.asObject()?.string("text").orEmpty() }
@@ -1882,7 +1882,7 @@ class InnerTubeMusicApi @Inject constructor(
         collectObjects(root, "musicShelfRenderer", shelves)
         collectObjects(root, "musicCarouselShelfRenderer", shelves)
 
-        var topSongs = emptyList<com.Shify.app.playback.PlayableTrack>()
+        var topSongs = emptyList<com.lastwave.app.playback.PlayableTrack>()
         val albums = mutableListOf<com.lastwave.app.data.model.ArtistAlbumItem>()
         val singles = mutableListOf<com.lastwave.app.data.model.ArtistAlbumItem>()
         val similarArtists = mutableListOf<com.lastwave.app.data.model.ArtistSummaryItem>()
@@ -1912,7 +1912,7 @@ class InnerTubeMusicApi @Inject constructor(
                     if (topSongs.isEmpty()) {
                         val parsed = parseSongRenderers(shelf)
                         val previewTracks = parsed.map { track ->
-                            com.Shify.app.playback.PlayableTrack(
+                            com.lastwave.app.playback.PlayableTrack(
                                 title = track.title,
                                 artist = track.artist.takeUnless { it == "Unknown artist" } ?: title,
                                 album = track.album,
@@ -1923,7 +1923,7 @@ class InnerTubeMusicApi @Inject constructor(
                         }
 
                         if (previewTracks.isNotEmpty()) {
-                            onLoaded(com.Shify.app.data.model.ArtistPageData(
+                            onLoaded(com.lastwave.app.data.model.ArtistPageData(
                                 name = title,
                                 browseId = browseId,
                                 artworkUrl = artworkUrl,
@@ -1946,7 +1946,7 @@ class InnerTubeMusicApi @Inject constructor(
                         val fullTracks = if (!moreBrowseId.isNullOrBlank()) {
                             runCatching {
                                 browseSongs(moreBrowseId, params = moreParams, limit = 1000).map { track ->
-                                    com.Shify.app.playback.PlayableTrack(
+                                    com.lastwave.app.playback.PlayableTrack(
                                         title = track.title,
                                         artist = track.artist.takeUnless { it == "Unknown artist" } ?: title,
                                         album = track.album,
@@ -2012,7 +2012,7 @@ class InnerTubeMusicApi @Inject constructor(
         if (topSongs.isEmpty()) {
             val parsed = parseSongRenderers(root)
             topSongs = parsed.map { track ->
-                com.Shify.app.playback.PlayableTrack(
+                com.lastwave.app.playback.PlayableTrack(
                     title = track.title,
                     artist = track.artist.takeUnless { it == "Unknown artist" } ?: title,
                     album = track.album,
@@ -2026,7 +2026,7 @@ class InnerTubeMusicApi @Inject constructor(
         // Catalog pages do not resolve audio. Playback resolves the selected
         // track and, at most, the next one.
 
-        fun pageData() = com.Shify.app.data.model.ArtistPageData(
+        fun pageData() = com.lastwave.app.data.model.ArtistPageData(
             name = title,
             browseId = browseId,
             artworkUrl = artworkUrl,
@@ -2066,7 +2066,7 @@ class InnerTubeMusicApi @Inject constructor(
     }
 
     /** Loads and parses complete album details including ordered tracklist and metadata. */
-    suspend fun fetchAlbumPage(browseId: String, albumTitleFallback: String = "", artistFallback: String = ""): com.Shify.app.data.model.AlbumPageData? = withContext(Dispatchers.IO) {
+    suspend fun fetchAlbumPage(browseId: String, albumTitleFallback: String = "", artistFallback: String = ""): com.lastwave.app.data.model.AlbumPageData? = withContext(Dispatchers.IO) {
         if (browseId.isBlank()) return@withContext null
         val normalizedBrowseId = if (browseId.startsWith("PL") || browseId.startsWith("OLAK")) "VL$browseId" else browseId
         val config = getWebConfig()
@@ -2106,7 +2106,7 @@ class InnerTubeMusicApi @Inject constructor(
             } else {
                 val beforeMeta = subRuns.takeWhile { run ->
                     val txt = run.string("text")?.trim().orEmpty()
-                    !txt.matches(com.Shify.app.util.ArtistHelper.YEAR) &&
+                    !txt.matches(com.lastwave.app.util.ArtistHelper.YEAR) &&
                         txt != "•" && txt != "·" &&
                         !txt.equals("Playlist", ignoreCase = true) &&
                         !txt.equals("Album", ignoreCase = true) &&
@@ -2128,7 +2128,7 @@ class InnerTubeMusicApi @Inject constructor(
             ?: header?.obj("facepile")?.obj("avatarStackViewModel")?.obj("rendererContext")?.obj("commandContext")
                 ?.obj("onTap")?.obj("innertubeCommand")?.obj("browseEndpoint")?.string("browseId")
 
-        val releaseYear = subRuns.mapNotNull { it.string("text") }.firstOrNull { it.trim().matches(com.Shify.app.util.ArtistHelper.YEAR) }
+        val releaseYear = subRuns.mapNotNull { it.string("text") }.firstOrNull { it.trim().matches(com.lastwave.app.util.ArtistHelper.YEAR) }
 
         val secondSubtitleRuns = header?.obj("secondSubtitle")?.array("runs")?.mapNotNull { it.asObject()?.string("text") }.orEmpty()
         val durationText = secondSubtitleRuns.firstOrNull { "min" in it.lowercase() || "hour" in it.lowercase() || "sec" in it.lowercase() }
@@ -2143,7 +2143,7 @@ class InnerTubeMusicApi @Inject constructor(
         val songPages = collectBrowseSongPages(root, limit = 100)
         val tracks = songPages.tracks.map { track ->
             val cleanArtist = track.artist.trim()
-            val resolvedArtist = if (com.Shify.app.util.ArtistHelper.isPlayCountOrStat(cleanArtist) ||
+            val resolvedArtist = if (com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(cleanArtist) ||
                 cleanArtist.isBlank() ||
                 cleanArtist.equals("Unknown artist", ignoreCase = true)
             ) {
@@ -2151,7 +2151,7 @@ class InnerTubeMusicApi @Inject constructor(
             } else {
                 cleanArtist
             }
-            com.Shify.app.playback.PlayableTrack(
+            com.lastwave.app.playback.PlayableTrack(
                 title = track.title,
                 artist = resolvedArtist,
                 album = title,
@@ -2177,7 +2177,7 @@ class InnerTubeMusicApi @Inject constructor(
             }
         }
 
-        com.Shify.app.data.model.AlbumPageData(
+        com.lastwave.app.data.model.AlbumPageData(
             title = title,
             artist = artist,
             artistBrowseId = artistBrowseId,
@@ -2210,7 +2210,7 @@ class InnerTubeMusicApi @Inject constructor(
     private suspend fun fetchArtistReleaseGrid(
         endpoint: JsonObject,
         defaultType: String,
-    ): List<com.Shify.app.data.model.ArtistAlbumItem>? = runCatching {
+    ): List<com.lastwave.app.data.model.ArtistAlbumItem>? = runCatching {
         val moreBrowseId = endpoint.string("browseId")?.takeIf(String::isNotBlank) ?: return@runCatching null
         val config = getWebConfig()
         val first = post(
@@ -2242,7 +2242,7 @@ class InnerTubeMusicApi @Inject constructor(
         android.util.Log.w("InnerTubeMusicApi", "Artist release grid failed: ${error.message}")
     }.getOrNull()
 
-    private fun parseAlbumTwoRowItems(container: JsonObject, defaultType: String): List<com.Shify.app.data.model.ArtistAlbumItem> {
+    private fun parseAlbumTwoRowItems(container: JsonObject, defaultType: String): List<com.lastwave.app.data.model.ArtistAlbumItem> {
         val items = mutableListOf<JsonObject>()
         collectObjects(container, "musicTwoRowItemRenderer", items)
         return items.mapNotNull { item ->
@@ -2255,7 +2255,7 @@ class InnerTubeMusicApi @Inject constructor(
             if (browseId.isBlank() || browseId.startsWith("UC")) return@mapNotNull null
             if (isPlaylistBrowseEndpoint(nav)) return@mapNotNull null
             val subtitleRuns = item.obj("subtitle")?.array("runs")?.mapNotNull { it.asObject()?.string("text") }.orEmpty()
-            val year = subtitleRuns.firstOrNull { it.trim().matches(com.Shify.app.util.ArtistHelper.YEAR) }
+            val year = subtitleRuns.firstOrNull { it.trim().matches(com.lastwave.app.util.ArtistHelper.YEAR) }
             // The type label is localized too ("Albüm", "Tekli", "Single'lar"),
             // so match the same translated stems used for shelf headings
             // instead of only the English words.
@@ -2282,7 +2282,7 @@ class InnerTubeMusicApi @Inject constructor(
                 ?: item.obj("thumbnail")?.array("thumbnails")
             val artworkUrl = thumbs?.lastOrNull()?.asObject()?.string("url")?.highResolutionArtwork()
 
-            com.Shify.app.data.model.ArtistAlbumItem(
+            com.lastwave.app.data.model.ArtistAlbumItem(
                 title = title.trim(),
                 browseId = browseId,
                 year = year,
@@ -2307,7 +2307,7 @@ class InnerTubeMusicApi @Inject constructor(
                 ?: item.obj("thumbnail")?.array("thumbnails")
             val artworkUrl = thumbs?.lastOrNull()?.asObject()?.string("url")?.highResolutionArtwork()
 
-            val split = com.Shify.app.util.ArtistHelper.splitArtists(title)
+            val split = com.lastwave.app.util.ArtistHelper.splitArtists(title)
             split.mapIndexed { index, singleName ->
                 com.lastwave.app.data.model.ArtistSummaryItem(
                     name = singleName,
@@ -2519,7 +2519,7 @@ class InnerTubeMusicApi @Inject constructor(
                 // when it names more artists (issue #788).
                 fullArtistCreditFromNext(videoId, config)?.let { full ->
                     if (full.length > artist.length &&
-                        com.Shify.app.util.ArtistHelper.splitArtists(full).size >
+                        com.lastwave.app.util.ArtistHelper.splitArtists(full).size >
                         com.lastwave.app.util.ArtistHelper.splitArtists(artist).size
                     ) artist = full
                 }
@@ -2629,7 +2629,7 @@ class InnerTubeMusicApi @Inject constructor(
 
     internal fun isValidVisitorData(token: String?): Boolean {
         if (token.isNullOrBlank()) return false
-        if (token == FALLBACK_TOKEN_SESSION || token == "Shify_session") return false
+        if (token == FALLBACK_TOKEN_SESSION || token == "lastwave_session") return false
         if (token.length < 15) return false
         return token.all { it.isLetterOrDigit() || it in "+/=-_%~" }
     }
@@ -3176,11 +3176,11 @@ class InnerTubeMusicApi @Inject constructor(
         const val MAX_STREAM_CACHE_ENTRIES = 64
         const val STREAM_TTL_MS = 4 * 60 * 60 * 1000L
         const val MAX_MATCH_CACHE_ENTRIES = 1024
-        const val FALLBACK_TOKEN_SESSION = "Shify_session"
+        const val FALLBACK_TOKEN_SESSION = "lastwave_session"
         const val NEWPIPE_SOURCE = "NEWPIPE"
         const val ANONYMOUS_AUTH_SCOPE = "anonymous"
-        const val STREAM_LOG_TAG = "ShifyStream"
-        const val PLAYLIST_LOG_TAG = "ShifyPlaylist"
+        const val STREAM_LOG_TAG = "LastWaveStream"
+        const val PLAYLIST_LOG_TAG = "LastWavePlaylist"
         const val WEB_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0"
         const val FALLBACK_WEB_KEY = "AIzaSyC9XL3ZjWddXya6X74dJoCTL-WEYFDNX30"
         const val FALLBACK_WEB_VERSION = "1.20260707.12.00"

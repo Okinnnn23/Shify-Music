@@ -133,7 +133,7 @@ fun GenerateScreen(
         ) { headerInset ->
         Column(Modifier.fillMaxSize()) {
 
-        com.Shify.app.ui.common.WithoutPlatformOverscroll {
+        com.lastwave.app.ui.common.WithoutPlatformOverscroll {
         LazyColumn(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp + headerInset, bottom = FloatingNavDefaults.contentBottomPadding()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -141,7 +141,7 @@ fun GenerateScreen(
         ) {
             if (state.isGenerating) {
                 item(key = "loadingOverlay") {
-                    com.Shify.app.ui.common.GenerationProgressCard(message = state.loadingMessage)
+                    com.lastwave.app.ui.common.GenerationProgressCard(message = state.loadingMessage)
                 }
             }
 

@@ -150,7 +150,7 @@ fun lyricsSubLineFontFamily(bold: Boolean): FontFamily = if (bold) LyricsSubLine
 // ROND=55 for body/label) and clean M3 Expressive sizing, plus optional bold-font boost.
 private val BaseM3Typography = Typography()
 
-private fun ShifyTypography(boost: Float) = Typography(
+private fun lastWaveTypography(boost: Float) = Typography(
     displayLarge = BaseM3Typography.displayLarge.copy(
         fontFamily = gsFlex(weight = (700f + boost).coerceAtMost(1000f), width = 100f, round = 100f, opticalSize = 57f),
         fontWeight = if (boost > 0f) FontWeight.ExtraBold else FontWeight.Bold,
@@ -232,7 +232,7 @@ val LastWaveThinTypography = LastWaveTypography
 
 /**
  * The "Use Application Font" toggle's off-state: plain platform default
- * (FontFamily.Default), same sizes/weights as [ShifyTypography] so
+ * (FontFamily.Default), same sizes/weights as [LastWaveTypography] so
  * turning the toggle off changes ONLY the typeface, not the whole scale.
  */
 val SystemTypography = Typography(

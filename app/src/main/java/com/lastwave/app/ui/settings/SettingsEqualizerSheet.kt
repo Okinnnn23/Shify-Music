@@ -380,7 +380,7 @@ internal fun EqualizerSheet(
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.set_eq_reset))
                 }
-                if (eq.userPresets.size < com.Shify.app.data.local.MAX_USER_EQ_PRESETS) {
+                if (eq.userPresets.size < com.lastwave.app.data.local.MAX_USER_EQ_PRESETS) {
                     TextButton(onClick = { nameDialogFor = "" }) {
                         Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
@@ -419,7 +419,7 @@ internal fun EqualizerSheet(
 /** Name for a new preset (renaming == null) or a new name for [renaming]. */
 @Composable
 private fun EqPresetNameDialog(
-    eq: com.Shify.app.data.local.EqualizerSettings,
+    eq: com.lastwave.app.data.local.EqualizerSettings,
     renaming: String?,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
@@ -434,7 +434,7 @@ private fun EqPresetNameDialog(
         text = {
             androidx.compose.material3.OutlinedTextField(
                 value = name,
-                onValueChange = { name = it.take(com.Shify.app.data.local.MAX_EQ_PRESET_NAME_LENGTH + 5) },
+                onValueChange = { name = it.take(com.lastwave.app.data.local.MAX_EQ_PRESET_NAME_LENGTH + 5) },
                 singleLine = true,
                 label = { Text("Name") },
                 isError = problem != null,
@@ -444,7 +444,7 @@ private fun EqPresetNameDialog(
         confirmButton = {
             androidx.compose.material3.TextButton(
                 enabled = problem == null,
-                onClick = { onConfirm(com.Shify.app.data.local.cleanEqPresetName(name)) },
+                onClick = { onConfirm(com.lastwave.app.data.local.cleanEqPresetName(name)) },
             ) { Text(if (renaming == null) "Save" else "Rename") }
         },
         dismissButton = {

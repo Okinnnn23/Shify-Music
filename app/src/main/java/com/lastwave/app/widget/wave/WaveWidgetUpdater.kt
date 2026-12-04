@@ -172,7 +172,7 @@ object WaveWidgetUpdater {
 
     suspend fun publish(
         context: Context,
-        playerState: com.Shify.app.playback.MusicPlayerState,
+        playerState: com.lastwave.app.playback.MusicPlayerState,
         isLiked: Boolean,
         artworkUri: String? = playerState.current?.artworkUrl,
         bitmap: Bitmap? = null,

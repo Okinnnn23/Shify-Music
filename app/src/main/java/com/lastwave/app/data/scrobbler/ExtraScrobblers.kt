@@ -72,7 +72,7 @@ internal fun normalizeServer(raw: String, fallback: String): String {
 }
 
 private val json = Json { ignoreUnknownKeys = true }
-private val USER_AGENT = "Shify/${BuildConfig.VERSION_NAME} (https://github.com/Clash-Projects/LastWave-Native)"
+private val USER_AGENT = "LastWave/${BuildConfig.VERSION_NAME} (https://github.com/Clash-Projects/LastWave-Native)"
 private const val TAG = "ExtraScrobblers"
 
 internal object ExtraScrobbleStamp {
@@ -616,8 +616,8 @@ class ListenBrainzClient @Inject constructor(
                         put("track_name", listen.track)
                         if (!listen.album.isNullOrBlank()) put("release_name", listen.album)
                         put("additional_info", buildJsonObject {
-                            put("media_player", "Shify")
-                            put("submission_client", "Shify Android")
+                            put("media_player", "LastWave")
+                            put("submission_client", "LastWave Android")
                             put("submission_client_version", BuildConfig.VERSION_NAME)
                         })
                     })

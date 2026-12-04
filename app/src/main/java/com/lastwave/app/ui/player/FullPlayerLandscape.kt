@@ -570,7 +570,7 @@ internal fun LandscapeArtworkPane(
     track: PlayableTrack,
     state: MusicPlayerState,
     player: MusicPlayer,
-    canvas: com.Shify.app.data.canvas.CanvasArtwork?,
+    canvas: com.lastwave.app.data.canvas.CanvasArtwork?,
     resolvedArtworkUrl: String?,
     onDoubleTapLike: () -> Unit,
     shownDismissY: Float,

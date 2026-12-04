@@ -155,7 +155,7 @@ private const val TAG = "SyncedVideoViewModel"
 sealed interface SyncedVideoUiState {
     data object Loading : SyncedVideoUiState
     data class Ready(
-        val bundle: com.Shify.app.data.music.SyncedVideoStreamBundle,
+        val bundle: com.lastwave.app.data.music.SyncedVideoStreamBundle,
         val activeStream: YouTubeVideoStream,
         val selectedHeight: Int? = null,
         val adaptiveFailed: Boolean = false,

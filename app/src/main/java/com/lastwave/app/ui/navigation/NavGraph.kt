@@ -225,7 +225,7 @@ fun LastWaveNavHost(
     }
 }
 
-// Its own restart scope: ShifyNavHost recomposes on every navigation, and
+// Its own restart scope: LastWaveNavHost recomposes on every navigation, and
 // re-running Home from there redrew every visible Feed row on each push and pop.
 @Composable
 private fun KeptShell(
@@ -436,7 +436,7 @@ private fun RootNavHost(navController: NavHostController) {
             val parentEntry = remember(backStackEntry) {
                 navController.getBackStackEntry(Screen.MainShell.route)
             }
-            val homeViewModel: com.Shify.app.ui.home.HomeViewModel = hiltViewModel(parentEntry)
+            val homeViewModel: com.lastwave.app.ui.home.HomeViewModel = hiltViewModel(parentEntry)
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
                 com.lastwave.app.ui.home.FriendsScreen(
                     viewModel = homeViewModel,
@@ -466,7 +466,7 @@ private fun RootNavHost(navController: NavHostController) {
             val displayName = backStackEntry.arguments?.getString("displayName")?.takeIf(String::isNotBlank)
             val avatarUrl = backStackEntry.arguments?.getString("avatarUrl")?.takeIf(String::isNotBlank)
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
-                com.Shify.app.ui.home.FriendProfileScreen(
+                com.lastwave.app.ui.home.FriendProfileScreen(
                     username = username,
                     initialDisplayName = displayName,
                     initialAvatarUrl = avatarUrl,
@@ -507,7 +507,7 @@ private fun RootNavHost(navController: NavHostController) {
 
         composable(Screen.ListeningStats.route) { backStackEntry ->
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
-                com.Shify.app.ui.stats.ListeningStatsScreen(
+                com.lastwave.app.ui.stats.ListeningStatsScreen(
                     onBack = { navController.safePopBackStack(backStackEntry) },
                 )
             }
@@ -567,7 +567,7 @@ private fun RootNavHost(navController: NavHostController) {
             ),
         ) { backStackEntry ->
             val code = backStackEntry.arguments?.getString("code")
-            val jamViewModel: com.Shify.app.ui.jam.LastWaveJamViewModel = hiltViewModel()
+            val jamViewModel: com.lastwave.app.ui.jam.LastWaveJamViewModel = hiltViewModel()
             androidx.compose.runtime.LaunchedEffect(code) {
                 if (!code.isNullOrBlank()) {
                     jamViewModel.setPendingCode(code)
@@ -680,7 +680,7 @@ private fun RootNavHost(navController: NavHostController) {
 
         composable(Screen.NewReleases.route) { backStackEntry ->
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
-                com.Shify.app.ui.newreleases.NewReleasesScreen(
+                com.lastwave.app.ui.newreleases.NewReleasesScreen(
                     onBack = { navController.safePopBackStack(backStackEntry) },
                 )
             }
@@ -704,7 +704,7 @@ private fun RootNavHost(navController: NavHostController) {
             },
         ) { backStackEntry ->
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
-                com.Shify.app.ui.moods.MoodsCategoryScreen(
+                com.lastwave.app.ui.moods.MoodsCategoryScreen(
                     onBack = { navController.safePopBackStack(backStackEntry) },
                     onOpenPlaylist = { playlistId ->
                         navController.navigate(Screen.FeedPlaylistDetail.createRoute(playlistId))
@@ -737,7 +737,7 @@ private fun RootNavHost(navController: NavHostController) {
         ) { backStackEntry ->
             val showId = backStackEntry.arguments?.getString("showId").orEmpty()
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
-                com.Shify.app.ui.podcast.PodcastShowScreen(
+                com.lastwave.app.ui.podcast.PodcastShowScreen(
                     showId = showId,
                     onBack = { navController.safePopBackStack(backStackEntry) },
                 )
@@ -754,7 +754,7 @@ private fun RootNavHost(navController: NavHostController) {
         ) { backStackEntry ->
             val playlistId = backStackEntry.arguments?.getString("playlistId").orEmpty()
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
-                com.Shify.app.ui.feed.FeedPlaylistDetailScreen(
+                com.lastwave.app.ui.feed.FeedPlaylistDetailScreen(
                     playlistId = playlistId,
                     onBack = { navController.safePopBackStack(backStackEntry) },
                 )
@@ -771,7 +771,7 @@ private fun RootNavHost(navController: NavHostController) {
         ) { backStackEntry ->
             val playlistId = backStackEntry.arguments?.getLong("playlistId") ?: return@composable
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
-                com.Shify.app.ui.playlist.PlaylistDetailScreen(
+                com.lastwave.app.ui.playlist.PlaylistDetailScreen(
                     playlistId = playlistId,
                     onBack = { navController.safePopBackStack(backStackEntry) },
                     onOpenPlaylist = { newId ->
@@ -794,7 +794,7 @@ private fun RootNavHost(navController: NavHostController) {
             val artistName = backStackEntry.arguments?.getString("artistName").orEmpty()
             val browseId = backStackEntry.arguments?.getString("browseId")?.takeIf(String::isNotBlank)
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
-                com.Shify.app.ui.artist.ArtistDetailScreen(
+                com.lastwave.app.ui.artist.ArtistDetailScreen(
                     artistName = artistName,
                     browseId = browseId,
                     onBack = { navController.safePopBackStack(backStackEntry) },
@@ -826,7 +826,7 @@ private fun RootNavHost(navController: NavHostController) {
             val artistName = backStackEntry.arguments?.getString("artistName").orEmpty()
             val browseId = backStackEntry.arguments?.getString("browseId")?.takeIf(String::isNotBlank)
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
-                com.Shify.app.ui.album.AlbumDetailScreen(
+                com.lastwave.app.ui.album.AlbumDetailScreen(
                     albumTitle = albumTitle,
                     artistName = artistName,
                     browseId = browseId,

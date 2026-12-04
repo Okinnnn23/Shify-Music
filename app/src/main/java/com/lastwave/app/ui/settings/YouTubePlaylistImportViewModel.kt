@@ -157,7 +157,7 @@ class YouTubePlaylistImportViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoadingLibrary = false,
-                        errorMessage = appContext.getString(com.Shify.app.R.string.ytimp_load_fail, e.localizedMessage ?: e.message),
+                        errorMessage = appContext.getString(com.lastwave.app.R.string.ytimp_load_fail, e.localizedMessage ?: e.message),
                     )
                 }
             }
@@ -354,7 +354,7 @@ class YouTubePlaylistImportViewModel @Inject constructor(
                     it.copy(
                         isImporting = false,
                         importProgress = null,
-                        errorMessage = appContext.getString(com.Shify.app.R.string.ytimp_fail, e.localizedMessage ?: e.message),
+                        errorMessage = appContext.getString(com.lastwave.app.R.string.ytimp_fail, e.localizedMessage ?: e.message),
                     )
                 }
             }

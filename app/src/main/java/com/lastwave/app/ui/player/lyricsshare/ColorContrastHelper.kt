@@ -245,13 +245,13 @@ object ColorContrastHelper {
 
         val deep = shade(seed, { it.coerceIn(0.60f, 0.95f) }, { 0.24f })
         val cover = listOf(
-            ColorSwatch("song_deep", com.Shify.app.R.string.lyshare_color_song, deep, darkColor = darken(deep, 0.65f)),
-            ColorSwatch("song_vibrant", com.Shify.app.R.string.lyshare_color_dominant, shade(seed, { it.coerceIn(0.45f, 0.85f) }, { it.coerceIn(0.55f, 0.80f) })),
-            ColorSwatch("song_pale", com.Shify.app.R.string.lyshare_color_muted, shade(pale, { it.coerceIn(0.20f, 0.45f) }, { it.coerceIn(0.85f, 0.97f) })),
+            ColorSwatch("song_deep", com.lastwave.app.R.string.lyshare_color_song, deep, darkColor = darken(deep, 0.65f)),
+            ColorSwatch("song_vibrant", com.lastwave.app.R.string.lyshare_color_dominant, shade(seed, { it.coerceIn(0.45f, 0.85f) }, { it.coerceIn(0.55f, 0.80f) })),
+            ColorSwatch("song_pale", com.lastwave.app.R.string.lyshare_color_muted, shade(pale, { it.coerceIn(0.20f, 0.45f) }, { it.coerceIn(0.85f, 0.97f) })),
         )
         val presets = listOf(
-            ColorSwatch("white", com.Shify.app.R.string.lyshare_color_white, PURE_WHITE, darkColor = 0xFFB2B2B2.toInt()),
-            ColorSwatch("black", com.Shify.app.R.string.lyshare_color_black, PURE_BLACK, darkColor = 0xFF0F0F0F.toInt()),
+            ColorSwatch("white", com.lastwave.app.R.string.lyshare_color_white, PURE_WHITE, darkColor = 0xFFB2B2B2.toInt()),
+            ColorSwatch("black", com.lastwave.app.R.string.lyshare_color_black, PURE_BLACK, darkColor = 0xFF0F0F0F.toInt()),
             ColorSwatch("teal", 0, 0xFF06413F.toInt(), darkColor = 0xFF052D2C.toInt(), label = "Deep teal"),
             ColorSwatch("navy", 0, 0xFF073B86.toInt(), darkColor = 0xFF062A5E.toInt(), label = "Navy blue"),
             ColorSwatch("maroon", 0, 0xFFDD5851.toInt(), darkColor = 0xFF9B3E39.toInt(), label = "Maroon"),

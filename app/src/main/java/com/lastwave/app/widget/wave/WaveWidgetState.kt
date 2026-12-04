@@ -60,7 +60,7 @@ data class WaveWidgetState(
     }
 
     companion object {
-        internal const val STORE = "Shify_wave_widget"
+        internal const val STORE = "lastwave_wave_widget"
         private const val STATE_KEY = "state_v1"
         private val json = Json {
             ignoreUnknownKeys = true

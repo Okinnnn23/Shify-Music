@@ -105,28 +105,28 @@ sealed interface LyricsResult {
     data class Error(val message: String) : LyricsResult
 }
 
-fun providerForSource(source: String?): com.Shify.app.data.local.LyricsProvider? {
+fun providerForSource(source: String?): com.lastwave.app.data.local.LyricsProvider? {
     if (source.isNullOrBlank()) return null
     val s = source.lowercase()
     return when {
-        s.startsWith("lastwave") -> com.Shify.app.data.local.LyricsProvider.LASTWAVE
-        s.startsWith("lrc.red") -> com.Shify.app.data.local.LyricsProvider.LRC_RED
-        s.startsWith("apple music") -> com.Shify.app.data.local.LyricsProvider.APPLE_MUSIC
-        s.startsWith("betterlyrics") -> com.Shify.app.data.local.LyricsProvider.BETTER_LYRICS
-        s.startsWith("qq karaoke") || s.startsWith("portato") -> com.Shify.app.data.local.LyricsProvider.BETTER_LYRICS_PORTATO
-        s.startsWith("kugou") -> com.Shify.app.data.local.LyricsProvider.KUGOU
-        s.startsWith("syllable-sync") || s.startsWith("bini") -> com.Shify.app.data.local.LyricsProvider.BINI_LYRICS
-        s.startsWith("lrclib") -> com.Shify.app.data.local.LyricsProvider.LRCLIB
-        s.startsWith("lyricsplus") -> com.Shify.app.data.local.LyricsProvider.LYRICS_PLUS
-        s.startsWith("unison") -> com.Shify.app.data.local.LyricsProvider.UNISON
-        s.startsWith("youtube captions") -> com.Shify.app.data.local.LyricsProvider.YOUTUBE_CAPTIONS
-        s.startsWith("youtube music") -> com.Shify.app.data.local.LyricsProvider.YOUTUBE_MUSIC
-        s.startsWith("megalobiz") -> com.Shify.app.data.local.LyricsProvider.MEGALOBIZ
-        s.startsWith("spotify") -> com.Shify.app.data.local.LyricsProvider.SPOTIFY
-        s.startsWith("genius") -> com.Shify.app.data.local.LyricsProvider.GENIUS
-        s.startsWith("youlyplus") -> com.Shify.app.data.local.LyricsProvider.YOULYPLUS
-        s.startsWith("netease") -> com.Shify.app.data.local.LyricsProvider.NETEASE
-        s.startsWith("paxsenix") -> com.Shify.app.data.local.LyricsProvider.PAXSENIX
+        s.startsWith("lastwave") -> com.lastwave.app.data.local.LyricsProvider.LASTWAVE
+        s.startsWith("lrc.red") -> com.lastwave.app.data.local.LyricsProvider.LRC_RED
+        s.startsWith("apple music") -> com.lastwave.app.data.local.LyricsProvider.APPLE_MUSIC
+        s.startsWith("betterlyrics") -> com.lastwave.app.data.local.LyricsProvider.BETTER_LYRICS
+        s.startsWith("qq karaoke") || s.startsWith("portato") -> com.lastwave.app.data.local.LyricsProvider.BETTER_LYRICS_PORTATO
+        s.startsWith("kugou") -> com.lastwave.app.data.local.LyricsProvider.KUGOU
+        s.startsWith("syllable-sync") || s.startsWith("bini") -> com.lastwave.app.data.local.LyricsProvider.BINI_LYRICS
+        s.startsWith("lrclib") -> com.lastwave.app.data.local.LyricsProvider.LRCLIB
+        s.startsWith("lyricsplus") -> com.lastwave.app.data.local.LyricsProvider.LYRICS_PLUS
+        s.startsWith("unison") -> com.lastwave.app.data.local.LyricsProvider.UNISON
+        s.startsWith("youtube captions") -> com.lastwave.app.data.local.LyricsProvider.YOUTUBE_CAPTIONS
+        s.startsWith("youtube music") -> com.lastwave.app.data.local.LyricsProvider.YOUTUBE_MUSIC
+        s.startsWith("megalobiz") -> com.lastwave.app.data.local.LyricsProvider.MEGALOBIZ
+        s.startsWith("spotify") -> com.lastwave.app.data.local.LyricsProvider.SPOTIFY
+        s.startsWith("genius") -> com.lastwave.app.data.local.LyricsProvider.GENIUS
+        s.startsWith("youlyplus") -> com.lastwave.app.data.local.LyricsProvider.YOULYPLUS
+        s.startsWith("netease") -> com.lastwave.app.data.local.LyricsProvider.NETEASE
+        s.startsWith("paxsenix") -> com.lastwave.app.data.local.LyricsProvider.PAXSENIX
         else -> null
     }
 }
@@ -178,13 +178,13 @@ class LyricsRepository @Inject constructor(
         title: String,
         artist: String,
         videoId: String?,
-    ): Map<com.Shify.app.data.local.LyricsProvider, LyricsSyncType> {
+    ): Map<com.lastwave.app.data.local.LyricsProvider, LyricsSyncType> {
         val key = "${videoId ?: ""}|${title.trim().lowercase()}|${artist.trim().lowercase()}"
         return probeCache[key]?.toMap() ?: emptyMap()
     }
 
     suspend fun probeProvider(
-        provider: com.Shify.app.data.local.LyricsProvider,
+        provider: com.lastwave.app.data.local.LyricsProvider,
         title: String,
         artist: String,
         album: String?,
@@ -200,7 +200,7 @@ class LyricsRepository @Inject constructor(
 
         val hit = try {
             withTimeoutOrNull(3500L) {
-                if (provider == com.Shify.app.data.local.LyricsProvider.LRCLIB) {
+                if (provider == com.lastwave.app.data.local.LyricsProvider.LRCLIB) {
                     fetchFromLrclib(title, artist, album, durationSeconds)
                 } else {
                     fetchPreferredWord(
@@ -240,7 +240,7 @@ class LyricsRepository @Inject constructor(
     ) = withContext(Dispatchers.IO) {
         val key = "${videoId ?: ""}|${title.trim().lowercase()}|${artist.trim().lowercase()}"
         val map = probeCache.getOrPut(key) { ConcurrentHashMap() }
-        val providers = com.Shify.app.data.local.LyricsProvider.entries.filter { it != com.lastwave.app.data.local.LyricsProvider.AUTO }
+        val providers = com.lastwave.app.data.local.LyricsProvider.entries.filter { it != com.lastwave.app.data.local.LyricsProvider.AUTO }
 
         // Emit existing statuses immediately
         providers.forEach { p ->
@@ -345,7 +345,7 @@ class LyricsRepository @Inject constructor(
         // providers never serves the previous provider's result.
         val defaultPref = runCatching {
             settingsPreferences.settings.first().lyricsProvider
-        }.getOrDefault(com.Shify.app.data.local.LyricsProvider.AUTO)
+        }.getOrDefault(com.lastwave.app.data.local.LyricsProvider.AUTO)
         val preferred = if (excludedProviders.contains(defaultPref)) com.lastwave.app.data.local.LyricsProvider.AUTO else defaultPref
         val effectiveVideoId = videoId?.trim()?.takeIf { it.isNotBlank() }
         val excludedKey = excludedProviders.map { it.id }.sorted().joinToString(",")
@@ -458,7 +458,7 @@ class LyricsRepository @Inject constructor(
 
         // On-the-spot specific provider override: if the user explicitly picked
         // an individual provider, query only that provider directly.
-        if (overrideProvider != null && overrideProvider != com.Shify.app.data.local.LyricsProvider.AUTO) {
+        if (overrideProvider != null && overrideProvider != com.lastwave.app.data.local.LyricsProvider.AUTO) {
             val directHit = if (overrideProvider == com.lastwave.app.data.local.LyricsProvider.LRCLIB) {
                 fetchFromLrclib(title, artist, album, durationSeconds)
             } else {
@@ -489,7 +489,7 @@ class LyricsRepository @Inject constructor(
         // its line-sync result outranks every other fallback below.
         var lrclibAttempted = false
         var preferredFallback: LyricsResult.Success? = null
-        if (preferred == com.Shify.app.data.local.LyricsProvider.LRCLIB && !excludedProviders.contains(com.lastwave.app.data.local.LyricsProvider.LRCLIB)) {
+        if (preferred == com.lastwave.app.data.local.LyricsProvider.LRCLIB && !excludedProviders.contains(com.lastwave.app.data.local.LyricsProvider.LRCLIB)) {
             lrclibAttempted = true
             val first = fetchFromLrclib(title, artist, album, durationSeconds)
             if (first != null) {
@@ -776,7 +776,7 @@ class LyricsRepository @Inject constructor(
     /** Single preferred word-provider attempt (null = fall through to the
      *  automatic race). Same mapping as the race entries below. */
     private suspend fun fetchPreferredWord(
-        preferred: com.Shify.app.data.local.LyricsProvider,
+        preferred: com.lastwave.app.data.local.LyricsProvider,
         title: String,
         artist: String,
         album: String?,

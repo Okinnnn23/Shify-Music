@@ -352,7 +352,7 @@ fun FluidArtworkBackground(
     rotatingBackgroundEnabled: Boolean = true,
     lyricsRotatingBackgroundEnabled: Boolean = false,
     fluidBeatSyncEnabled: Boolean = false,
-    artworkViewModel: ArtworkViewModel = com.Shify.app.ui.common.LocalArtworkViewModel.current ?: hiltViewModel(),
+    artworkViewModel: ArtworkViewModel = com.lastwave.app.ui.common.LocalArtworkViewModel.current ?: hiltViewModel(),
     fallback: @Composable () -> Unit,
 ) {
     // Also switches the analyser off when the setting is turned off: the

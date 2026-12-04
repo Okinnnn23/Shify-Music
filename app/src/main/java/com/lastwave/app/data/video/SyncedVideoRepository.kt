@@ -318,7 +318,7 @@ class SyncedVideoRepository @Inject constructor(
         val cleanTitle = cleanTrackTitle(trackTitle)
         val cleanArtist = trackArtist.takeUnless { it.equals("Unknown artist", ignoreCase = true) }.orEmpty()
         val queries = officialVideoSearchQueries(trackTitle, trackArtist)
-        val found = linkedMapOf<String, com.Shify.app.data.music.YouTubeMusicTrack>()
+        val found = linkedMapOf<String, com.lastwave.app.data.music.YouTubeMusicTrack>()
         for (query in queries) {
             runCatching { innerTube.searchVideos(query, limit = 20) }
                 .getOrDefault(emptyList())
@@ -432,7 +432,7 @@ class SyncedVideoRepository @Inject constructor(
         runCatching {
             val request = okhttp3.Request.Builder()
                 .url("https://sponsor.ajay.app/api/skipSegments?videoID=$videoId&category=music_offtopic")
-                .header("User-Agent", "Shify-Native/1.0")
+                .header("User-Agent", "LastWave-Native/1.0")
                 .build()
             http.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) return@runCatching 0L

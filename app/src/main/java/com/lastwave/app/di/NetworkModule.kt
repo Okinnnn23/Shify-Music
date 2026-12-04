@@ -34,7 +34,7 @@ object NetworkModule {
     // data already held by Room and the dedicated artwork/media caches.
     private const val HTTP_CACHE_SIZE = 8L * 1024 * 1024
     private const val BROWSER_USER_AGENT =
-        "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36 Shify/1.0"
+        "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36 LastWave/1.0"
 
     @Provides
     @Singleton
@@ -69,7 +69,7 @@ object NetworkModule {
             .connectionPool(ConnectionPool(10, 5, TimeUnit.MINUTES))
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
-            .dns(com.Shify.app.data.network.Ipv4FirstDnsResolver(context = context))
+            .dns(com.lastwave.app.data.network.Ipv4FirstDnsResolver(context = context))
             .retryOnConnectionFailure(true)
             .addInterceptor(TrafficPriorityInterceptor())
             .addInterceptor { chain ->
@@ -149,7 +149,7 @@ object NetworkModule {
         }
 
         private companion object {
-            const val TAG = "ShifyTraffic"
+            const val TAG = "LastWaveTraffic"
         }
     }
 

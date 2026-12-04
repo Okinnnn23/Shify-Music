@@ -56,7 +56,7 @@ data class CacheClearHistory(
  *  proper nouns — no localization needed. */
 enum class LyricsProvider(val id: String, val title: String, val subtitle: String) {
     AUTO("auto", "Auto", "Fastest word-sync wins, LRCLIB fallback"),
-    Shify("lastwave", "Shify", "Syllable & line-synced Apple lyrics first"),
+    LASTWAVE("lastwave", "LastWave", "Syllable & line-synced Apple lyrics first"),
     LRC_RED("lrc_red", "lrc.red", "ISRC-indexed syllable TTML & LRC first"),
     APPLE_MUSIC("apple_music", "Apple Music", "Syllable-synced Apple Music lyrics first"),
     BETTER_LYRICS("better_lyrics", "BetterLyrics", "Word-synced lyrics first"),
@@ -76,7 +76,7 @@ enum class LyricsProvider(val id: String, val title: String, val subtitle: Strin
     PAXSENIX("paxsenix", "Paxsenix", "Word-synced lyrics with line and plain fallbacks");
 
     val isWordProvider: Boolean get() =
-        this == Shify || this == LRC_RED || this == APPLE_MUSIC || this == BETTER_LYRICS || this == KUGOU ||
+        this == LASTWAVE || this == LRC_RED || this == APPLE_MUSIC || this == BETTER_LYRICS || this == KUGOU ||
             this == BINI_LYRICS || this == SPOTIFY ||
             this == BETTER_LYRICS_PORTATO || this == LYRICS_PLUS || this == UNISON ||
             this == YOUTUBE_CAPTIONS || this == YOUTUBE_MUSIC || this == MEGALOBIZ || this == GENIUS ||
@@ -91,12 +91,12 @@ enum class LyricsProvider(val id: String, val title: String, val subtitle: Strin
 enum class RecommendationSource(val id: String, val titleRes: Int, val subtitleRes: Int) {
     YOUTUBE_MUSIC(
         "youtube_music",
-        com.Shify.app.R.string.recommendation_source_yt_music,
+        com.lastwave.app.R.string.recommendation_source_yt_music,
         com.lastwave.app.R.string.recommendation_source_yt_music_sub,
     ),
     SPOTIFY(
         "spotify",
-        com.Shify.app.R.string.recommendation_source_spotify,
+        com.lastwave.app.R.string.recommendation_source_spotify,
         com.lastwave.app.R.string.recommendation_source_spotify_sub,
     );
 
@@ -316,7 +316,7 @@ data class MiscSettings(
     /** In-app language override tag: "system" (default), "en", "tr", "zh-Hans". */
     val appLanguageTag: String = AppLanguage.SYSTEM.tag,
     /** Subfolder name under public Music/ where downloads are saved.
-     *  Default "Shify" -> Music/LastWave. Scoped storage (API 29+)
+     *  Default "LastWave" -> Music/LastWave. Scoped storage (API 29+)
      *  forbids arbitrary paths, so only the leaf folder name is configurable. */
     val downloadFolder: String = DEFAULT_DOWNLOAD_FOLDER,
     /** User-chosen SAF tree Uri (ACTION_OPEN_DOCUMENT_TREE) for downloads,
@@ -359,7 +359,7 @@ data class MiscSettings(
     /** When false, podcast shelves, screens and episode search stay hidden.
      *  Existing progress is preserved so re-enabling resumes where you left off. */
     val podcastsEnabled: Boolean = true,
-    /** When true (default), removing Shify from Recents stops playback and
+    /** When true (default), removing LastWave from Recents stops playback and
      *  tears down the playback service. When false, playback keeps running in
      *  the background after the task is removed. */
     val stopPlaybackOnTaskRemoved: Boolean = false,
@@ -448,25 +448,25 @@ val DEFAULT_SECTION_ORDER: List<String> = listOf(
  *  footer are structural; everything listed here can be hidden by the user.
  *  Titles are string resources so HomeSectionsScreen follows the app language. */
 enum class HomeSection(val id: String, val titleRes: Int, val subtitleRes: Int) {
-    HERO("hero", com.Shify.app.R.string.home_section_hero_title, com.lastwave.app.R.string.home_section_hero_sub),
-    HERO_GREETING("hero_greeting", com.Shify.app.R.string.home_section_greeting_title, com.lastwave.app.R.string.home_section_greeting_sub),
-    INFINITE_RADIO("infinite_radio", com.Shify.app.R.string.home_section_infinite_radio_title, com.lastwave.app.R.string.home_section_infinite_radio_sub),
-    QUICK_TILES("quick_tiles", com.Shify.app.R.string.home_section_quick_tiles_title, com.lastwave.app.R.string.home_section_quick_tiles_sub),
-    TASTE_STRIP("taste_strip", com.Shify.app.R.string.home_section_taste_strip_title, com.lastwave.app.R.string.home_section_taste_strip_sub),
-    DISCOVER_NEW_MUSIC("discover_new_music", com.Shify.app.R.string.home_section_discover_title, com.lastwave.app.R.string.home_section_discover_sub),
-    QUICK_PICKS("quick_picks", com.Shify.app.R.string.home_section_quick_picks_title, com.lastwave.app.R.string.home_section_quick_picks_sub),
-    BECAUSE_YOU_LISTEN_TO("because_you_listen_to", com.Shify.app.R.string.home_section_because_title, com.lastwave.app.R.string.home_section_because_sub),
-    FRESH_FINDS("fresh_finds", com.Shify.app.R.string.home_section_fresh_title, com.lastwave.app.R.string.home_section_fresh_sub),
-    JUMP_BACK_IN("jump_back_in", com.Shify.app.R.string.home_section_jump_title, com.lastwave.app.R.string.home_section_jump_sub),
-    MIXES("mixed_for_you", com.Shify.app.R.string.home_section_mixes_title, com.lastwave.app.R.string.home_section_mixes_sub),
-    SPOTLIGHT("spotlight_hero", com.Shify.app.R.string.home_section_spotlight_title, com.lastwave.app.R.string.home_section_spotlight_sub),
-    TOP_ARTISTS("top_artists", com.Shify.app.R.string.home_section_artists_title, com.lastwave.app.R.string.home_section_artists_sub),
-    HEAVY_ROTATION("heavy_rotation", com.Shify.app.R.string.home_section_heavy_title, com.lastwave.app.R.string.home_section_heavy_sub),
-    ALBUMS("albums_in_rotation", com.Shify.app.R.string.home_section_albums_title, com.lastwave.app.R.string.home_section_albums_sub),
-    CHARTS("trending_charts", com.Shify.app.R.string.home_section_charts_title, com.lastwave.app.R.string.home_section_charts_sub),
-    NEW_RELEASES("new_releases", com.Shify.app.R.string.home_section_releases_title, com.lastwave.app.R.string.home_section_releases_sub),
-    FRIENDS("friends_activity", com.Shify.app.R.string.home_section_friends_title, com.lastwave.app.R.string.home_section_friends_sub),
-    PODCASTS("podcast_shelf", com.Shify.app.R.string.home_section_podcasts_title, com.lastwave.app.R.string.home_section_podcasts_sub);
+    HERO("hero", com.lastwave.app.R.string.home_section_hero_title, com.lastwave.app.R.string.home_section_hero_sub),
+    HERO_GREETING("hero_greeting", com.lastwave.app.R.string.home_section_greeting_title, com.lastwave.app.R.string.home_section_greeting_sub),
+    INFINITE_RADIO("infinite_radio", com.lastwave.app.R.string.home_section_infinite_radio_title, com.lastwave.app.R.string.home_section_infinite_radio_sub),
+    QUICK_TILES("quick_tiles", com.lastwave.app.R.string.home_section_quick_tiles_title, com.lastwave.app.R.string.home_section_quick_tiles_sub),
+    TASTE_STRIP("taste_strip", com.lastwave.app.R.string.home_section_taste_strip_title, com.lastwave.app.R.string.home_section_taste_strip_sub),
+    DISCOVER_NEW_MUSIC("discover_new_music", com.lastwave.app.R.string.home_section_discover_title, com.lastwave.app.R.string.home_section_discover_sub),
+    QUICK_PICKS("quick_picks", com.lastwave.app.R.string.home_section_quick_picks_title, com.lastwave.app.R.string.home_section_quick_picks_sub),
+    BECAUSE_YOU_LISTEN_TO("because_you_listen_to", com.lastwave.app.R.string.home_section_because_title, com.lastwave.app.R.string.home_section_because_sub),
+    FRESH_FINDS("fresh_finds", com.lastwave.app.R.string.home_section_fresh_title, com.lastwave.app.R.string.home_section_fresh_sub),
+    JUMP_BACK_IN("jump_back_in", com.lastwave.app.R.string.home_section_jump_title, com.lastwave.app.R.string.home_section_jump_sub),
+    MIXES("mixed_for_you", com.lastwave.app.R.string.home_section_mixes_title, com.lastwave.app.R.string.home_section_mixes_sub),
+    SPOTLIGHT("spotlight_hero", com.lastwave.app.R.string.home_section_spotlight_title, com.lastwave.app.R.string.home_section_spotlight_sub),
+    TOP_ARTISTS("top_artists", com.lastwave.app.R.string.home_section_artists_title, com.lastwave.app.R.string.home_section_artists_sub),
+    HEAVY_ROTATION("heavy_rotation", com.lastwave.app.R.string.home_section_heavy_title, com.lastwave.app.R.string.home_section_heavy_sub),
+    ALBUMS("albums_in_rotation", com.lastwave.app.R.string.home_section_albums_title, com.lastwave.app.R.string.home_section_albums_sub),
+    CHARTS("trending_charts", com.lastwave.app.R.string.home_section_charts_title, com.lastwave.app.R.string.home_section_charts_sub),
+    NEW_RELEASES("new_releases", com.lastwave.app.R.string.home_section_releases_title, com.lastwave.app.R.string.home_section_releases_sub),
+    FRIENDS("friends_activity", com.lastwave.app.R.string.home_section_friends_title, com.lastwave.app.R.string.home_section_friends_sub),
+    PODCASTS("podcast_shelf", com.lastwave.app.R.string.home_section_podcasts_title, com.lastwave.app.R.string.home_section_podcasts_sub);
 
     companion object {
         fun fromId(id: String?): HomeSection? =
@@ -477,13 +477,13 @@ enum class HomeSection(val id: String, val titleRes: Int, val subtitleRes: Int) 
 /** Subfolder layout for downloaded tracks under Music/<downloadFolder>/.
  *  Titles are string resources; [example] stays raw (filesystem paths are universal). */
 enum class DownloadFolderStructure(val id: String, val titleRes: Int, val example: String, val shortLabelRes: Int) {
-    FLAT("flat", com.Shify.app.R.string.dl_struct_flat_title, "Music/<dir>/song.flac", com.Shify.app.R.string.dl_struct_flat_short),
-    ARTIST_ALBUM("artist_album", com.Shify.app.R.string.dl_struct_artist_album_title, "Artist/Album/", com.Shify.app.R.string.dl_struct_artist_album_short),
-    ARTIST_YEAR_ALBUM("artist_year_album", com.Shify.app.R.string.dl_struct_artist_year_album_title, "Artist/[2025] Album/", com.Shify.app.R.string.dl_struct_artist_year_album_short),
-    ALBUM_ONLY("album_only", com.Shify.app.R.string.dl_struct_album_only_title, "Album/", com.Shify.app.R.string.dl_struct_album_only_short),
-    YEAR_ALBUM("year_album", com.Shify.app.R.string.dl_struct_year_album_title, "[2025] Album/", com.Shify.app.R.string.dl_struct_year_album_short),
-    ARTIST_ALBUM_SINGLES("artist_album_singles", com.Shify.app.R.string.dl_struct_artist_album_singles_title, "Artist/Album/ and Artist/Singles/", com.Shify.app.R.string.dl_struct_artist_album_singles_short),
-    ARTIST_ALBUM_SINGLES_FLAT("artist_album_singles_flat", com.Shify.app.R.string.dl_struct_artist_album_singles_flat_title, "Artist/Album/ and Artist/song.flac", com.Shify.app.R.string.dl_struct_artist_album_singles_flat_short);
+    FLAT("flat", com.lastwave.app.R.string.dl_struct_flat_title, "Music/<dir>/song.flac", com.lastwave.app.R.string.dl_struct_flat_short),
+    ARTIST_ALBUM("artist_album", com.lastwave.app.R.string.dl_struct_artist_album_title, "Artist/Album/", com.lastwave.app.R.string.dl_struct_artist_album_short),
+    ARTIST_YEAR_ALBUM("artist_year_album", com.lastwave.app.R.string.dl_struct_artist_year_album_title, "Artist/[2025] Album/", com.lastwave.app.R.string.dl_struct_artist_year_album_short),
+    ALBUM_ONLY("album_only", com.lastwave.app.R.string.dl_struct_album_only_title, "Album/", com.lastwave.app.R.string.dl_struct_album_only_short),
+    YEAR_ALBUM("year_album", com.lastwave.app.R.string.dl_struct_year_album_title, "[2025] Album/", com.lastwave.app.R.string.dl_struct_year_album_short),
+    ARTIST_ALBUM_SINGLES("artist_album_singles", com.lastwave.app.R.string.dl_struct_artist_album_singles_title, "Artist/Album/ and Artist/Singles/", com.lastwave.app.R.string.dl_struct_artist_album_singles_short),
+    ARTIST_ALBUM_SINGLES_FLAT("artist_album_singles_flat", com.lastwave.app.R.string.dl_struct_artist_album_singles_flat_title, "Artist/Album/ and Artist/song.flac", com.lastwave.app.R.string.dl_struct_artist_album_singles_flat_short);
 
     companion object {
         fun fromId(id: String?): DownloadFolderStructure =

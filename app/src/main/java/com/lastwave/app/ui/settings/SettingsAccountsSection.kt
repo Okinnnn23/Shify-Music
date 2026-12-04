@@ -514,7 +514,7 @@ internal fun LastFmIntegrationCard(
             if (!isConnected) {
                 when {
                     awaitingApproval || connecting -> {
-                        com.Shify.app.ui.common.ExpressiveLoadingIndicator(
+                        com.lastwave.app.ui.common.ExpressiveLoadingIndicator(
                             message = if (connecting) "Connecting to Last.fm…" else "Waiting for approval in the browser…",
                         )
                         Spacer(Modifier.height(4.dp))

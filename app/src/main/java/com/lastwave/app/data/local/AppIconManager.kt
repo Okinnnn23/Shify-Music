@@ -21,9 +21,9 @@ object AppIconManager {
     private val lock = Any()
 
     /** Legacy default alias from older builds; kept in the manifest, always disabled. */
-    private const val LEGACY_DEFAULT_ALIAS = "com.Shify.app.MainActivityDefault"
+    private const val LEGACY_DEFAULT_ALIAS = "com.lastwave.app.MainActivityDefault"
     /** The only alias the manifest enables by default (android:enabled="true"). */
-    private const val MANIFEST_ENABLED_ALIAS = "com.Shify.app.MainActivity"
+    private const val MANIFEST_ENABLED_ALIAS = "com.lastwave.app.MainActivity"
 
     private fun getComponent(context: Context, name: String): ComponentName {
         val pkg = context.packageName

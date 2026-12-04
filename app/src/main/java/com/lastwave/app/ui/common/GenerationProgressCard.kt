@@ -36,7 +36,7 @@ import com.lastwave.app.R
 /**
  * The single "a playlist is generating" card, shared verbatim between the
  * Generate screen and the Playlist screen so there's exactly one visual +
- * animation definition backing [com.Shify.app.data.generate.GenerationStatus].
+ * animation definition backing [com.lastwave.app.data.generate.GenerationStatus].
  */
 @Composable
 fun GenerationProgressCard(message: String, modifier: Modifier = Modifier) {

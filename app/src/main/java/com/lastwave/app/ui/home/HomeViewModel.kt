@@ -102,7 +102,7 @@ data class HomeUiState(
     val topTracks30Days: List<HomeTrack> = emptyList(),
     /** Top artists / albums podium + genre chips. Last.fm origin when
      *  connected, Room + taste-profile origin in local mode. Empty = hide. */
-    val topArtists: List<com.Shify.app.data.repository.HomeArtistItem> = emptyList(),
+    val topArtists: List<com.lastwave.app.data.repository.HomeArtistItem> = emptyList(),
     val topAlbums: List<com.lastwave.app.data.repository.HomeAlbum> = emptyList(),
     val topTags: List<String> = emptyList(),
     val page: Int = 1,
@@ -258,7 +258,7 @@ private data class RowsKey(
     val topTracksOverall: List<HomeTrack>,
     val topTracks7Days: List<HomeTrack>,
     val topTracks30Days: List<HomeTrack>,
-    val topArtists: List<com.Shify.app.data.repository.HomeArtistItem>,
+    val topArtists: List<com.lastwave.app.data.repository.HomeArtistItem>,
     val topAlbums: List<com.lastwave.app.data.repository.HomeAlbum>,
 )
 
@@ -496,7 +496,7 @@ class HomeViewModel @Inject constructor(
     ): Pair<HomeTrack?, List<HomeTrack>> {
         val topCountByKey = topTracks.associate { "${it.name.lowercase()}|${it.artist.lowercase()}" to it.playCount }
         val recentAsHome = recent.map { t ->
-            val safeArtist = t.artist.displayName.takeIf { !com.Shify.app.util.ArtistHelper.isPlayCountOrStat(it) } ?: ""
+            val safeArtist = t.artist.displayName.takeIf { !com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(it) } ?: ""
             val key = "${t.name.lowercase()}|${safeArtist.lowercase()}"
             HomeTrack(
                 name = t.name,
@@ -514,7 +514,7 @@ class HomeViewModel @Inject constructor(
             // timestamp on every 12s poll changed the data-class identity and
             // forced every downstream remember/derive on Home to recompute.
             val previous = previousNowPlaying
-            val safeNpArtist = np.artist.displayName.takeIf { !com.Shify.app.util.ArtistHelper.isPlayCountOrStat(it) } ?: ""
+            val safeNpArtist = np.artist.displayName.takeIf { !com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(it) } ?: ""
             val sameTrackStillPlaying = previous != null && previous.isNowPlaying &&
                 previous.name.equals(np.name, ignoreCase = true) &&
                 previous.artist.equals(safeNpArtist, ignoreCase = true)
@@ -601,7 +601,7 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun buildLocalUiLists(
-        local: com.Shify.app.data.repository.LocalStatsRepository.LocalStats,
+        local: com.lastwave.app.data.repository.LocalStatsRepository.LocalStats,
         previousNowPlaying: HomeTrack?,
         includeNowPlaying: Boolean,
     ): LocalUiLists {

@@ -206,7 +206,7 @@ internal fun LyricsSignatureStatus(mode: SignatureMode, onRetry: () -> Unit = {}
 }
 
 /**
- * Shify's title card: song, artist, the gold provider credit and the
+ * LastWave's title card: song, artist, the gold provider credit and the
  * glowing wordmark. One composable for every screen so they never drift.
  */
 @Composable
@@ -304,7 +304,7 @@ internal fun LyricsSignatureCard(
 }
 
 /**
- * "Shify" with a soft artwork-coloured glow around the letters and a light
+ * "LastWave" with a soft artwork-coloured glow around the letters and a light
  * sweep across them. The sweep is read in a draw lambda only, so it never
  * recomposes anything, and it stops with "remove animations" on.
  */

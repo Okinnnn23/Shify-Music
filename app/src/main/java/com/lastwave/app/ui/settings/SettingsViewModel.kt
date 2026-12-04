@@ -101,7 +101,7 @@ data class ScrobblerConnectionState(
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val authRepository: AuthRepository,
-    private val authCallback: com.Shify.app.data.repository.LastFmAuthCallbackCoordinator,
+    private val authCallback: com.lastwave.app.data.repository.LastFmAuthCallbackCoordinator,
     private val homeRepository: com.lastwave.app.data.repository.HomeRepository,
     private val sessionPreferences: SessionPreferences,
     private val themeRepository: ThemeRepository,
@@ -167,7 +167,7 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    val authState: StateFlow<com.Shify.app.data.model.AuthState> = authRepository.authState
+    val authState: StateFlow<com.lastwave.app.data.model.AuthState> = authRepository.authState
     val updateInfo = appUpdateManager.updateInfo
 
     fun checkForUpdates() = appUpdateManager.checkForUpdate(isSilent = false)
@@ -204,7 +204,7 @@ class SettingsViewModel @Inject constructor(
     fun disconnectSpotify() {
         viewModelScope.launch {
             spotifyPreferences.clearConnection()
-            settingsPreferences.setRecommendationSource(com.Shify.app.data.local.RecommendationSource.YOUTUBE_MUSIC)
+            settingsPreferences.setRecommendationSource(com.lastwave.app.data.local.RecommendationSource.YOUTUBE_MUSIC)
             settingsPreferences.setSpotifyPlaylistsSyncEnabled(false)
             _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_spotify_disconnected)) }
         }
@@ -239,7 +239,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     /** YouTube Music account connection + playlist-sync state (§ YouTube Music). */
-    val ytConnection: StateFlow<com.Shify.app.data.ytmusic.YtConnection> = ytAuthManager.connection
+    val ytConnection: StateFlow<com.lastwave.app.data.ytmusic.YtConnection> = ytAuthManager.connection
     val ytSyncState: StateFlow<com.lastwave.app.data.ytmusic.YtSyncState> = ytMusicSyncManager.state
     val ytSyncEnabled: StateFlow<Boolean> = ytMusicPreferences.syncEnabled
         .withSettingsFallback("YouTube sync preference", false)
@@ -256,7 +256,7 @@ class SettingsViewModel @Inject constructor(
         .stateIn(viewModelScope, SettingsSharing, null)
     /**
      * Discord Rich Presence switch. Defaults ON (see
-     * [com.Shify.app.presence.DiscordPresencePreferences.enabled]).
+     * [com.lastwave.app.presence.DiscordPresencePreferences.enabled]).
      *
      * No nudge to the publisher is needed: DiscordPresenceManager observes this
      * very preference, so writing it evaluates presence against the current
@@ -276,7 +276,7 @@ class SettingsViewModel @Inject constructor(
     val hiddenYtLibraryPlaylistIds: StateFlow<Set<String>> = ytMusicPreferences.hiddenLibraryPlaylistIds
         .withSettingsFallback("YouTube library visibility", emptySet())
         .stateIn(viewModelScope, SettingsSharing, emptySet())
-    private val _ytChannels = MutableStateFlow<List<com.Shify.app.data.music.YtChannelOption>>(emptyList())
+    private val _ytChannels = MutableStateFlow<List<com.lastwave.app.data.music.YtChannelOption>>(emptyList())
     val ytChannels: StateFlow<List<com.lastwave.app.data.music.YtChannelOption>> = _ytChannels.asStateFlow()
     private val _ytChannelsLoading = MutableStateFlow(false)
     val ytChannelsLoading: StateFlow<Boolean> = _ytChannelsLoading.asStateFlow()
@@ -294,7 +294,7 @@ class SettingsViewModel @Inject constructor(
     ) { sess, auth ->
         if (sess.username.isNotBlank()) {
             sess
-        } else if (auth is com.Shify.app.data.model.AuthState.SignedIn && auth.username.isNotBlank()) {
+        } else if (auth is com.lastwave.app.data.model.AuthState.SignedIn && auth.username.isNotBlank()) {
             sess.copy(username = auth.username)
         } else {
             sess
@@ -378,7 +378,7 @@ class SettingsViewModel @Inject constructor(
             } catch (error: Exception) {
                 android.util.Log.e(SETTINGS_TAG, "Failed to $action", error)
                 val toast = runCatching {
-                    appContext.getString(com.Shify.app.R.string.toast_action_fail, action)
+                    appContext.getString(com.lastwave.app.R.string.toast_action_fail, action)
                 }.getOrDefault("Couldn't $action. Please try again.")
                 _uiState.update { state ->
                     state.copy(toastMessage = toast)
@@ -388,7 +388,7 @@ class SettingsViewModel @Inject constructor(
                 // disable only this action, never the Settings destination.
                 android.util.Log.e(SETTINGS_TAG, "Unsupported platform action: $action", error)
                 val toast = runCatching {
-                    appContext.getString(com.Shify.app.R.string.toast_unsupported)
+                    appContext.getString(com.lastwave.app.R.string.toast_unsupported)
                 }.getOrDefault("This action isn't supported on this device.")
                 _uiState.update { state ->
                     state.copy(toastMessage = toast)
@@ -410,10 +410,10 @@ class SettingsViewModel @Inject constructor(
                     throw error
                 } catch (error: Exception) {
                     android.util.Log.e(SETTINGS_TAG, "Equalizer preview failed", error)
-                    _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_eq_fail)) }
+                    _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_eq_fail)) }
                 } catch (error: LinkageError) {
                     android.util.Log.e(SETTINGS_TAG, "Equalizer unavailable", error)
-                    _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_eq_missing)) }
+                    _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_eq_missing)) }
                 }
             }
         }
@@ -491,7 +491,7 @@ class SettingsViewModel @Inject constructor(
                 } catch (error: Exception) {
                     currentCoroutineContext().ensureActive()
                     _scrobblerConnections.update {
-                        it + (service to ScrobblerConnectionState(error = appContext.getString(com.Shify.app.R.string.set_scrobbler_error)))
+                        it + (service to ScrobblerConnectionState(error = appContext.getString(com.lastwave.app.R.string.set_scrobbler_error)))
                     }
                 } finally {
                     _scrobblerConnections.update {
@@ -524,7 +524,7 @@ class SettingsViewModel @Inject constructor(
         }
         launchSettingsAction("save API credentials") {
             authRepository.saveApiCredentials(key, secret)
-            _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_key_saved)) }
+            _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_key_saved)) }
         }
     }
 
@@ -532,7 +532,7 @@ class SettingsViewModel @Inject constructor(
     fun clearApiKey() {
         launchSettingsAction("remove the API key") {
             sessionPreferences.setApiCredentials("", "")
-            _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_key_removed)) }
+            _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_key_removed)) }
         }
     }
 
@@ -561,7 +561,7 @@ class SettingsViewModel @Inject constructor(
                         }
                     } else {
                         runCatching { sessionPreferences.exitGuestMode() }
-                        _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_lfm_ok)) }
+                        _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_lfm_ok)) }
                     }
                 } finally {
                     _lastFmConnecting.value = false
@@ -599,7 +599,7 @@ class SettingsViewModel @Inject constructor(
                 settingsPreferences.setStatsProvider(null)
             }
             _lastFmAuthUrl.value = null
-            _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_lfm_off)) }
+            _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_lfm_off)) }
         }
     }
 
@@ -620,7 +620,7 @@ class SettingsViewModel @Inject constructor(
     // ── Appearance (§8.2 / §8.3 / §8.4) ──
 
     fun setThemeMode(mode: ThemeMode) = launchSettingsAction("update theme mode") { themeRepository.setThemeMode(mode) }
-    fun setShifyTheme(enabled: Boolean) = launchSettingsAction("update LastWave signature theme") { themeRepository.setShifyTheme(enabled) }
+    fun setLastWaveTheme(enabled: Boolean) = launchSettingsAction("update LastWave signature theme") { themeRepository.setLastWaveTheme(enabled) }
     fun setAppIcon(icon: AppIcon) = launchSettingsAction("update app icon") { themeRepository.setAppIcon(icon) }
     fun setAmoled(enabled: Boolean) = launchSettingsAction("update AMOLED mode") { themeRepository.setAmoled(enabled) }
     fun setLegacyColors(enabled: Boolean) = launchSettingsAction("update legacy colors") { themeRepository.setLegacyColors(enabled) }
@@ -644,7 +644,7 @@ class SettingsViewModel @Inject constructor(
     fun setLegacyTrackMenu(enabled: Boolean) = launchSettingsAction("update classic song menu") { settingsPreferences.setLegacyTrackMenu(enabled) }
     fun setMenuBlur(enabled: Boolean) = launchSettingsAction("update menu blur") { settingsPreferences.setMenuBlur(enabled) }
     fun setPreferLosslessStreaming(enabled: Boolean) = launchSettingsAction("update streaming preference") { settingsPreferences.setPreferLosslessStreaming(enabled) }
-    fun setHiResStart(mode: com.Shify.app.data.local.HiResStart) = launchSettingsAction("update hi-res start") { settingsPreferences.setHiResStart(mode) }
+    fun setHiResStart(mode: com.lastwave.app.data.local.HiResStart) = launchSettingsAction("update hi-res start") { settingsPreferences.setHiResStart(mode) }
     fun setWifiStreamingQuality(quality: Int) = launchSettingsAction("update Wi-Fi streaming quality") { settingsPreferences.setWifiStreamingQuality(quality) }
     fun setCellularStreamingQuality(quality: Int) = launchSettingsAction("update cellular streaming quality") { settingsPreferences.setCellularStreamingQuality(quality) }
     fun setDownloadQuality(quality: Int) = launchSettingsAction("update download quality") { settingsPreferences.setDownloadQuality(quality) }
@@ -674,7 +674,7 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun setDsdOutputMode(mode: com.Shify.app.data.local.DsdOutputMode) = launchSettingsAction("update DSD output mode") {
+    fun setDsdOutputMode(mode: com.lastwave.app.data.local.DsdOutputMode) = launchSettingsAction("update DSD output mode") {
         settingsPreferences.setDsdOutputMode(mode)
     }
 
@@ -699,7 +699,7 @@ class SettingsViewModel @Inject constructor(
         settingsPreferences.setMusicVideoFullBleed(enabled)
     }
 
-    fun setNowPlayingDesign(design: com.Shify.app.data.local.NowPlayingDesign) = launchSettingsAction("update player design") {
+    fun setNowPlayingDesign(design: com.lastwave.app.data.local.NowPlayingDesign) = launchSettingsAction("update player design") {
         settingsPreferences.setNowPlayingDesign(design)
     }
 
@@ -762,7 +762,7 @@ class SettingsViewModel @Inject constructor(
 
     fun setUsbExclusiveEnabled(enabled: Boolean) = launchSettingsAction("update USB exclusive output") {
         if (enabled && android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q) {
-            _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_usb_old)) }
+            _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_usb_old)) }
             return@launchSettingsAction
         }
         UsbExclusivePrefs.setEnabled(context, enabled)
@@ -783,18 +783,18 @@ class SettingsViewModel @Inject constructor(
             .stateIn(viewModelScope, SettingsSharing, false)
 
     val qualcommDirectEnabled: StateFlow<Boolean> =
-        com.Shify.app.playback.usb.InternalDirectPrefs.qualcommDirectFlow(context)
+        com.lastwave.app.playback.usb.InternalDirectPrefs.qualcommDirectFlow(context)
             .withSettingsFallback("qualcomm direct output", false)
             .stateIn(viewModelScope, SettingsSharing, false)
 
     val forceSoftwareVolume: StateFlow<Boolean> =
-        com.Shify.app.playback.usb.InternalDirectPrefs.forceSoftwareVolumeFlow(context)
+        com.lastwave.app.playback.usb.InternalDirectPrefs.forceSoftwareVolumeFlow(context)
             .withSettingsFallback("software volume", false)
             .stateIn(viewModelScope, SettingsSharing, false)
 
-    val usbVolumeMode: StateFlow<com.Shify.app.playback.usb.UsbVolumeMode> =
+    val usbVolumeMode: StateFlow<com.lastwave.app.playback.usb.UsbVolumeMode> =
         com.lastwave.app.playback.usb.InternalDirectPrefs.usbVolumeModeFlow(context)
-            .withSettingsFallback("usb volume mode", com.Shify.app.playback.usb.UsbVolumeMode.AUTO)
+            .withSettingsFallback("usb volume mode", com.lastwave.app.playback.usb.UsbVolumeMode.AUTO)
             .stateIn(viewModelScope, SettingsSharing, com.lastwave.app.playback.usb.UsbVolumeMode.AUTO)
 
     /** Collecting this (settings screen visible) lets route changes re-probe the output. */
@@ -806,7 +806,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun setInternalDirectEnabled(enabled: Boolean) = launchSettingsAction("update internal direct output") {
-        com.Shify.app.playback.usb.InternalDirectPrefs.setEnabled(context, enabled)
+        com.lastwave.app.playback.usb.InternalDirectPrefs.setEnabled(context, enabled)
         if (enabled) {
             // Same contract as USB exclusive: Bit-Perfect is what turns the DSP off.
             applyNativeAudio { it.setBitPerfect(true) }
@@ -821,23 +821,23 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun setQualcommDirectEnabled(enabled: Boolean) = launchSettingsAction("update qualcomm direct output") {
-        com.Shify.app.playback.usb.InternalDirectPrefs.setQualcommDirect(context, enabled)
+        com.lastwave.app.playback.usb.InternalDirectPrefs.setQualcommDirect(context, enabled)
         musicPlayer.refreshInternalDirectAvailability()
     }
 
     fun setForceSoftwareVolume(enabled: Boolean) = launchSettingsAction("update software volume") {
-        com.Shify.app.playback.usb.InternalDirectPrefs.setForceSoftwareVolume(context, enabled)
+        com.lastwave.app.playback.usb.InternalDirectPrefs.setForceSoftwareVolume(context, enabled)
     }
 
     fun setUsbVolumeMode(mode: com.lastwave.app.playback.usb.UsbVolumeMode) = launchSettingsAction("update usb volume mode") {
-        com.Shify.app.playback.usb.InternalDirectPrefs.setUsbVolumeMode(context, mode)
+        com.lastwave.app.playback.usb.InternalDirectPrefs.setUsbVolumeMode(context, mode)
     }
 
     // ── Clarity output preset + spatial bypass ──
 
     fun setClarityPreset(preset: Int) = launchSettingsAction("update clarity preset") {
         val safe = preset.coerceIn(0, 3)
-        applyNativeAudio { it.setClarityPreset(com.Shify.app.playback.ClarityPresets.fromIndex(safe)) }
+        applyNativeAudio { it.setClarityPreset(com.lastwave.app.playback.ClarityPresets.fromIndex(safe)) }
         settingsPreferences.setClarityPreset(safe)
     }
 
@@ -848,8 +848,8 @@ class SettingsViewModel @Inject constructor(
 
     // ── Loudness normalization (ReplayGain, default OFF) ──
 
-    val loudness: StateFlow<com.Shify.app.playback.LoudnessSettings> = loudnessPrefs.settings
-        .withSettingsFallback("loudness normalization", com.Shify.app.playback.LoudnessSettings())
+    val loudness: StateFlow<com.lastwave.app.playback.LoudnessSettings> = loudnessPrefs.settings
+        .withSettingsFallback("loudness normalization", com.lastwave.app.playback.LoudnessSettings())
         .stateIn(viewModelScope, SettingsSharing, com.lastwave.app.playback.LoudnessSettings())
 
     fun setLoudnessMode(mode: com.lastwave.app.playback.LoudnessMode) =
@@ -869,14 +869,14 @@ class SettingsViewModel @Inject constructor(
             settingsPreferences.setPauseOnZeroVolume(enabled)
         }
     fun setWordByWordLyrics(enabled: Boolean) = launchSettingsAction("update word-by-word lyrics") { settingsPreferences.setWordByWordLyrics(enabled) }
-    fun setLyricsProvider(provider: com.Shify.app.data.local.LyricsProvider) = launchSettingsAction("update lyrics provider") { settingsPreferences.setLyricsProvider(provider) }
+    fun setLyricsProvider(provider: com.lastwave.app.data.local.LyricsProvider) = launchSettingsAction("update lyrics provider") { settingsPreferences.setLyricsProvider(provider) }
     fun setLyricsOffsetMs(offsetMs: Long) = launchSettingsAction("update lyrics sync offset") {
         settingsPreferences.setLyricsOffsetMs(offsetMs.coerceIn(-10000L, 10000L))
     }
     fun setLyricsFontScale(scale: Float) = launchSettingsAction("update lyrics font scale") {
         settingsPreferences.setLyricsFontScale(scale)
     }
-    val autoMixSettings: StateFlow<com.Shify.app.playback.automix.api.AutoMixSettings> =
+    val autoMixSettings: StateFlow<com.lastwave.app.playback.automix.api.AutoMixSettings> =
         autoMixPreferences.settings.stateIn(
             viewModelScope,
             SharingStarted.Eagerly,
@@ -888,7 +888,7 @@ class SettingsViewModel @Inject constructor(
         if (enabled) settingsPreferences.setCrossfadeEnabled(false)
     }
 
-    fun setAutoMixDurationMode(mode: com.Shify.app.playback.automix.api.TransitionDurationMode) =
+    fun setAutoMixDurationMode(mode: com.lastwave.app.playback.automix.api.TransitionDurationMode) =
         launchSettingsAction("update automix mode") {
             autoMixPreferences.setDurationMode(mode)
         }
@@ -902,7 +902,7 @@ class SettingsViewModel @Inject constructor(
     }
 
 
-    fun setAutoMixThermalProfile(profile: com.Shify.app.playback.automix.api.ThermalProfile) =
+    fun setAutoMixThermalProfile(profile: com.lastwave.app.playback.automix.api.ThermalProfile) =
         launchSettingsAction("update automix thermal profile") {
             autoMixPreferences.setThermalProfile(profile)
         }
@@ -927,11 +927,11 @@ class SettingsViewModel @Inject constructor(
     fun setRotatingBackgroundEnabled(enabled: Boolean) = launchSettingsAction("update rotating background") {
         settingsPreferences.setRotatingBackgroundEnabled(enabled)
     }
-    fun setNowPlayingBackgroundStyle(style: com.Shify.app.data.local.NowPlayingBackgroundStyle) =
+    fun setNowPlayingBackgroundStyle(style: com.lastwave.app.data.local.NowPlayingBackgroundStyle) =
         launchSettingsAction("update now playing background") {
             settingsPreferences.setNowPlayingBackgroundStyle(style)
         }
-    fun setNowPlayingMonetMode(mode: com.Shify.app.data.local.NowPlayingMonetMode) =
+    fun setNowPlayingMonetMode(mode: com.lastwave.app.data.local.NowPlayingMonetMode) =
         launchSettingsAction("update now playing monet color") {
             settingsPreferences.setNowPlayingMonetMode(mode)
         }
@@ -939,7 +939,7 @@ class SettingsViewModel @Inject constructor(
         launchSettingsAction("update now playing custom monet color") {
             settingsPreferences.setNowPlayingMonetColorHex(hex)
         }
-    fun setLyricsStyle(style: com.Shify.app.ui.player.LyricsStyle) =
+    fun setLyricsStyle(style: com.lastwave.app.ui.player.LyricsStyle) =
         launchSettingsAction("update lyrics style") {
             settingsPreferences.setLyricsStyle(style)
         }
@@ -995,7 +995,7 @@ class SettingsViewModel @Inject constructor(
      *  fresh preset would read as a dead control. */
     fun applyEqPreset(name: String) {
         (
-            com.Shify.app.data.local.EqualizerPresets.byName(name)
+            com.lastwave.app.data.local.EqualizerPresets.byName(name)
                 ?: equalizer.value.userPresets.firstOrNull { it.name == name }
             )?.let { preset ->
             immediateEqEnabled = true
@@ -1010,7 +1010,7 @@ class SettingsViewModel @Inject constructor(
         if (bandIndex !in immediateEqGains.indices || !gainDb.isFinite()) return
         immediateEqGains = immediateEqGains.copyOf().also {
             it[bandIndex] = gainDb.coerceIn(
-                -com.Shify.app.data.local.EQ_MAX_GAIN_DB,
+                -com.lastwave.app.data.local.EQ_MAX_GAIN_DB,
                 com.lastwave.app.data.local.EQ_MAX_GAIN_DB,
             )
         }
@@ -1043,7 +1043,7 @@ class SettingsViewModel @Inject constructor(
         launchSettingsAction("clear exclusions") {
             discoverRepository.clearRecommendationExclusions()
             refreshRecommendationExclusionCount()
-            _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_excl_cleared)) }
+            _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_excl_cleared)) }
         }
     }
 
@@ -1082,7 +1082,7 @@ class SettingsViewModel @Inject constructor(
             try {
                 val json = backupRepository.buildBackup(appVersionName)
                 if (json.isBlank()) {
-                    _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_backup_empty)) }
+                    _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_backup_empty)) }
                     return@launch
                 }
                 val bytesWritten = fileExportHelper.writeTextToUri(uri, json)
@@ -1121,14 +1121,14 @@ class SettingsViewModel @Inject constructor(
                 }.getOrNull() ?: uri.lastPathSegment?.substringAfterLast('/') ?: "Imported Playlist.csv"
 
                 val fileType = displayName.substringAfterLast('.', "File").uppercase()
-                _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_import_matching, fileType)) }
+                _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_import_matching, fileType)) }
 
                 val inputStream = context.contentResolver.openInputStream(uri)
                     ?: error("Could not open selected playlist file")
 
                 val (saved, result) = inputStream.use { playlistImportManager.importCsvStream(it, displayName) }
                 _uiState.update {
-                    it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_import_result, saved.title, result.matchedCount, result.totalRows - result.matchedCount))
+                    it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_import_result, saved.title, result.matchedCount, result.totalRows - result.matchedCount))
                 }
             } catch (e: Exception) {
                 _uiState.update {
@@ -1145,12 +1145,12 @@ class SettingsViewModel @Inject constructor(
         launchSettingsAction("stage the restore") {
             val backup = try {
                 kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
-                    .decodeFromString(com.Shify.app.data.backup.BackupFile.serializer(), content)
+                    .decodeFromString(com.lastwave.app.data.backup.BackupFile.serializer(), content)
                     .takeIf { it.type == "lastwave-backup" }
             } catch (e: Exception) { null }
             val mirrorCount = playlistRepository.publicMirrorPlaylistCount(content)
             if (backup == null && mirrorCount == null) {
-                _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_not_json)) }
+                _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_not_json)) }
                 return@launchSettingsAction
             }
             _uiState.update {
@@ -1189,7 +1189,7 @@ class SettingsViewModel @Inject constructor(
                                 pendingRestoreContent = null,
                                 pendingRestoreKind = null,
                                 pendingRestoreUri = null,
-                                toastMessage = appContext.getString(com.Shify.app.R.string.toast_synced, count),
+                                toastMessage = appContext.getString(com.lastwave.app.R.string.toast_synced, count),
                             )
                         }
                         kotlinx.coroutines.delay(900)
@@ -1213,7 +1213,7 @@ class SettingsViewModel @Inject constructor(
                         it.copy(
                             showRestoreConfirm = false,
                             pendingRestoreContent = null,
-                            toastMessage = appContext.getString(com.Shify.app.R.string.toast_restored, result.playlistCount, exclusionNote),
+                            toastMessage = appContext.getString(com.lastwave.app.R.string.toast_restored, result.playlistCount, exclusionNote),
                         )
                     }
                     kotlinx.coroutines.delay(900)
@@ -1241,9 +1241,9 @@ class SettingsViewModel @Inject constructor(
     fun exportDiagnostics() {
         launchSettingsAction("export diagnostics") {
             val report = withContext(Dispatchers.IO) { buildDiagnosticsReport() }
-            val filename = "Shify-diagnostics-${System.currentTimeMillis()}.txt"
+            val filename = "lastwave-diagnostics-${System.currentTimeMillis()}.txt"
             fileExportHelper.shareFile(filename, report, "text/plain")
-            _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_diag_ready)) }
+            _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_diag_ready)) }
         }
     }
 
@@ -1263,7 +1263,7 @@ class SettingsViewModel @Inject constructor(
         }.getOrNull() ?: "unknown"
         sb.appendLine("app=${context.packageName} version=$versionName ($versionCode)")
         sb.appendLine("device=${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} sdk=${android.os.Build.VERSION.SDK_INT}")
-        val snapshot = runCatching { com.Shify.app.widget.NowPlayingWidgetSnapshot.read(context) }.getOrNull()
+        val snapshot = runCatching { com.lastwave.app.widget.NowPlayingWidgetSnapshot.read(context) }.getOrNull()
         if (snapshot == null) {
             sb.appendLine("widgetSnapshot=<unreadable>")
         } else {
@@ -1276,14 +1276,14 @@ class SettingsViewModel @Inject constructor(
         val placedWidgets = runCatching {
             val manager = android.appwidget.AppWidgetManager.getInstance(context)
             manager.getAppWidgetIds(
-                android.content.ComponentName(context, com.Shify.app.widget.NowPlayingWidgetReceiver::class.java),
+                android.content.ComponentName(context, com.lastwave.app.widget.NowPlayingWidgetReceiver::class.java),
             ).size
         }.getOrNull()
         sb.appendLine("placedWidgets=${placedWidgets ?: "<lookup failed>"}")
         sb.appendLine("---- crashes (persisted across restarts) ----")
         sb.appendLine(readCrashReports())
         sb.appendLine("---- startup trail (how far the last launches got) ----")
-        sb.appendLine(runCatching { com.Shify.app.StartupTrail.readTail(context) }.getOrDefault("(startup trail unavailable)"))
+        sb.appendLine(runCatching { com.lastwave.app.StartupTrail.readTail(context) }.getOrDefault("(startup trail unavailable)"))
         sb.appendLine("---- logcat (this process) ----")
         sb.append(readOwnLogcat())
         sb.appendLine("---- end ----")
@@ -1319,7 +1319,7 @@ class SettingsViewModel @Inject constructor(
      *  crash survives process death. Falls back to the pre-4.3 crash log so an
      *  older crash is not lost. Never throws. */
     private fun readCrashReports(): String {
-        val files = runCatching { com.Shify.app.diagnostics.CrashRecorder.crashFiles(context) }
+        val files = runCatching { com.lastwave.app.diagnostics.CrashRecorder.crashFiles(context) }
             .getOrDefault(emptyList())
         val legacy = runCatching {
             java.io.File(context.applicationInfo.dataDir, LEGACY_CRASH_LOG)
@@ -1339,7 +1339,7 @@ class SettingsViewModel @Inject constructor(
     private companion object {
         const val LOGCAT_MAX_LINES = 3000
         const val LOGCAT_TIMEOUT_SEC = 8L
-        const val LEGACY_CRASH_LOG = "Shify_crash_guard.log"
+        const val LEGACY_CRASH_LOG = "lastwave_crash_guard.log"
     }
 
     // ── Scrobbler ──
@@ -1386,7 +1386,7 @@ class SettingsViewModel @Inject constructor(
     fun connectWithCookies(rawText: String, onComplete: ((Boolean, String?) -> Unit)? = null) {
         viewModelScope.launch {
             val normalized = try {
-                com.Shify.app.data.ytmusic.CookieNormalizer.normalize(rawText)
+                com.lastwave.app.data.ytmusic.CookieNormalizer.normalize(rawText)
             } catch (e: Exception) {
                 onComplete?.invoke(false, e.message ?: "Invalid cookies. Make sure SAPISID is present.")
                 return@launch
@@ -1395,7 +1395,7 @@ class SettingsViewModel @Inject constructor(
                 ytAuthManager.connect(normalized, "", null, null)
                 kotlinx.coroutines.withTimeoutOrNull(4_000L) { ytAuthManager.awaitLoadedConnection() }
                 runCatching { sessionPreferences.exitGuestMode() }
-                var info: com.Shify.app.data.music.YtAccountInfo? = null
+                var info: com.lastwave.app.data.music.YtAccountInfo? = null
                 for ((attempt, waitMs) in longArrayOf(0L, 1_200L, 2_500L, 4_000L).withIndex()) {
                     if (waitMs > 0L) kotlinx.coroutines.delay(waitMs)
                     info = runCatching { innerTube.fetchAccountInfo() }.getOrNull()
@@ -1423,7 +1423,7 @@ class SettingsViewModel @Inject constructor(
             ytMusicPreferences.setSyncEnabled(false)
             _ytChannels.value = emptyList()
             ytAuthManager.signOut()
-            _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_yt_off)) }
+            _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_yt_off)) }
         }
     }
 
@@ -1474,13 +1474,13 @@ class SettingsViewModel @Inject constructor(
             try {
                 _ytChannels.value = innerTube.fetchAvailableChannels()
                 if (_ytChannels.value.isEmpty()) {
-                    _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_yt_channels_fail)) }
+                    _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_yt_channels_fail)) }
                 }
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (error: Exception) {
                 android.util.Log.e(SETTINGS_TAG, "Failed to load YouTube channels", error)
-                _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_yt_channels_fail)) }
+                _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_yt_channels_fail)) }
             } catch (error: LinkageError) {
                 _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_unsupported)) }
             } finally {
@@ -1506,7 +1506,7 @@ class SettingsViewModel @Inject constructor(
                 channel.photoUrl,
                 channel.pageId,
             )
-            _uiState.update { it.copy(toastMessage = appContext.getString(com.Shify.app.R.string.toast_yt_switched, channel.accountName)) }
+            _uiState.update { it.copy(toastMessage = appContext.getString(com.lastwave.app.R.string.toast_yt_switched, channel.accountName)) }
             runCatching { ytMusicLibraryManager.refresh() }
             if (ytSyncEnabled.value) {
                 runCatching { ytMusicSyncManager.syncNow("channel_switch") }
@@ -1526,7 +1526,7 @@ class SettingsViewModel @Inject constructor(
             when (val result = authRepository.obtainSessionKey(password)) {
                 AuthRepository.SessionKeyResult.Success -> {
                     scrobblerPreferences.setEnabled(true)
-                    _uiState.update { it.copy(showSessionKeyDialog = false, sessionKeyLoading = false, toastMessage = appContext.getString(com.Shify.app.R.string.toast_scrobble_on)) }
+                    _uiState.update { it.copy(showSessionKeyDialog = false, sessionKeyLoading = false, toastMessage = appContext.getString(com.lastwave.app.R.string.toast_scrobble_on)) }
                 }
                 is AuthRepository.SessionKeyResult.Failed -> {
                     _uiState.update { it.copy(sessionKeyLoading = false, sessionKeyError = result.message) }

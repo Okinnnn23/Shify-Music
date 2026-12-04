@@ -903,7 +903,7 @@ class LocalMusicLibrary @Inject constructor(
         val isDsd = ext == "dsf" || ext == "dff" ||
             entry.audioUrl.lowercase().endsWith(".dsf") || entry.audioUrl.lowercase().endsWith(".dff")
         if (isDsd) {
-            com.Shify.app.playback.dsd.DsdMetadataReader.read(context, entry.audioUrl)?.let { meta ->
+            com.lastwave.app.playback.dsd.DsdMetadataReader.read(context, entry.audioUrl)?.let { meta ->
                 if (title.isNullOrBlank()) title = meta.title
                 if (artist.isNullOrBlank()) artist = meta.artist
                 if (album.isNullOrBlank()) album = meta.album

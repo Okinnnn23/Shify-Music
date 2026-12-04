@@ -157,7 +157,7 @@ fun SearchScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val artworkViewModel: ArtworkViewModel = hiltViewModel()
-    val musicPlayer = com.Shify.app.ui.player.LocalMusicPlayer.current
+    val musicPlayer = com.lastwave.app.ui.player.LocalMusicPlayer.current
     val playbackState by musicPlayer.listPlaybackState.collectAsStateWithLifecycle()
     var menuTarget by remember { mutableStateOf<TrackMenuTarget?>(null) }
     var menuPlayableTrack by remember { mutableStateOf<com.lastwave.app.playback.PlayableTrack?>(null) }
@@ -565,7 +565,7 @@ fun SearchScreen(
                         when (status) {
                             SearchStatus.IDLE -> Box(Modifier.fillMaxSize())
                             SearchStatus.LOADING -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                com.Shify.app.ui.common.ExpressiveLoadingIndicator()
+                                com.lastwave.app.ui.common.ExpressiveLoadingIndicator()
                             }
                             SearchStatus.EMPTY -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -772,7 +772,7 @@ private fun TopResultCard(
                     modifier = Modifier.fillMaxSize(),
                 )
                 if (isPlaying) {
-                    com.Shify.app.ui.player.PlayingWaveBars(
+                    com.lastwave.app.ui.player.PlayingWaveBars(
                         modifier = Modifier.align(Alignment.BottomEnd).padding(3.dp).size(24.dp, 18.dp),
                     )
                 }
@@ -1063,7 +1063,7 @@ private fun SearchResultRow(
                 modifier = Modifier.fillMaxSize().clip(if (tab == SearchTab.ARTISTS || tab == SearchTab.USERS) CircleShape else RoundedCornerShape(4.dp)),
             )
             if (isPlaying) {
-                com.Shify.app.ui.player.PlayingWaveBars(
+                com.lastwave.app.ui.player.PlayingWaveBars(
                     modifier = Modifier.align(Alignment.BottomEnd).padding(2.dp).size(24.dp, 18.dp),
                 )
             }

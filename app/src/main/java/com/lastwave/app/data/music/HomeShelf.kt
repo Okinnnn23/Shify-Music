@@ -89,7 +89,7 @@ sealed interface HomeShelfItem {
     ) : HomeShelfItem
 }
 
-fun HomeShelfItem.PodcastEpisode.toDomainEpisode(): com.Shify.app.data.podcast.PodcastEpisode =
+fun HomeShelfItem.PodcastEpisode.toDomainEpisode(): com.lastwave.app.data.podcast.PodcastEpisode =
     com.lastwave.app.data.podcast.PodcastEpisode(
         videoId = videoId,
         title = title,
@@ -114,7 +114,7 @@ fun HomeShelfItem.PodcastEpisode.toPlayableTrack(): com.lastwave.app.playback.Pl
         album = null,
         artworkUrl = artworkUrl,
         videoId = videoId,
-        mediaType = com.Shify.app.playback.MediaType.PODCAST_EPISODE,
+        mediaType = com.lastwave.app.playback.MediaType.PODCAST_EPISODE,
         showId = showBrowseId,
     )
 

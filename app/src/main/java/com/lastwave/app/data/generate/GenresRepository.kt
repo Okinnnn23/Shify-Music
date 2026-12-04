@@ -43,7 +43,7 @@ class GenresRepository @Inject constructor(
     private val sessionPreferences: SessionPreferences,
     private val generateRepository: GenerateRepository,
     private val tasteProfileProvider: TasteProfileProvider,
-    private val viewingProfileState: com.Shify.app.data.repository.ViewingProfileState,
+    private val viewingProfileState: com.lastwave.app.data.repository.ViewingProfileState,
     private val extraScrobblerPreferences: ExtraScrobblerPreferences,
     private val listenBrainzClient: ListenBrainzClient,
     private val extraStatsRepository: com.lastwave.app.data.scrobbler.ExtraStatsRepository,
@@ -114,7 +114,7 @@ class GenresRepository @Inject constructor(
     suspend fun fetchGenreStats(period: String): List<GenreStat> {
         val session = sessionPreferences.awaitLoadedSession()
         val account = extraScrobblerPreferences.current(ExtraService.LISTENBRAINZ)
-        val key = "$period|${username()}|${session.apiKey.hashCode()}|${account.user}|${account.server}|${account.credential.hashCode()}|${com.Shify.app.data.scrobbler.ExtraScrobbleStamp.version.get()}"
+        val key = "$period|${username()}|${session.apiKey.hashCode()}|${account.user}|${account.server}|${account.credential.hashCode()}|${com.lastwave.app.data.scrobbler.ExtraScrobbleStamp.version.get()}"
         val now = System.currentTimeMillis()
         statsCache[key]?.takeIf { now - it.second < 60_000L }?.let { return it.first }
         val stats = deriveGenreStats(period)
@@ -376,7 +376,7 @@ class GenresRepository @Inject constructor(
         val publicTracks = async(Dispatchers.IO) { fetchPublicGenreTracks(genre, page) }
         val profile = try { tasteProfileProvider.get() } catch (_: Exception) { null }
         val brainzAccount = runCatching { extraScrobblerPreferences.current(ExtraService.LISTENBRAINZ) }.getOrNull()
-            ?: com.Shify.app.data.scrobbler.ScrobblerAccount()
+            ?: com.lastwave.app.data.scrobbler.ScrobblerAccount()
         val targetTag = genre.lowercase().trim()
         val pool = mutableListOf<GeneratedTrack>()
 

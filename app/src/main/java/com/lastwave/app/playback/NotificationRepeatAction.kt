@@ -9,9 +9,9 @@ import com.lastwave.app.R
  * (GitHub issue #685), replacing the Shuffle button in the rightmost custom layout slot.
  */
 object NotificationRepeatAction {
-    const val ACTION_TOGGLE_REPEAT = "com.Shify.app.playback.TOGGLE_REPEAT"
-    const val ACTION_REPEAT = "com.Shify.app.playback.REPEAT"
-    const val ACTION_LIKE = "com.Shify.app.playback.LIKE"
+    const val ACTION_TOGGLE_REPEAT = "com.lastwave.app.playback.TOGGLE_REPEAT"
+    const val ACTION_REPEAT = "com.lastwave.app.playback.REPEAT"
+    const val ACTION_LIKE = "com.lastwave.app.playback.LIKE"
 
     data class RepeatState(
         @DrawableRes val iconRes: Int,

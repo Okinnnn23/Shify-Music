@@ -468,7 +468,7 @@ fun ExternalPlaylistImportScreen(
                                     fontWeight = FontWeight.Bold,
                                 )
                                 Text(
-                                    "Paste any public Spotify or Apple Music playlist link. Shify reads the tracks and matches them into your library.",
+                                    "Paste any public Spotify or Apple Music playlist link. LastWave reads the tracks and matches them into your library.",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -652,7 +652,7 @@ fun ExternalPlaylistImportScreen(
 
 /** Determinate bar for an import's match pass, with the "done / total" count under it. */
 @Composable
-internal fun ImportProgressBar(progress: com.Shify.app.data.playlist.MatchProgress, modifier: Modifier = Modifier) {
+internal fun ImportProgressBar(progress: com.lastwave.app.data.playlist.MatchProgress, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         androidx.compose.material3.LinearProgressIndicator(
             progress = { progress.done.toFloat() / progress.total.coerceAtLeast(1) },
@@ -668,7 +668,7 @@ internal fun ImportProgressBar(progress: com.Shify.app.data.playlist.MatchProgre
 
 @Composable
 private fun PreviewSummaryCard(
-    preview: com.Shify.app.data.playlist.ExternalPlaylistResult,
+    preview: com.lastwave.app.data.playlist.ExternalPlaylistResult,
     rows: List<ExternalTrackRow>,
     state: ExternalImportUiState,
 ) {

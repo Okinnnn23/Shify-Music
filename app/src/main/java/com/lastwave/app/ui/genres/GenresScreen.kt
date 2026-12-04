@@ -274,7 +274,7 @@ private fun GenreDetailSheet(
                 if (state.detailLoading) {
                     item {
                         Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-                            com.Shify.app.ui.common.ExpressiveInlineLoadingIndicator()
+                            com.lastwave.app.ui.common.ExpressiveInlineLoadingIndicator()
                         }
                     }
                 }

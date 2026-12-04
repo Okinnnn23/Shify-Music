@@ -367,7 +367,7 @@ fun ArtistDetailScreen(
                                 Column(modifier = Modifier.weight(1f, fill = false)) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
-                                            text = com.Shify.app.util.ArtistHelper.primaryArtist(data.name),
+                                            text = com.lastwave.app.util.ArtistHelper.primaryArtist(data.name),
                                             style = MaterialTheme.typography.headlineLarge,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onBackground,
@@ -682,7 +682,7 @@ fun ArtistDetailScreen(
                                     val position = groupPositionFor(index, visibleSongs.size)
                                     ExpressiveGroupTrackRow(
                                         title = track.title,
-                                        subtitle = track.album ?: com.Shify.app.util.ArtistHelper.primaryArtist(track.artist).ifBlank { com.lastwave.app.util.ArtistHelper.primaryArtist(data.name) },
+                                        subtitle = track.album ?: com.lastwave.app.util.ArtistHelper.primaryArtist(track.artist).ifBlank { com.lastwave.app.util.ArtistHelper.primaryArtist(data.name) },
                                         position = position,
                                         isPlaying = isPlayingThis,
                                         onClick = {
@@ -808,7 +808,7 @@ fun ArtistDetailScreen(
                                         item = album,
                                         artist = data.name,
                                         onClick = {
-                                            onOpenAlbum(album.title, com.Shify.app.util.ArtistHelper.primaryArtist(data.name), album.browseId)
+                                            onOpenAlbum(album.title, com.lastwave.app.util.ArtistHelper.primaryArtist(data.name), album.browseId)
                                         },
                                     )
                                 }
@@ -847,7 +847,7 @@ fun ArtistDetailScreen(
                                         item = single,
                                         artist = data.name,
                                         onClick = {
-                                            onOpenAlbum(single.title, com.Shify.app.util.ArtistHelper.primaryArtist(data.name), single.browseId)
+                                            onOpenAlbum(single.title, com.lastwave.app.util.ArtistHelper.primaryArtist(data.name), single.browseId)
                                         },
                                     )
                                 }
@@ -872,7 +872,7 @@ fun ArtistDetailScreen(
                         item(key = "similar_artists_row") {
                             val individualArtists = remember(data.similarArtists) {
                                 data.similarArtists.flatMap { item ->
-                                    val split = com.Shify.app.util.ArtistHelper.splitArtists(item.name)
+                                    val split = com.lastwave.app.util.ArtistHelper.splitArtists(item.name)
                                     if (split.size <= 1) listOf(item)
                                     else split.map { singleName ->
                                         item.copy(name = singleName, browseId = "")
@@ -894,7 +894,7 @@ fun ArtistDetailScreen(
                                     SimilarArtistCard(
                                         artist = artist,
                                         onClick = {
-                                            onOpenArtist(com.Shify.app.util.ArtistHelper.primaryArtist(artist.name), artist.browseId)
+                                            onOpenArtist(com.lastwave.app.util.ArtistHelper.primaryArtist(artist.name), artist.browseId)
                                         },
                                     )
                                 }
@@ -985,7 +985,7 @@ fun ArtistDetailScreen(
                             }
                             Spacer(Modifier.width(10.dp))
                             Text(
-                                text = com.Shify.app.util.ArtistHelper.primaryArtist(artistData?.name ?: artistName),
+                                text = com.lastwave.app.util.ArtistHelper.primaryArtist(artistData?.name ?: artistName),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
@@ -1167,7 +1167,7 @@ fun ArtistDetailScreen(
                             Column(modifier = Modifier.weight(1f).padding(end = 16.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
-                                        text = com.Shify.app.util.ArtistHelper.primaryArtist(artistDisplayName),
+                                        text = com.lastwave.app.util.ArtistHelper.primaryArtist(artistDisplayName),
                                         style = MaterialTheme.typography.headlineMedium,
                                         fontWeight = FontWeight.ExtraBold,
                                         color = Color.White,
@@ -1297,7 +1297,7 @@ private fun ArtistAlbumCard(
             ) {
                 ArtworkImage(
                     name = item.title,
-                    artist = com.Shify.app.util.ArtistHelper.primaryArtist(artist),
+                    artist = com.lastwave.app.util.ArtistHelper.primaryArtist(artist),
                     embeddedUrl = item.artworkUrl,
                     fallbackIcon = Icons.Rounded.Album,
                     modifier = Modifier.fillMaxSize(),

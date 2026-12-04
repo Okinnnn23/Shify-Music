@@ -186,7 +186,7 @@ class AndroidAutoMediaLibrary @Inject constructor(
     }
 
     /**
-     * Voice request without a title ("play music on Shify"): resume the
+     * Voice request without a title ("play music on LastWave"): resume the
      * loaded queue, else the newest playlist that has tracks, else downloads.
      */
     suspend fun playAnything(player: MusicPlayer): Boolean {
@@ -367,7 +367,7 @@ class AndroidAutoMediaLibrary @Inject constructor(
     )
 
     private fun appIconUri(): Uri = Uri.parse(
-        "android.resource://${context.packageName}/${com.Shify.app.R.drawable.ic_car_attribution}",
+        "android.resource://${context.packageName}/${com.lastwave.app.R.drawable.ic_car_attribution}",
     )
 
     private fun trackCountLabel(count: Int) = if (count == 1) "1 track" else "$count tracks"
@@ -394,7 +394,7 @@ class AndroidAutoMediaLibrary @Inject constructor(
         runCatching { Uri.parse(this) }.getOrNull()?.takeIf { it.toString().isNotBlank() }
 
     companion object {
-        const val ROOT_ID = "Shify_root"
+        const val ROOT_ID = "lastwave_root"
         const val QUEUE_ID = "category:queue"
         const val PLAYLISTS_ID = "category:playlists"
         const val DOWNLOADS_ID = "category:downloads"

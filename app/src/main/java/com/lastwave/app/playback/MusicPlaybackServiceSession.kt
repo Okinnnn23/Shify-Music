@@ -96,7 +96,7 @@ internal fun MusicPlaybackService.handleWaveWidgetMediaButton(intent: Intent) {
 
 internal fun MusicPlaybackService.cleanTrackMetadata(title: String, artist: String): CleanTrackMetadata {
         if (title == cleanedSourceTitle && artist == cleanedSourceArtist) return cleanedMetadata
-        val (cleanTitle, cleanArtist) = com.Shify.app.util.cleanScrobbleMetadata(title, artist)
+        val (cleanTitle, cleanArtist) = com.lastwave.app.util.cleanScrobbleMetadata(title, artist)
         cleanedSourceTitle = title
         cleanedSourceArtist = artist
         return CleanTrackMetadata(
@@ -156,7 +156,7 @@ internal fun MusicPlaybackService.detectTransition(state: MusicPlayerState) {
 
 internal fun MusicPlaybackService.announceNowPlaying(state: MusicPlayerState) {
         val track = state.current ?: return
-        if (track.mediaType != com.Shify.app.playback.MediaType.SONG ||
+        if (track.mediaType != com.lastwave.app.playback.MediaType.SONG ||
             !track.showId.isNullOrBlank() ||
             track.artist.equals("Podcast", ignoreCase = true)
         ) return
@@ -214,7 +214,7 @@ internal fun MusicPlaybackService.startDetector() {
                     continue
                 }
 
-                if (track.mediaType != com.Shify.app.playback.MediaType.SONG ||
+                if (track.mediaType != com.lastwave.app.playback.MediaType.SONG ||
                     !track.showId.isNullOrBlank() ||
                     track.artist.equals("Podcast", ignoreCase = true)
                 ) {

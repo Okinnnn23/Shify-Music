@@ -93,7 +93,7 @@ class ModulesViewModel @Inject constructor(
             _busy.value = true
             try {
                 losslessMusicApi.invalidateCredentialsCache()
-                val client = com.Shify.app.data.addon.AddonClient(trimmed, nativeSecrets = nativeSecrets)
+                val client = com.lastwave.app.data.addon.AddonClient(trimmed, nativeSecrets = nativeSecrets)
                 val health = client.health()
                 val manifestRes = client.manifest()
                 val manifestName = manifestRes.getOrNull()?.displayName ?: "HTTP Addon"
@@ -103,7 +103,7 @@ class ModulesViewModel @Inject constructor(
                     // Adding never replaces another addon; re-adding the same
                     // URL refreshes that entry instead of duplicating it.
                     val existing = current.firstOrNull {
-                        com.Shify.app.data.addon.AddonClient.normalizeBase(it.url) == trimmed
+                        com.lastwave.app.data.addon.AddonClient.normalizeBase(it.url) == trimmed
                     }
                     if (existing != null) {
                         settingsPreferences.updateHttpAddon(existing.id, trimmed, manifestName)
@@ -122,8 +122,8 @@ class ModulesViewModel @Inject constructor(
 
                 when (health) {
                     is com.lastwave.app.data.addon.AddonHealth.Ok -> _notice.value = "Connected: $manifestName"
-                    is com.Shify.app.data.addon.AddonHealth.Unreachable -> _notice.value = "Saved, but connection failed: ${health.reason}"
-                    is com.Shify.app.data.addon.AddonHealth.Rejected -> _notice.value = "Rejected: ${health.reason}"
+                    is com.lastwave.app.data.addon.AddonHealth.Unreachable -> _notice.value = "Saved, but connection failed: ${health.reason}"
+                    is com.lastwave.app.data.addon.AddonHealth.Rejected -> _notice.value = "Rejected: ${health.reason}"
                 }
             } catch (e: Exception) {
                 _notice.value = "Error connecting: ${e.message}"
@@ -164,13 +164,13 @@ class ModulesViewModel @Inject constructor(
         viewModelScope.launch {
             _busy.value = true
             try {
-                val health = com.Shify.app.data.addon.AddonClient(addon.url, nativeSecrets = nativeSecrets).health()
+                val health = com.lastwave.app.data.addon.AddonClient(addon.url, nativeSecrets = nativeSecrets).health()
                 _addonHealthMap.value = _addonHealthMap.value + (id to health)
                 _addonHealth.value = health
                 _notice.value = when (health) {
                     is com.lastwave.app.data.addon.AddonHealth.Ok -> "${addon.name}: Active and reachable"
-                    is com.Shify.app.data.addon.AddonHealth.Unreachable -> "${addon.name}: Unreachable (${health.reason})"
-                    is com.Shify.app.data.addon.AddonHealth.Rejected -> "${addon.name}: Rejected (${health.reason})"
+                    is com.lastwave.app.data.addon.AddonHealth.Unreachable -> "${addon.name}: Unreachable (${health.reason})"
+                    is com.lastwave.app.data.addon.AddonHealth.Rejected -> "${addon.name}: Rejected (${health.reason})"
                 }
             } finally {
                 _busy.value = false
@@ -188,12 +188,12 @@ class ModulesViewModel @Inject constructor(
             viewModelScope.launch {
                 _busy.value = true
                 try {
-                    val health = com.Shify.app.data.addon.AddonClient(current, nativeSecrets = nativeSecrets).health()
+                    val health = com.lastwave.app.data.addon.AddonClient(current, nativeSecrets = nativeSecrets).health()
                     _addonHealth.value = health
                     _notice.value = when (health) {
                         is com.lastwave.app.data.addon.AddonHealth.Ok -> "Addon is active and reachable"
-                        is com.Shify.app.data.addon.AddonHealth.Unreachable -> "Addon unreachable: ${health.reason}"
-                        is com.Shify.app.data.addon.AddonHealth.Rejected -> "Addon rejected: ${health.reason}"
+                        is com.lastwave.app.data.addon.AddonHealth.Unreachable -> "Addon unreachable: ${health.reason}"
+                        is com.lastwave.app.data.addon.AddonHealth.Rejected -> "Addon rejected: ${health.reason}"
                     }
                 } finally {
                     _busy.value = false

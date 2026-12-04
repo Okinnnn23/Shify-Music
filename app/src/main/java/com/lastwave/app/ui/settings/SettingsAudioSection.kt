@@ -337,7 +337,7 @@ internal fun CrossfadeDurationRow(
                 },
                 valueRange = 1f..12f,
                 steps = 10,
-                colors = ShifySliderColors(),
+                colors = lastWaveSliderColors(),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 6.dp),
@@ -490,7 +490,7 @@ internal fun AutoMixControlsCard(
                             sliderValue = value
 
                             if (rounded <= 11) {
-                                if (settings.durationMode != com.Shify.app.playback.automix.api.TransitionDurationMode.AUTO) {
+                                if (settings.durationMode != com.lastwave.app.playback.automix.api.TransitionDurationMode.AUTO) {
                                     onDurationModeChange(com.lastwave.app.playback.automix.api.TransitionDurationMode.AUTO)
                                 }
                             } else {
@@ -569,7 +569,7 @@ internal fun AutoMixControlsCard(
                 Switch(
                     checked = settings.spectralFilterSweepsEnabled,
                     onCheckedChange = onSpectralSweepsChange,
-                    colors = ShifySwitchColors(),
+                    colors = lastWaveSwitchColors(),
                     thumbContent = {
                         Icon(
                             imageVector = if (settings.spectralFilterSweepsEnabled) Icons.Rounded.Check else Icons.Rounded.Close,
@@ -774,7 +774,7 @@ internal fun MusicHapticsControlsCard(
                 Switch(
                     checked = config.pauseOnBatterySaver,
                     onCheckedChange = onBatterySaverChange,
-                    colors = ShifySwitchColors(),
+                    colors = lastWaveSwitchColors(),
                     thumbContent = {
                         Icon(
                             imageVector = if (config.pauseOnBatterySaver) Icons.Rounded.Check else Icons.Rounded.Close,
@@ -813,7 +813,7 @@ internal fun clarityPresetName(preset: com.lastwave.app.playback.ClarityPreset):
 )
 
 @Composable
-internal fun clarityPresetDescription(preset: com.Shify.app.playback.ClarityPreset): String = stringResource(
+internal fun clarityPresetDescription(preset: com.lastwave.app.playback.ClarityPreset): String = stringResource(
     when (preset.key) {
         "speaker" -> R.string.set_preset_speaker_desc
         "headphone" -> R.string.set_preset_headphone_desc
@@ -1040,7 +1040,7 @@ internal fun ClarityPresetDialog(
 
 @Composable
 internal fun UsbVolumeModeDialog(
-    current: com.Shify.app.playback.usb.UsbVolumeMode,
+    current: com.lastwave.app.playback.usb.UsbVolumeMode,
     onSelect: (com.lastwave.app.playback.usb.UsbVolumeMode) -> Unit,
     onDismiss: () -> Unit,
 ) {

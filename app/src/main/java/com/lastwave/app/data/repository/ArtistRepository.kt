@@ -76,7 +76,7 @@ class ArtistRepository @Inject constructor(
 
             val brainzAccount = runCatching {
                 extraScrobblerPreferences.current(ExtraService.LISTENBRAINZ)
-            }.getOrNull() ?: com.Shify.app.data.scrobbler.ScrobblerAccount()
+            }.getOrNull() ?: com.lastwave.app.data.scrobbler.ScrobblerAccount()
             val brainzTagsDeferred = async {
                 runCatching { listenBrainzClient.artistTags(cleanName, brainzAccount) }.getOrDefault(emptyList())
             }
@@ -238,7 +238,7 @@ class ArtistRepository @Inject constructor(
         val similar = artistObj["similar"]?.jsonObject?.get("artist")?.jsonArray?.flatMap { elem ->
             val name = elem.jsonObject["name"]?.jsonPrimitive?.contentOrNull ?: return@flatMap emptyList()
             val img = elem.jsonObject["image"]?.jsonArray?.lastOrNull()?.jsonObject?.get("#text")?.jsonPrimitive?.contentOrNull
-            com.Shify.app.util.ArtistHelper.splitArtists(name).map { singleName ->
+            com.lastwave.app.util.ArtistHelper.splitArtists(name).map { singleName ->
                 ArtistSummaryItem(name = singleName, artworkUrl = img)
             }
         }.orEmpty().distinctBy { it.name.lowercase().trim() }
@@ -292,13 +292,13 @@ class ArtistRepository @Inject constructor(
  * "ACDC"), otherwise a very close spelling among the top results.
  */
 internal fun pickArtistMatch(
-    results: List<com.Shify.app.data.music.YouTubeMusicEntity>,
+    results: List<com.lastwave.app.data.music.YouTubeMusicEntity>,
     name: String,
 ): com.lastwave.app.data.music.YouTubeMusicEntity? {
     val want = com.lastwave.app.data.music.TextMatch.normalize(name)
     if (want.isBlank()) return null
     val wantCompact = want.replace(" ", "")
-    results.firstOrNull { com.Shify.app.data.music.TextMatch.normalize(it.name) == want }?.let { return it }
+    results.firstOrNull { com.lastwave.app.data.music.TextMatch.normalize(it.name) == want }?.let { return it }
     results.firstOrNull {
         com.lastwave.app.data.music.TextMatch.normalize(it.name).replace(" ", "") == wantCompact
     }?.let { return it }
