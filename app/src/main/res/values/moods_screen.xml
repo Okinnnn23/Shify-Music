@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<Shifyxml version="1.0" encoding="utf-8"Shify>
 <resources>
     <string name="moods_title">Moods &amp; genres</string>
     <string name="moods_open_all">Browse all moods and genres</string>

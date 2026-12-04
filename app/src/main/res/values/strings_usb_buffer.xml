@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<Shifyxml version="1.0" encoding="utf-8"Shify>
 <resources>
     <string name="set_usb_buffer_title">USB Buffer</string>
     <string name="set_usb_buffer_ms">%1$d ms</string>
