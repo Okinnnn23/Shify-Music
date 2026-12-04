@@ -119,8 +119,6 @@ fun SharePreviewScreen(
     ) {
     val derived = ColorContrastHelper.deriveTextColors(selectedSwatchColor, isCoverScrim = isCoverSelected)
         val hasRtl = selectedLines.any { it.isRtl }
-    var customCoverBg by mutableStateOf(isCoverSelected)
-    var customBoldFont by mutableStateOf(boldFont)
     ShareCardSpec(
             mode = selectedMode,
             lines = selectedLines,
@@ -149,6 +147,9 @@ fun SharePreviewScreen(
     var previewBitmap by remember { mutableStateOf<Bitmap?>(null) }
     var isPreviewRendering by remember { mutableStateOf(true) }
     var renderJob by remember { mutableStateOf<Job?>(null) }
+
+    var customCoverBg by mutableStateOf(isCoverSelected)
+    var customBoldFont by mutableStateOf(boldFont)
 
     // Re-render preview with ~100ms debounce when spec changes
     LaunchedEffect(spec) {
