@@ -37,19 +37,19 @@ object CardTokens {
     val MAX_COVER_HEIGHT: Dp = 200.dp
 
     /** Small corner radius for covers (YTM-like, around 4dp). */
-    val coverCornerRadius: Dp = 4.dp
+    val coverCornerRadius: Dp = 10.dp
 
     /** Consistent horizontal gap between cards in a feed row (10-12dp). */
-    val cardGap: Dp = 12.dp
+    val cardGap: Dp = 14.dp
 
     /** Reduced vertical gap between feed sections (legacy 40dp, then 16dp). */
-    val sectionGap: Dp = 16.dp
+    val sectionGap: Dp = 22.dp
 
     /** Vertical gap between cover artwork and text container. */
-    val coverToTextGap: Dp = 8.dp
+    val coverToTextGap: Dp = 10.dp
 
     /** Fixed text area height for exactly two single lines (title + info). */
-    val textAreaHeight: Dp = 42.dp
+    val textAreaHeight: Dp = 44.dp
 
     /** Spacing between title and info line inside text container. */
     val titleToInfoGap: Dp = 2.dp
