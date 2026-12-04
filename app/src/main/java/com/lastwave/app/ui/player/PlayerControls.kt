@@ -359,7 +359,7 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
     val playScale by animateFloatAsState(
         targetValue = if (isPlayPressed) 0.88f else 1.0f,
         animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
+            dampingRatio = Spring.DampingRatioNoBouncy,
             stiffness = Spring.StiffnessMediumLow,
         ),
         label = "playScale",
@@ -375,7 +375,7 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
     // legible floor and its design width; prev/next never clip on any
     // screen size or Android version.
     val sideSize = if (isTranslucent) 54.dp else 58.dp
-    val gapSize = if (isTranslucent) 18.dp else 16.dp
+    val gapSize = if (isTranslucent) 20.dp else 18.dp
     androidx.compose.foundation.layout.BoxWithConstraints(
         modifier = Modifier.fillMaxWidth(),
         contentAlignment = Alignment.Center,
