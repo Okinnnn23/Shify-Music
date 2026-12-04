@@ -1735,21 +1735,7 @@ fun FeedScreen(
                     }
                 },
             )
-            if (state.homeChips.isNotEmpty()) {
-                // Page-coloured strip so the feed scrolling under the glass
-                // never shows through around the chips (looks as before).
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .then(if (useFeedGlass) Modifier.background(chipStripColor) else Modifier),
-                ) {
-                    PinnedChipsBar(
-                        chips = state.homeChips,
-                        selectedChip = state.selectedChip,
-                        onChipClick = viewModel::onHomeChipSelected,
-                    )
-                }
-            }
+            /* PinnedChipsBar disembunyikan agar Home lebih simpel */
             }
     }
         SnackbarHost(
