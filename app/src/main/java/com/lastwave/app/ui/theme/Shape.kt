@@ -22,9 +22,9 @@ val HeroInnerShape = RoundedCornerShape(24.dp)
 val StatPillShape = RoundedCornerShape(16.dp)
 val ListContainerShape = RoundedCornerShape(28.dp)
 val BadgePillShape = RoundedCornerShape(percent = 50)
-val NowPlayingCardShape = RoundedCornerShape(18.dp)
+val NowPlayingCardShape = RoundedCornerShape(22.dp)
 val TrackRowShape = RoundedCornerShape(16.dp)
-val ArtworkShape = RoundedCornerShape(12.dp)
+val ArtworkShape = RoundedCornerShape(16.dp)
 
 /**
  * Material 3 Expressive 10-step corner scale primitives.
