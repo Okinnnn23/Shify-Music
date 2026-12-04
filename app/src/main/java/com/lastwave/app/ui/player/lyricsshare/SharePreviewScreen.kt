@@ -1,4 +1,8 @@
 package com.lastwave.app.ui.player.lyricsshare
+import java.io.FileOutputStream
+import java.io.File
+import androidx.core.content.FileProvider
+import android.content.Intent
 
 import android.graphics.Bitmap
 import android.widget.Toast
@@ -124,9 +128,9 @@ fun SharePreviewScreen(
             blurredBackgroundBitmap = artworkResolution.blurredBitmap,
             swatchColor = selectedSwatchColor,
             derivedColors = derived,
-            isCoverBackground = isCoverSelected,
+            isCoverBackground = customCoverBg,
             isRtl = hasRtl,
-            boldFont = boldFont,
+            boldFont = customBoldFont,
             targetWidth = ShareCardRenderer.BASE_WIDTH,
             scaleFactor = 0.50f, // Scaled for fast live preview
         )
@@ -158,6 +162,8 @@ fun SharePreviewScreen(
 
     // Export states
     var isExporting by remember { mutableStateOf(false) }
+    var customCoverBg by remember(isCoverSelected) { mutableStateOf(isCoverSelected) }
+    var customBoldFont by remember(boldFont) { mutableStateOf(boldFont) }
 
     val savedToGalleryMsg = stringResource(R.string.lyshare_saved_to_gallery)
     val saveFailedMsg = stringResource(R.string.lyshare_save_failed)
@@ -171,7 +177,12 @@ fun SharePreviewScreen(
                 // Render full 1080px scale bitmap for export
                 val fullSpec = spec.copy(scaleFactor = 1.0f)
                 val fullBitmap = ShareCardRenderer.renderCard(context, fullSpec)
-                val res = fileExportHelper.shareImage(context, fullBitmap, snapshot.trackInfo.title)
+                val openedStory = tryShareToInstagramStory(context, fullBitmap)
+                    val res = if (openedStory) {
+                        Result.success(Unit)
+                    } else {
+                        fileExportHelper.shareImage(context, fullBitmap, snapshot.trackInfo.title)
+                    }
                 if (res.isFailure) {
                     Toast.makeText(context, shareFailedMsg, Toast.LENGTH_SHORT).show()
                 }
@@ -410,7 +421,44 @@ fun SharePreviewScreen(
                 }
             }
 
-            // Bottom Actions: Secondary Save + Primary White Pill Share
+            Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Button(
+                onClick = { customCoverBg = !customCoverBg },
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (customCoverBg) onScreen.copy(alpha = 0.24f) else onScreen.copy(alpha = 0.10f),
+                    contentColor = onScreen
+                ),
+                modifier = Modifier.weight(1f).height(38.dp)
+            ) {
+                Text(
+                    text = if (customCoverBg) "BG: Cover" else "BG: Swatch",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+            Button(
+                onClick = { customBoldFont = !customBoldFont },
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (customBoldFont) onScreen.copy(alpha = 0.24f) else onScreen.copy(alpha = 0.10f),
+                    contentColor = onScreen
+                ),
+                modifier = Modifier.weight(1f).height(38.dp)
+            ) {
+                Text(
+                    text = if (customBoldFont) "Font: Bold" else "Font: Normal",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+        }
+
+        // Bottom Actions: Secondary Save + Primary White Pill Share
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -504,5 +552,38 @@ private fun CardModeTab(
             fontWeight = FontWeight.Bold,
             color = fg,
         )
+    }
+}
+
+private fun tryShareToInstagramStory(
+    context: android.content.Context,
+    bitmap: Bitmap
+): Boolean {
+    return try {
+        val storyDir = File(context.cacheDir, "story_share").apply { mkdirs() }
+        val outFile = File(storyDir, "shify_lyric_story.png")
+        FileOutputStream(outFile).use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 95, out)
+            out.flush()
+        }
+        val authority = "{context.packageName}.provider"
+        val uri = FileProvider.getUriForFile(context, authority, outFile)
+
+        val storyIntent = Intent("com.instagram.share.ADD_TO_STORY").apply {
+            setPackage("com.instagram.android")
+            setDataAndType(uri, "image/*")
+            putExtra("interactive_asset_uri", uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        context.grantUriPermission("com.instagram.android", uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+
+        if (storyIntent.resolveActivity(context.packageManager) != null) {
+            context.startActivity(storyIntent)
+            true
+        } else {
+            false
+        }
+    } catch (_: Exception) {
+        false
     }
 }
