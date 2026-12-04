@@ -46,7 +46,7 @@ private object SilentHapticFeedback : HapticFeedback {
     override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) = Unit
 }
 
-private const val THEME_TRANSITION_MS = 600
+private const val THEME_TRANSITION_MS = 0
 
 @Composable
 private fun animateColorScheme(target: ColorScheme): ColorScheme {

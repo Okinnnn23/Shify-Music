@@ -376,7 +376,7 @@ fun isDeviceGlassCapable(): Boolean {
 
 @Composable
 fun isLiquidGlassBackdropSupported(): Boolean =
-    LocalLiquidGlass.current && isDeviceGlassCapable()
+    false
 
 @Composable
 fun Modifier.liquidGlassSource(

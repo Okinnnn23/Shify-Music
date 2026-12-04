@@ -518,7 +518,7 @@ fun FeedScreen(
                 }
 
                 fun isSectionIdHidden(id: String): Boolean {
-                    if (id == "hero_greeting" || id == "infinite_radio" || id == "quick_tiles" || id == "hero") return false
+                    if (id == "infinite_radio" || id == "moods" || id == "mood_radio" || id == "suara_anda") return true; if (id == "hero_greeting" || id == "quick_tiles" || id == "hero") return false
                     if (id in allHiddenIds || id in hiddenSections) return true
                     if (id == "new_releases" && ("new_releases" in hiddenSections || "yt:New releases" in allHiddenIds)) return true
                     if (id.startsWith("yt:")) {
