@@ -119,10 +119,8 @@ fun SharePreviewScreen(
     ) {
     val derived = ColorContrastHelper.deriveTextColors(selectedSwatchColor, isCoverScrim = isCoverSelected)
         val hasRtl = selectedLines.any { it.isRtl }
-        val customCoverBgState = remember(isCoverSelected) { mutableStateOf(isCoverSelected) }
-    val customBoldFontState = remember(boldFont) { mutableStateOf(boldFont) }
-    var customCoverBg by customCoverBgState
-    var customBoldFont by customBoldFontState
+    var customCoverBg by mutableStateOf(isCoverSelected)
+    var customBoldFont by mutableStateOf(boldFont)
     ShareCardSpec(
             mode = selectedMode,
             lines = selectedLines,
