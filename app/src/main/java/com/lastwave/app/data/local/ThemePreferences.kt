@@ -33,13 +33,13 @@ enum class ThemeMode(val storageValue: String) {
 }
 
 data class ThemePrefs(
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val themeMode: ThemeMode = ThemeMode.DARK,
     val accentColor: String = "#006B58",
     val accentLight: String = "#5ADBBC",
     val accentMode: AccentMode = AccentMode.DYNAMIC,
-    val amoled: Boolean = false,
+    val amoled: Boolean = true,
     /** Optional translucent glass chrome. Off by default for clean Material You Expressive surfaces. */
-    val liquidGlass: Boolean = false,
+    val liquidGlass: Boolean = true,
     /** Optional compact Material 3 floating dock instead of the standard bottom tabs. */
     val md3NavBar: Boolean = false,
     /** Whether bottom navigation tabs are completely hidden. */

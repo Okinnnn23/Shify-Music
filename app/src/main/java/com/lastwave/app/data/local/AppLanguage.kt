@@ -37,7 +37,7 @@ enum class AppLanguage(val tag: String) {
 
     companion object {
         /** Synchronous mirror read by `attachBaseContext` (DataStore is async). */
-        const val SYNC_FILE = "lastwave_locale_prefs"
+        const val SYNC_FILE = "Shify_locale_prefs"
         const val SYNC_KEY = "app_language_tag"
 
         /** All user-selectable options in selector order. */

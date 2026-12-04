@@ -456,7 +456,7 @@ internal fun MusicPlayer.manageDacSystemVolume(engaged: Boolean) {
     }
 
 internal fun MusicPlayer.volumeSessionPrefs() =
-        appContext.getSharedPreferences("lastwave_bitperfect_volume", Context.MODE_PRIVATE)
+        appContext.getSharedPreferences("Shify_bitperfect_volume", Context.MODE_PRIVATE)
 
 internal fun MusicPlayer.persistedVolumeManaged(): Boolean = runCatching {
         volumeSessionPrefs().getBoolean(KEY_VOLUME_MANAGED, false)

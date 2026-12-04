@@ -345,7 +345,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
             return
         }
         val uri = intent.data
-        val isJamDeepLink = (uri?.scheme == "lastwave" && (uri.host == "jam" || uri.host == "sync")) ||
+        val isJamDeepLink = (uri?.scheme == "Shify" && (uri.host == "jam" || uri.host == "sync")) ||
             ((uri?.scheme == "https" || uri?.scheme == "http") && (uri?.host == "jam.clashgram.org" || uri?.host == "jam.clashprojects.qd.je"))
         if (isJamDeepLink) {
             val code = uri?.getQueryParameter("code")
@@ -410,7 +410,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
     }
 
     private companion object {
-        const val STARTUP_TAG = "LastWaveStartup"
+        const val STARTUP_TAG = "ShifyStartup"
         @Volatile
         var hasPromptedAudioThisSession = false
     }

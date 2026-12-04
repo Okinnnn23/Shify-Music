@@ -232,7 +232,7 @@ class MusicPlayer @Inject constructor(
     private val streamResolutionWakeLock by lazy {
         (appContext.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "LastWave:StreamResolutionWakeLock",
+            "Shify:StreamResolutionWakeLock",
         )?.apply { setReferenceCounted(false) }
     }
     internal val extractorsFactory: ExtractorsFactory by lazy {
@@ -314,7 +314,7 @@ class MusicPlayer @Inject constructor(
     )
     /** Own file so the 5 s position save never rewrites the queue JSON with it. */
     internal val playbackPositionPreferences = appContext.getSharedPreferences(
-        "lastwave_playback_position",
+        "Shify_playback_position",
         Context.MODE_PRIVATE,
     )
     internal val persistenceJson = Json { ignoreUnknownKeys = true }
@@ -906,7 +906,7 @@ class MusicPlayer @Inject constructor(
      */
     private fun autoMixAnalysisInput(item: MediaItem): com.lastwave.app.playback.automix.analysis.AnalysisInput? {
         val uri = item.localConfiguration?.uri ?: return null
-        if (uri.scheme == "lastwave") return null
+        if (uri.scheme == "Shify") return null
         val key = item.localConfiguration?.customCacheKey
         val spec = DataSpec.Builder().setUri(uri).setKey(key).build()
         if (uri.scheme != "http" && uri.scheme != "https") {
@@ -1058,7 +1058,7 @@ class MusicPlayer @Inject constructor(
                     }
                 }
             android.util.Log.i(
-                "LastWaveDecode",
+                "ShifyDecode",
                 "track='${_state.value.current?.title}' audioFormats=${audioFormats.joinToString().ifBlank { "none" }}",
             )
         }
@@ -1285,7 +1285,7 @@ class MusicPlayer @Inject constructor(
                 val prepared = stream
                     ?: findPreparedStreamFor(currentTrack, currentTrack.videoId, currentTrack.mediaIdKey() in losslessBypassMediaIds)
                 val isLocal = currentTrack.isLocalTrack() || mediaItem.mediaId.startsWith("local:")
-                val hasNonPlaceholderUri = mediaItem.localConfiguration?.uri?.scheme?.let { it != "lastwave" } == true
+                val hasNonPlaceholderUri = mediaItem.localConfiguration?.uri?.scheme?.let { it != "Shify" } == true
                 val isStreamExpired = prepared?.isExpired() == true
                 val needsResolution = !hasNonPlaceholderUri || (!isLocal && isStreamExpired) || (!isLocal && profileMismatch)
                 if (needsResolution) {
@@ -1335,7 +1335,7 @@ class MusicPlayer @Inject constructor(
             val selectedMediaId = currentTrack?.mediaIdKey()
             val selectedResolution = selectedMediaId?.let(resolvingMediaIds::get)
             if (selectedResolution == playRequestGeneration.get() &&
-                (selectedMediaId != failedMediaId || player.currentMediaItem?.localConfiguration?.uri?.scheme == "lastwave")
+                (selectedMediaId != failedMediaId || player.currentMediaItem?.localConfiguration?.uri?.scheme == "Shify")
             ) return
             val rejectedStream = player.currentMediaItem
                 ?.localConfiguration
@@ -1648,7 +1648,7 @@ class MusicPlayer @Inject constructor(
     ): ExoPlayer {
         playbackBandwidthSampling.value
         val resolving = ResolvingDataSource.Factory(cacheDataSourceFactory) { dataSpec ->
-            val placeholder = dataSpec.uri.takeIf { it.scheme == "lastwave" }
+            val placeholder = dataSpec.uri.takeIf { it.scheme == "Shify" }
             val resolvedPlaceholder = placeholder?.let { uri ->
                 val videoId = uri.lastPathSegment.takeIf { uri.host == "youtube" }
                 val title = uri.getQueryParameter("title").orEmpty()
@@ -2295,7 +2295,7 @@ class MusicPlayer @Inject constructor(
                             ) {
                                 val remainingMs = dur - pos
                                 if (dur > 0L && (pos > dur * 0.25f || remainingMs < 90_000L)) {
-                                    val isNextNonPlaceholder = nextItem.localConfiguration?.uri?.scheme?.let { it != "lastwave" } == true
+                                    val isNextNonPlaceholder = nextItem.localConfiguration?.uri?.scheme?.let { it != "Shify" } == true
                                     val isStreamDead = stream?.isExpired() == true
                                     val isNextResolved = isNextNonPlaceholder && !isStreamDead
 
@@ -2355,7 +2355,7 @@ class MusicPlayer @Inject constructor(
                             if (upcomingIndex != C.INDEX_UNSET &&
                                 upcomingIndex in 0 until player.mediaItemCount &&
                                 upcomingIndex != player.currentMediaItemIndex &&
-                                player.getMediaItemAt(upcomingIndex).localConfiguration?.uri?.scheme == "lastwave"
+                                player.getMediaItemAt(upcomingIndex).localConfiguration?.uri?.scheme == "Shify"
                             ) {
                                 lastPreloadRetryMs = nowMs
                                 preloadNextQueueItem(player.currentMediaItemIndex)
@@ -2378,7 +2378,7 @@ class MusicPlayer @Inject constructor(
                                 upcomingIndex != player.currentMediaItemIndex
                             ) {
                                 val upcomingItem = player.getMediaItemAt(upcomingIndex)
-                                if (upcomingItem.localConfiguration?.uri?.scheme == "lastwave" &&
+                                if (upcomingItem.localConfiguration?.uri?.scheme == "Shify" &&
                                     upcomingItem.mediaId != latePreloadKey
                                 ) {
                                     latePreloadKey = upcomingItem.mediaId
@@ -2768,7 +2768,7 @@ class MusicPlayer @Inject constructor(
 
     fun play(
         track: PlayableTrack,
-        sourceLabel: String = "LastWave",
+        sourceLabel: String = "Shify",
         startRadio: Boolean = true,
         startPositionMs: Long = 0L,
         playWhenReady: Boolean = true,
@@ -2805,7 +2805,7 @@ class MusicPlayer @Inject constructor(
     fun playQueue(
         tracks: List<PlayableTrack>,
         startIndex: Int = 0,
-        sourceLabel: String = "LastWave",
+        sourceLabel: String = "Shify",
         startShuffled: Boolean = false,
         enableRadioContinuation: Boolean = false,
     ) {
@@ -2862,7 +2862,7 @@ class MusicPlayer @Inject constructor(
         tracks: List<PlayableTrack>,
         startIndex: Int,
         endlessDiscover: Boolean,
-        sourceLabel: String = if (endlessDiscover) "Discover" else "LastWave",
+        sourceLabel: String = if (endlessDiscover) "Discover" else "Shify",
         startShuffled: Boolean = false,
         enableRadioContinuation: Boolean = false,
     ) {
@@ -3369,7 +3369,7 @@ class MusicPlayer @Inject constructor(
             ?.let(preparedStreams::get)
         val isLocalTrack = currentItem?.mediaId?.startsWith("local:") == true ||
             _state.value.current?.isLocalTrack() == true
-        val hasNonPlaceholderUri = currentItem?.localConfiguration?.uri?.scheme?.let { it != "lastwave" } == true
+        val hasNonPlaceholderUri = currentItem?.localConfiguration?.uri?.scheme?.let { it != "Shify" } == true
         val isDead = currentPrepared?.isExpired() == true
         val hasError = player.playerError != null || _state.value.error != null
         val needsResolution = !hasNonPlaceholderUri || isDead || hasError
@@ -4484,7 +4484,7 @@ class MusicPlayer @Inject constructor(
         val nextIndex = if (player.shuffleModeEnabled) player.nextMediaItemIndex else currentIndex + 1
         if (nextIndex == C.INDEX_UNSET || nextIndex !in 0 until player.mediaItemCount || nextIndex == currentIndex) return
         val nextItem = player.getMediaItemAt(nextIndex)
-        if (nextItem.localConfiguration?.uri?.scheme != "lastwave") return
+        if (nextItem.localConfiguration?.uri?.scheme != "Shify") return
         preloadNextTrack(nextIndex, nextItem.toPlayableTrack())
     }
 
@@ -4508,7 +4508,7 @@ class MusicPlayer @Inject constructor(
             idx = timeline.getNextWindowIndex(idx, Player.REPEAT_MODE_OFF, shuffle)
             if (idx == C.INDEX_UNSET || idx == player.currentMediaItemIndex) break
             val item = player.getMediaItemAt(idx)
-            if (item.localConfiguration?.uri?.scheme != "lastwave") continue
+            if (item.localConfiguration?.uri?.scheme != "Shify") continue
             val track = item.toPlayableTrack()
             if (track.playbackUrl != null || track.title.isBlank() || track.artist.isBlank()) continue
             upcoming += track
@@ -4704,7 +4704,7 @@ class MusicPlayer @Inject constructor(
         val item = live.getMediaItemAt(index)
         if (item.mediaId != expectedMediaId || stream.isExpired()) return null
         val config = item.localConfiguration ?: return null
-        if (config.uri.scheme != "lastwave" && config.customCacheKey == null) return null
+        if (config.uri.scheme != "Shify" && config.customCacheKey == null) return null
         val misc = latestPlaybackSettings
         val quality = selectedStreamingQuality(misc)
         if (!isStreamAllowedForQuality(stream, quality, misc)) return null
@@ -5417,7 +5417,7 @@ class MusicPlayer @Inject constructor(
         val mediaId = currentMediaItem?.mediaId
         // If this track is actively resolving or is a lastwave placeholder, it has NOT played yet;
         // never auto-advance or skip past it.
-        if (currentUriScheme == "lastwave") return
+        if (currentUriScheme == "Shify") return
         if (mediaId != null && resolvingMediaIds.containsKey(mediaId)) return
 
         // REPEAT_ONE loops the same track: always replay the current item, never advance
@@ -5438,7 +5438,7 @@ class MusicPlayer @Inject constructor(
 
         // If the current track is near the start (just transitioned / resolving),
         // do not auto-advance past it.
-        if (pos < 2_000L && (trueDurMs > 5_000L || currentUriScheme == "lastwave")) return
+        if (pos < 2_000L && (trueDurMs > 5_000L || currentUriScheme == "Shify")) return
 
         val stuckAtEnd = (player.playbackState == Player.STATE_ENDED && (pos >= trueDurMs - END_OF_TRACK_STALL_THRESHOLD_MS || trueDurMs <= 0L || pos > 2_000L)) ||
             (
@@ -5674,7 +5674,7 @@ class MusicPlayer @Inject constructor(
         val prepared = item.localConfiguration?.customCacheKey?.let(preparedStreams::get)
             ?: preparedStreams.values.firstOrNull { it.url == item.localConfiguration?.uri?.toString() }
         val isLocal = item.mediaId.startsWith("local:") || _state.value.current?.isLocalTrack() == true
-        val hasNonPlaceholderUri = item.localConfiguration?.uri?.scheme?.let { it != "lastwave" } == true
+        val hasNonPlaceholderUri = item.localConfiguration?.uri?.scheme?.let { it != "Shify" } == true
         val windowResolved = hasNonPlaceholderUri && (isLocal || (prepared == null || !prepared.isExpired()))
         val positionMs = player.currentPosition.coerceAtLeast(0L)
         android.util.Log.w(
@@ -8082,7 +8082,7 @@ class MusicPlayer @Inject constructor(
             } finally {
                 trace.finish(switchOutcome)?.let { report ->
                     val line = report.logLine()
-                    android.util.Log.i("LastWaveSwitch", line)
+                    android.util.Log.i("ShifySwitch", line)
                     PlaybackDiagnostics.event("QualitySwitch", line)
                 }
                 // Only its own: a newer switch may already be showing.
@@ -8520,7 +8520,7 @@ class MusicPlayer @Inject constructor(
                     live.clearMediaItems()
                     hotSwapActive = false
                     android.util.Log.i(
-                        "LastWaveSwitch",
+                        "ShifySwitch",
                         "fadeMs=${SystemClock.elapsedRealtime() - fadeStartedAtMs} track='${track.title.take(48)}'",
                     )
                 }
@@ -9275,7 +9275,7 @@ class MusicPlayer @Inject constructor(
         const val DISCOVER_QUEUE_REFILL_THRESHOLD = 8
         const val RADIO_QUEUE_BATCH_SIZE = 35
         const val RADIO_QUEUE_REFILL_THRESHOLD = 14
-        const val PLAYBACK_PREFERENCES_NAME = "lastwave_playback_session"
+        const val PLAYBACK_PREFERENCES_NAME = "Shify_playback_session"
         /** Ticker-driven session persistence cadence (explicit state changes persist immediately). */
         const val TICKER_PERSIST_INTERVAL_MS = 2_000L
         /** Collapsed-player cadence: the mini bar updates at 4 fps. */
@@ -9441,12 +9441,12 @@ internal fun PlayableTrack.toMediaItem(resolved: MusicPlayer.ResolvedStream? = n
             Uri.parse(playbackUrl)
         }
     } else if (!videoId.isNullOrBlank()) {
-        Uri.Builder().scheme("lastwave").authority("youtube").appendPath(videoId)
+        Uri.Builder().scheme("Shify").authority("youtube").appendPath(videoId)
             .appendQueryParameter("title", title)
             .appendQueryParameter("artist", artist)
             .build()
     } else {
-        Uri.Builder().scheme("lastwave").authority("search")
+        Uri.Builder().scheme("Shify").authority("search")
             .appendQueryParameter("title", title)
             .appendQueryParameter("artist", artist)
             .build()

@@ -281,7 +281,7 @@ fun DiscoverScreen(onBack: () -> Unit = {}, viewModel: DiscoverViewModel = hiltV
         TrackContextMenuSheet(
             target = TrackMenuTarget.Track(track.name, track.artist, track.url),
             capabilities = TrackMenuCapabilities(showDeleteScrobble = true),
-            onPlayInLastWave = { playFromDiscover(track) },
+            onPlayInShify = { playFromDiscover(track) },
             onDismiss = { menuTrack = null },
         )
     }

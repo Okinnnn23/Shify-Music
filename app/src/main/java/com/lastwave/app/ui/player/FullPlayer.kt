@@ -1200,7 +1200,7 @@ internal fun FullPlayer(
                                     if (currentTab == FullPlayerTab.LYRICS) {
                                         "${track.title} • ${track.artist}"
                                     } else {
-                                        state.sourceLabel.takeIf { it.isNotBlank() } ?: "LastWave"
+                                        state.sourceLabel.takeIf { it.isNotBlank() } ?: "Shify"
                                     },
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (isThemeLight) Color(0xFF444448) else Color.White.copy(alpha = 0.70f),
@@ -2102,7 +2102,7 @@ internal fun FullPlayer(
             ),
             playableTrack = track,
             onDismiss = { showTrackMenu = false },
-            onPlayInLastWave = { player.play(track, sourceLabel = state.sourceLabel) },
+            onPlayInShify = { player.play(track, sourceLabel = state.sourceLabel) },
             canWatchVideo = canWatchVideo,
             isVideoActive = showSyncedVideo,
             onWatchVideo = onToggleSyncedVideo,

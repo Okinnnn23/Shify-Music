@@ -39,8 +39,8 @@ import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.FolderOpen
-import com.lastwave.app.ui.jam.LastWaveJamSheet
-import com.lastwave.app.ui.jam.LastWaveJamViewModel
+import com.lastwave.app.ui.jam.ShifyJamSheet
+import com.lastwave.app.ui.jam.ShifyJamViewModel
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -337,7 +337,7 @@ internal fun CrossfadeDurationRow(
                 },
                 valueRange = 1f..12f,
                 steps = 10,
-                colors = lastWaveSliderColors(),
+                colors = ShifySliderColors(),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 6.dp),
@@ -516,7 +516,7 @@ internal fun AutoMixControlsCard(
                         },
                         valueRange = 11f..30f,
                         steps = 18,
-                        colors = lastWaveSliderColors(),
+                        colors = ShifySliderColors(),
                         modifier = Modifier.fillMaxWidth(),
                     )
 
@@ -569,7 +569,7 @@ internal fun AutoMixControlsCard(
                 Switch(
                     checked = settings.spectralFilterSweepsEnabled,
                     onCheckedChange = onSpectralSweepsChange,
-                    colors = lastWaveSwitchColors(),
+                    colors = ShifySwitchColors(),
                     thumbContent = {
                         Icon(
                             imageVector = if (settings.spectralFilterSweepsEnabled) Icons.Rounded.Check else Icons.Rounded.Close,
@@ -774,7 +774,7 @@ internal fun MusicHapticsControlsCard(
                 Switch(
                     checked = config.pauseOnBatterySaver,
                     onCheckedChange = onBatterySaverChange,
-                    colors = lastWaveSwitchColors(),
+                    colors = ShifySwitchColors(),
                     thumbContent = {
                         Icon(
                             imageVector = if (config.pauseOnBatterySaver) Icons.Rounded.Check else Icons.Rounded.Close,

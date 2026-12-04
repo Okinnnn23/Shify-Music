@@ -14,7 +14,7 @@ import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private const val MIRROR_TYPE = "lastwave-playlists"
+private const val MIRROR_TYPE = "Shify-playlists"
 private const val MIRROR_SCHEMA = 4
 private const val TAG = "PlaylistPublicMirror"
 

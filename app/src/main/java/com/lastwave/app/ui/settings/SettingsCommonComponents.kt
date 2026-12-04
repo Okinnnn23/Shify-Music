@@ -33,8 +33,8 @@ import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.FolderOpen
-import com.lastwave.app.ui.jam.LastWaveJamSheet
-import com.lastwave.app.ui.jam.LastWaveJamViewModel
+import com.lastwave.app.ui.jam.ShifyJamSheet
+import com.lastwave.app.ui.jam.ShifyJamViewModel
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -379,7 +379,7 @@ internal fun IconBadge(painter: Painter, container: Color, tint: Color, modifier
 }
 
 @Composable
-internal fun lastWaveSwitchColors(): SwitchColors = SwitchDefaults.colors(
+internal fun ShifySwitchColors(): SwitchColors = SwitchDefaults.colors(
     checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
     checkedTrackColor = MaterialTheme.colorScheme.primary,
     checkedBorderColor = MaterialTheme.colorScheme.primary,
@@ -393,7 +393,7 @@ internal fun lastWaveSwitchColors(): SwitchColors = SwitchDefaults.colors(
 )
 
 @Composable
-internal fun lastWaveSliderColors(): SliderColors = SliderDefaults.colors(
+internal fun ShifySliderColors(): SliderColors = SliderDefaults.colors(
     thumbColor = MaterialTheme.colorScheme.primary,
     activeTrackColor = MaterialTheme.colorScheme.primary,
     inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -484,7 +484,7 @@ internal fun SettingsToggleCard(
                 checked = checked,
                 enabled = enabled,
                 onCheckedChange = if (enabled) onCheckedChange else null,
-                colors = lastWaveSwitchColors(),
+                colors = ShifySwitchColors(),
                 thumbContent = {
                     Icon(
                         imageVector = if (checked) Icons.Rounded.Check else Icons.Rounded.Close,
@@ -580,7 +580,7 @@ internal fun SettingsToggleCard(
                 checked = checked,
                 enabled = enabled,
                 onCheckedChange = if (enabled) onCheckedChange else null,
-                colors = lastWaveSwitchColors(),
+                colors = ShifySwitchColors(),
                 thumbContent = {
                     Icon(
                         imageVector = if (checked) Icons.Rounded.Check else Icons.Rounded.Close,

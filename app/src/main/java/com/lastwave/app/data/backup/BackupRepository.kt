@@ -32,7 +32,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 private const val SCHEMA_VERSION = 9
-private const val BACKUP_TYPE = "lastwave-backup"
+private const val BACKUP_TYPE = "Shify-backup"
 
 /**
  * Preference keys whose on-disk type is Long. Backup schema <= 7 incorrectly

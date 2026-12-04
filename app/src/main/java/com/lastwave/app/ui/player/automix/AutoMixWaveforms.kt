@@ -267,7 +267,7 @@ private fun bindPair(player: MusicPlayer, view: MixView, tracks: List<PlayableTr
         val item = binding.item ?: continue
         if (binding.source != null) continue
         val updated = listOfNotNull(active?.currentMediaItem, oldDeck?.currentMediaItem) + player.standbyQueue
-        updated.firstOrNull { it.mediaId == item.mediaId && it.localConfiguration?.uri?.scheme != "lastwave" }
+        updated.firstOrNull { it.mediaId == item.mediaId && it.localConfiguration?.uri?.scheme != "Shify" }
             ?.let { binding.item = it }
     }
 }
@@ -276,7 +276,7 @@ private fun bindDeck(binding: DeckBinding, item: MediaItem?, deck: MixDeckView, 
     if (binding.source != null) return
     val exact = item?.takeIf { it.mediaMetadata.title?.toString() == deck.title && it.mediaMetadata.artist?.toString() == deck.artist }
     if (exact != null && (binding.item == null || binding.item?.mediaId == exact.mediaId ||
-            binding.item?.localConfiguration?.uri?.scheme == "lastwave")
+            binding.item?.localConfiguration?.uri?.scheme == "Shify")
     ) {
         binding.item = exact
         binding.track = tracks.firstOrNull { it.mediaIdKey() == exact.mediaId } ?: exact.toPlayableTrack()
@@ -299,7 +299,7 @@ private fun previewSource(player: MusicPlayer, pair: WaveformPair, outgoing: Boo
     fun MusicPlayer.ResolvedStream.eligible() =
         (expiresAtEpochMs ?: youtubeCandidate?.expiresAtEpochMs)?.let { it > now } != false
     val streams = allStreams.filter { it.eligible() }
-    val concreteUri = exactUri?.takeUnless { it.scheme == "lastwave" }
+    val concreteUri = exactUri?.takeUnless { it.scheme == "Shify" }
     val stream = storedExact?.takeIf { concreteUri != null || it.eligible() } ?: binding.track?.takeIf { concreteUri == null }?.let { matched ->
         streams.firstOrNull { it.youtubeCandidate?.videoId == matched.videoId && matched.videoId != null }
             ?: streams.firstOrNull { it.cacheKey.startsWith("lossless:${matched.mediaIdKey()}:") }

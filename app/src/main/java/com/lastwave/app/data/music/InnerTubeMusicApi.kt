@@ -2629,7 +2629,7 @@ class InnerTubeMusicApi @Inject constructor(
 
     internal fun isValidVisitorData(token: String?): Boolean {
         if (token.isNullOrBlank()) return false
-        if (token == FALLBACK_TOKEN_SESSION || token == "lastwave_session") return false
+        if (token == FALLBACK_TOKEN_SESSION || token == "Shify_session") return false
         if (token.length < 15) return false
         return token.all { it.isLetterOrDigit() || it in "+/=-_%~" }
     }
@@ -3176,11 +3176,11 @@ class InnerTubeMusicApi @Inject constructor(
         const val MAX_STREAM_CACHE_ENTRIES = 64
         const val STREAM_TTL_MS = 4 * 60 * 60 * 1000L
         const val MAX_MATCH_CACHE_ENTRIES = 1024
-        const val FALLBACK_TOKEN_SESSION = "lastwave_session"
+        const val FALLBACK_TOKEN_SESSION = "Shify_session"
         const val NEWPIPE_SOURCE = "NEWPIPE"
         const val ANONYMOUS_AUTH_SCOPE = "anonymous"
-        const val STREAM_LOG_TAG = "LastWaveStream"
-        const val PLAYLIST_LOG_TAG = "LastWavePlaylist"
+        const val STREAM_LOG_TAG = "ShifyStream"
+        const val PLAYLIST_LOG_TAG = "ShifyPlaylist"
         const val WEB_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0"
         const val FALLBACK_WEB_KEY = "AIzaSyC9XL3ZjWddXya6X74dJoCTL-WEYFDNX30"
         const val FALLBACK_WEB_VERSION = "1.20260707.12.00"

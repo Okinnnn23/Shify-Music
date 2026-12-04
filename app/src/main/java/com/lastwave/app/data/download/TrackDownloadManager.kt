@@ -117,7 +117,7 @@ class TrackDownloadManager @Inject constructor(
     internal val losslessMusicApi: LosslessMusicApi,
 ) {
     companion object {
-        const val CHANNEL_ID = "lastwave_downloads"
+        const val CHANNEL_ID = "Shify_downloads"
         const val ACTION_CANCEL_DOWNLOAD = "com.lastwave.app.ACTION_CANCEL_DOWNLOAD"
         const val ACTION_RECONNECT_DOWNLOAD = "com.lastwave.app.ACTION_RECONNECT_DOWNLOAD"
         const val ACTION_VIEW_DOWNLOADS = "com.lastwave.app.ACTION_VIEW_DOWNLOADS"
@@ -125,9 +125,9 @@ class TrackDownloadManager @Inject constructor(
         const val EXTRA_DOWNLOAD_TITLE = "download_title"
         const val EXTRA_DOWNLOAD_ARTIST = "download_artist"
         const val EXTRA_NAVIGATE_TO = "navigate_to"
-        internal const val PUBLIC_DIR_NAME = "LastWave"
+        internal const val PUBLIC_DIR_NAME = "Shify"
         /** Legacy default kept for reading files downloaded before a custom folder was chosen. */
-        internal const val LEGACY_PUBLIC_DIR_NAME = "LastWave"
+        internal const val LEGACY_PUBLIC_DIR_NAME = "Shify"
         // 128 KB keeps per-connection buffers out of the large-object heap:
         // 512 KB chunks fragmented ART heaps on low-RAM devices and a burst
         // of parallel ranges could OOM the process after a few downloads.

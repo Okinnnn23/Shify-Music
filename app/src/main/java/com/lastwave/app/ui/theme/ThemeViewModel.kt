@@ -32,7 +32,7 @@ class ThemeViewModel @Inject constructor(
         themeRepository.setThemeMode(mode)
     }
 
-    fun setLastWaveTheme(enabled: Boolean) = viewModelScope.launch {
-        themeRepository.setLastWaveTheme(enabled)
+    fun setShifyTheme(enabled: Boolean) = viewModelScope.launch {
+        themeRepository.setShifyTheme(enabled)
     }
 }
