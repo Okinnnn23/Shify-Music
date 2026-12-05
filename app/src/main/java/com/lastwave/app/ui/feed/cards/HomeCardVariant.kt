@@ -31,12 +31,9 @@ enum class HomeCardVariant {
  * additionally require the shelf's Play all watch endpoint; captions are not evidence.
  */
 fun selectCardVariant(item: HomeShelfItem, shelf: HomeShelf? = null): HomeCardVariant {
-    if (shelf != null && isDailyDiscoverShelf(shelf) && item in shelf.items) return HomeCardVariant.FEATURED
     return when (item) {
-        is HomeShelfItem.Playlist -> selectPlaylistVariant(item)
-        is HomeShelfItem.Track -> selectTrackVariant(item)
         is HomeShelfItem.PodcastEpisode -> HomeCardVariant.PODCAST_EPISODE
-        is HomeShelfItem.PodcastShow -> HomeCardVariant.SQUARE
+        else -> HomeCardVariant.SQUARE
     }
 }
 

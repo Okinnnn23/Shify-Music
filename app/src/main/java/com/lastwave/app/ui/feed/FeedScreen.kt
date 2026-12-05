@@ -691,7 +691,7 @@ fun FeedScreen(
                     val ordered = pinned + unpinned
                     val available = ordered.filter { key ->
                         if (key.startsWith("yt:")) ytShelf(key) != null else isSectionAvailable(key)
-                    }
+                    }.take(4)
 
                     // Two keys can point at the same shelf (old saved key vs live title,
                     // different case, fuzzy match). Keep one per shelf, exact title first.

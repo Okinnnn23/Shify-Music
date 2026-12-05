@@ -569,7 +569,7 @@ internal fun MiniPlayer(
                     MiniPlayerProgress(progressState)
                 }
             }
-                } else if (liquidGlass && isLiquidGlassBackdropSupported()) {
+                } else if (liquidGlass) {
             val fallbackTitleColor = if (LocalIsDarkTheme.current) Color.White else Color.Black
             val fallbackArtistColor = fallbackTitleColor.copy(alpha = 0.72f)
             Surface(
