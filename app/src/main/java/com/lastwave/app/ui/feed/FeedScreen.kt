@@ -982,7 +982,6 @@ fun FeedScreen(
                         for (sectionKey in allContainerKeys) {
                             when {
                 sectionKey.startsWith("paged_shelf_") -> {}
-                                }
                                 sectionKey == "taste_strip" -> {
                                     feedSectionItem(key = "taste_strip", contentType = "taste_strip") {
                                         HomeContainerSection(
