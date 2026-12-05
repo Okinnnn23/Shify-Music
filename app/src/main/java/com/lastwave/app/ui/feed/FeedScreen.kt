@@ -713,29 +713,11 @@ fun FeedScreen(
                     sections to winners.associateWith { key -> ytShelf(key)!! }
                 }
 
-                val visiblePagedShelfKeys = remember(state.pagedShelves, allHiddenIds, ytHidden, state.isChipActive) {
-                    if (state.isChipActive) emptyList()
-                    else {
-                        state.pagedShelves.mapIndexedNotNull { shelfIndex, shelf ->
-                            val pagedKey = "yt:${shelf.title}"
-                            if (shelf.items.isNotEmpty() && !isSectionIdHidden(pagedKey) && !isShelfTitleHidden(shelf.title)) {
-                                "paged_shelf_${shelfIndex}_${shelf.title}"
-                            } else null
-                        }
+                    val visiblePagedShelfKeys = remember(state.isChipActive) {
+                        emptyList<String>()
                     }
-                }
-
-                val pagedShelvesByKey = remember(state.pagedShelves) {
-                    state.pagedShelves.mapIndexed { index, shelf -> "paged_shelf_${index}_${shelf.title}" to shelf }.toMap()
-                }
-                val allContainerKeys = remember(orderedFeedSections, visiblePagedShelfKeys) {
-                    orderedFeedSections + visiblePagedShelfKeys
-                }
-
-                val showInitialPlaceholders = showSynthetic && state.isFeedUpdating && state.feedData.lastUpdatedMillis == 0L
-                val isInfiniteRadioVisible = showSynthetic && (combinedQuickPicks.isNotEmpty() || showInitialPlaceholders)
-                val isQuickTilesVisible = showSynthetic && isSectionVisible(HomeSection.QUICK_TILES) &&
-                    (quickTiles.isNotEmpty() || showInitialPlaceholders)
+                    val isInfiniteRadioVisible = false
+                    val isQuickTilesVisible = false
                 val hasSectionsBelowQuickTiles = allContainerKeys.isNotEmpty()
                 val quickTilesShape = RoundedCornerShape(
                     topStart = if (isInfiniteRadioVisible) 0.dp else 28.dp,
