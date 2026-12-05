@@ -172,10 +172,14 @@ fun ExpressiveHeader(
                         Spacer(Modifier.width(12.dp))
                     }
 
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            title,
-                            style = MaterialTheme.typography.headlineMedium,
+                    Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
+            ) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = if (useGlass) (if (isDark) Color.White else Color.Black)
                             else MaterialTheme.colorScheme.onSurface,
