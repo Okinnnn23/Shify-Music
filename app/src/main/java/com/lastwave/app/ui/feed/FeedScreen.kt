@@ -717,6 +717,9 @@ fun FeedScreen(
                         emptyList<String>()
                     }
                     val isInfiniteRadioVisible = false
+                    val allContainerKeys = remember(orderedFeedSections) {
+                        orderedFeedSections
+                    }
                     val isQuickTilesVisible = false
                 val hasSectionsBelowQuickTiles = allContainerKeys.isNotEmpty()
                 val quickTilesShape = RoundedCornerShape(
