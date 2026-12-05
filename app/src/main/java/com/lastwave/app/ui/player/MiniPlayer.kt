@@ -569,6 +569,115 @@ internal fun MiniPlayer(
                     MiniPlayerProgress(progressState)
                 }
             }
+                } else if (liquidGlass && isLiquidGlassBackdropSupported()) {
+            val fallbackTitleColor = if (LocalIsDarkTheme.current) Color.White else Color.Black
+            val fallbackArtistColor = fallbackTitleColor.copy(alpha = 0.72f)
+            Surface(
+                shape = shape,
+                color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.46f),
+                tonalElevation = 0.dp,
+                shadowElevation = 0.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(interactionSource = barInteraction, indication = null, onClick = onExpand),
+            ) {
+                Column(
+                    modifier = if (edgeToEdge) {
+                        Modifier.windowInsetsPadding(
+                            WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
+                        )
+                    } else {
+                        Modifier
+                    },
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 10.dp)
+                            .collapseVerticalPadding(8.dp, 2.5.dp, compactProgress),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(Modifier.collapseSquare(56.dp, 40.dp, compactProgress)) {
+                            Surface(
+                                shape = if (edgeToEdge && !isTablet) RoundedCornerShape(18.dp) else CircleShape,
+                                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                tonalElevation = 2.dp,
+                                modifier = Modifier.fillMaxSize(),
+                            ) {
+                                PlayerArtwork(
+                                    track = track,
+                                    modifier = Modifier.fillMaxSize(),
+                                    corner = 0.dp,
+                                )
+                            }
+                        }
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(horizontal = 14.dp),
+                        ) {
+                            Text(
+                                track.title,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = fallbackTitleColor,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
+                            )
+                            Text(
+                                track.artist,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = fallbackArtistColor,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
+                            )
+                        }
+                        Surface(
+                            onClick = onToggle,
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.size(46.dp).collapseScale(0.85f, compactProgress),
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                if (state.isBuffering) {
+                                    ExpressiveInlineLoadingIndicator(
+                                        size = 24.dp,
+                                        color = androidx.compose.material3.LocalContentColor.current,
+                                        strokeWidth = 2.5.dp,
+                                    )
+                                } else {
+                                    AnimatedPlayPauseIcon(state.isPlaying, Modifier.size(27.dp))
+                                }
+                            }
+                        }
+                        FilledTonalIconButton(
+                            onClick = onNext,
+                            enabled = state.queueSize > 1,
+                            shapes = IconButtonDefaults.shapes(),
+                            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
+                                disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            ),
+                            modifier = Modifier
+                                .padding(start = 8.dp)
+                                .size(46.dp)
+                                .collapseScale(0.85f, compactProgress),
+                        ) {
+                            Icon(
+                                Icons.Rounded.SkipNext,
+                                contentDescription = "Next",
+                                modifier = Modifier.size(24.dp),
+                            )
+                        }
+                    }
+                    MiniPlayerProgress(progressState)
+                }
+            }
         } else {
             // Material 3 (non-Liquid Glass) Mini-Player
             val m3ArtworkCornerPercent by animateIntAsState(
