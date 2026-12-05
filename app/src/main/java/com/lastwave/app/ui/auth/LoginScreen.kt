@@ -1,4 +1,13 @@
 package com.lastwave.app.ui.auth
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.background
+import android.content.Context
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -91,117 +100,153 @@ fun LoginScreen(
         }
     }
 
-    Scaffold { padding ->
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
+    val namePrefs = remember {
+        context.getSharedPreferences("shify_onboarding_prefs", Context.MODE_PRIVATE)
+    }
+    var displayName by remember {
+        mutableStateOf(namePrefs.getString("user_display_name", "Okinnn") ?: "Okinnn")
+    }
+
+    val backgroundBrush = Brush.verticalGradient(
+        0.0f to Color(0xFFD84315),
+        0.32f to Color(0xFF6D1B12),
+        0.68f to Color(0xFF1A1114),
+        1.0f to Color(0xFF0C0C0E),
+    )
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(backgroundBrush)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .padding(horizontal = 24.dp, vertical = 20.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .widthIn(max = 460.dp)
+                .align(Alignment.Center),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .adaptiveContentWidth(maxWidth = 480.dp)
-                    .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .padding(padding)
-                    .padding(horizontal = 24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
+                modifier = Modifier.padding(top = 12.dp),
             ) {
-                Box(Modifier.padding(bottom = 12.dp), contentAlignment = Alignment.Center) {
-                    Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-                        Icon(
-                            imageVector = Icons.Rounded.MusicNote,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.padding(16.dp).size(32.dp),
-                        )
-                    }
-                }
-                Text(stringResource(R.string.set_about_title), style = MaterialTheme.typography.headlineMedium)
-                Text(
-                    stringResource(R.string.login_tagline),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
+                Icon(
+                    imageVector = Icons.Rounded.GraphicEq,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(38.dp),
                 )
-                Spacer(Modifier.height(32.dp))
-
-                // 1. Primary: YouTube Music login.
-                Button(
-                    onClick = onLoginWithYouTube,
-                    enabled = !isBusy,
-                    shapes = ButtonDefaults.shapes(),
-                    modifier = Modifier.fillMaxWidth().height(52.dp),
-                ) {
-                    Icon(
-                        Icons.Rounded.PlayCircle,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 8.dp),
-                    )
-                    Text(stringResource(R.string.login_yt))
-                }
-                Spacer(Modifier.height(12.dp))
-
-                // 2. Primary: Guest mode (account-free, local-first).
-                OutlinedButton(
-                    onClick = onContinueAsGuest,
-                    enabled = !isBusy,
-                    shapes = ButtonDefaults.shapes(),
-                    modifier = Modifier.fillMaxWidth().height(52.dp),
-                ) {
-                    Icon(
-                        Icons.Rounded.PersonOutline,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 8.dp),
-                    )
-                    Text(stringResource(R.string.login_guest))
-                }
-                Spacer(Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(22.dp))
                 Text(
-                    stringResource(R.string.login_guest_desc),
+                    text = "Millions of songs,\nstream on Shify",
+                    style = MaterialTheme.typography.headlineLarge.copy(
+                        fontWeight = FontWeight.Bold,
+                    ),
+                    color = Color.White,
+                )
+            }
+
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = "What should we call you?",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White.copy(alpha = 0.92f),
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = displayName,
+                    onValueChange = { displayName = it },
+                    singleLine = true,
+                    enabled = !isBusy,
+                    placeholder = {
+                        Text(
+                            text = "Okinnn",
+                            color = Color.White.copy(alpha = 0.5f),
+                        )
+                    },
+                    shape = RoundedCornerShape(16.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White,
+                        focusedContainerColor = Color.White.copy(alpha = 0.12f),
+                        unfocusedContainerColor = Color.White.copy(alpha = 0.08f),
+                        focusedBorderColor = Color.White.copy(alpha = 0.45f),
+                        unfocusedBorderColor = Color.White.copy(alpha = 0.20f),
+                        cursorColor = Color.White,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    text = "Used to personalize your Shify experience. You can update it anytime.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
+                    color = Color.White.copy(alpha = 0.68f),
                 )
-
-                if (onRestoreBackupAndSignIn != null) {
-                    Spacer(Modifier.height(16.dp))
-                    OutlinedButton(
-                        onClick = { restoreBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },
-                        enabled = !isBusy,
-                        shapes = ButtonDefaults.shapes(),
-                        modifier = Modifier.fillMaxWidth().height(48.dp),
-                    ) {
-                        Icon(
-                            Icons.Rounded.CloudDownload,
-                            contentDescription = null,
-                            modifier = Modifier.padding(end = 8.dp),
-                        )
-                        Text(stringResource(R.string.login_restore))
-                    }
-                }
-
-                if (onOpenDownloads != null) {
-                    Spacer(Modifier.height(8.dp))
-                    TextButton(onClick = onOpenDownloads) {
-                        Icon(
-                            imageVector = Icons.Rounded.Download,
-                            contentDescription = null,
-                            modifier = Modifier.padding(end = 6.dp),
-                        )
-                        Text(stringResource(R.string.login_downloads))
-                    }
-                }
 
                 val visibleError = errorMessage ?: restoreReadError
                 if (visibleError != null) {
-                    Spacer(Modifier.height(16.dp))
-                    Text(visibleError, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                    Spacer(Modifier.height(4.dp))
-                    if (onDismissError != null) {
-                        TextButton(onClick = {
-                            restoreReadError = null
-                            onDismissError()
-                        }) { Text(stringResource(R.string.gen_dismiss)) }
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = visibleError,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    if (onDismissError != null || restoreReadError != null) {
+                        TextButton(
+                            onClick = {
+                                restoreReadError = null
+                                onDismissError?.invoke()
+                            },
+                        ) {
+                            Text(
+                                text = stringResource(R.string.gen_dismiss),
+                                color = Color.White,
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(22.dp))
+                Button(
+                    onClick = {
+                        val finalName = displayName.trim().ifEmpty { "Okinnn" }
+                        namePrefs.edit().putString("user_display_name", finalName).apply()
+                        onContinueAsGuest()
+                    },
+                    enabled = !isBusy,
+                    shape = RoundedCornerShape(999.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.White.copy(alpha = 0.24f),
+                        contentColor = Color.White,
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(54.dp),
+                ) {
+                    Text(
+                        text = "Next",
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    )
+                }
+
+                if (onRestoreBackupAndSignIn != null) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    TextButton(
+                        onClick = {
+                            restoreBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                        },
+                        enabled = !isBusy,
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.login_restore),
+                            color = Color.White.copy(alpha = 0.8f),
+                        )
                     }
                 }
             }
