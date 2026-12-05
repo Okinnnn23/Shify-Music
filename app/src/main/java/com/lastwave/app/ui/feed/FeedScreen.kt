@@ -981,26 +981,7 @@ fun FeedScreen(
 
                         for (sectionKey in allContainerKeys) {
                             when {
-                                sectionKey.startsWith("paged_shelf_") -> {
-                                    val shelf = pagedShelvesByKey[sectionKey] ?: continue
-                                    feedSectionItem(key = sectionKey, contentType = "shelf") {
-                                        HomeContainerSection(shape = getContainerShape(sectionKey)) {
-                                            HomeShelfCard(
-                                                shelf = shelf,
-                                                onPlayTrack = { track, title -> viewModel.playTrack(track, title) },
-                                                onPlayTracksQueue = { tracks, idx, title -> viewModel.playTracksQueue(tracks, idx, title) },
-                                                onShuffleTracksQueue = { tracks, title -> viewModel.shuffleTracksQueue(tracks, title) },
-                                                onOpenFeedPlaylist = onOpenFeedPlaylist,
-                                                onOpenAlbum = { title, artist, id -> artistAlbumNavigator.openAlbum(title, artist, id) },
-                                                onTrackLongClick = { tray -> miniTrayTrack = tray },
-                                                onPlayPlaylist = viewModel::playPlaylistSummary,
-                                                onTrackMenu = { menuTrack = it },
-                                                onOpenPodcastShow = onOpenPodcastShow,
-                                                onPlayPodcastEpisode = { ep, q, title -> viewModel.playPodcastEpisode(ep, q, title) },
-                                                onHeaderLongClick = { title -> sectionMenuTarget = "yt:$title" to title },
-                                            )
-                                        }
-                                    }
+                sectionKey.startsWith("paged_shelf_") -> {}
                                 }
                                 sectionKey == "taste_strip" -> {
                                     feedSectionItem(key = "taste_strip", contentType = "taste_strip") {
